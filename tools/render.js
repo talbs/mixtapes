@@ -42,7 +42,7 @@ function renderIntro(playlist) {
   if (sentences.length === 0) {
     return '';
   }
-  return `<p class="meta">${escapeHtml(sentences.join(' '))}</p>`;
+  return `<p class="meta wa-color-text-quiet">${escapeHtml(sentences.join(' '))}</p>`;
 }
 
 function renderWholeList(playlist) {
@@ -75,8 +75,8 @@ function renderWholeList(playlist) {
           </wa-copy-button>`);
 
   return `<section class="whole-list" aria-labelledby="whole-list-heading">
-        <h2 id="whole-list-heading">Take the whole list</h2>
-        <div class="actions">
+        <h2 id="whole-list-heading" class="wa-heading-m">Take the whole list</h2>
+        <div class="actions wa-cluster wa-gap-s">
           ${buttons.join('\n          ')}
         </div>
       </section>`;
@@ -86,11 +86,11 @@ function renderServiceBar() {
   const options = SERVICES.map(service => {
     return `<wa-option value="${service.id}">${escapeHtml(service.label)}</wa-option>`;
   });
-  return `<div class="service-bar">
+  return `<div class="service-bar wa-stack wa-gap-xs">
         <wa-select id="service" label="Open songs in" value="spotify">
           ${options.join('\n          ')}
         </wa-select>
-        <p id="search-note" hidden></p>
+        <p id="search-note" class="wa-caption-s" hidden></p>
       </div>`;
 }
 
@@ -109,16 +109,16 @@ function renderSong(song, index) {
     }
   }
   const cover = song.art
-    ? `<img class="art" src="${escapeHtml(song.art)}" alt="" loading="lazy" />`
-    : '<span class="art"></span>';
+    ? `<img class="art wa-border-radius-s" src="${escapeHtml(song.art)}" alt="" loading="lazy" />`
+    : '<span class="art wa-border-radius-s"></span>';
 
   return `<li>
           <a class="song" href="${escapeHtml(spotifyUrl)}" target="_blank" rel="noopener" ${serviceLinks.join(' ')} data-exact="${exactServiceIds.join(' ')}">
-            <span class="rank" aria-hidden="true">${index + 1}</span>
+            <span class="rank wa-color-text-quiet wa-text-end" aria-hidden="true">${index + 1}</span>
             ${cover}
-            <span><span class="title">${escapeHtml(song.title)}</span> <span class="artist">${escapeHtml(song.artists.join(', '))}</span></span>
-            <span class="opens-in">opens in Spotify</span>
-            <wa-icon library="services" name="spotify"></wa-icon>
+            <span class="wa-stack wa-gap-0"><span class="title wa-font-weight-semibold">${escapeHtml(song.title)}</span> <span class="artist wa-caption-s">${escapeHtml(song.artists.join(', '))}</span></span>
+            <span class="opens-in wa-visually-hidden">opens in Spotify (new tab)</span>
+            <wa-icon class="wa-color-text-quiet wa-font-size-l" library="services" name="spotify"></wa-icon>
           </a>
         </li>`;
 }
@@ -138,19 +138,19 @@ export function renderPlaylistPage(playlist) {
   </head>
   <body>
     <main>
-      <h1>${escapeHtml(playlist.title)}</h1>
+      <h1 class="wa-heading-3xl">${escapeHtml(playlist.title)}</h1>
       ${renderIntro(playlist)}
 
       ${renderWholeList(playlist)}
 
       ${renderServiceBar()}
 
-      <ol id="songs" class="songs" role="list">
+      <ol id="songs" class="songs wa-list-plain" role="list">
         ${songRows.join('\n        ')}
       </ol>
     </main>
     <footer>
-      <p>Song and cover data from <a href="https://www.spotify.com">Spotify</a>.</p>
+      <p class="wa-caption-s">Song and cover data from <a href="https://www.spotify.com">Spotify</a>.</p>
     </footer>
   </body>
 </html>
