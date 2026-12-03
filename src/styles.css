@@ -1,0 +1,10 @@
+@import '@awesome.me/webawesome/dist/styles/themes/default.css';
+
+.whole-list:has(:not(:defined)),
+.service-bar:has(:not(:defined)) {
+  display: none;
+}
+
+wa-icon:not(:defined) {
+  visibility: hidden;
+}
