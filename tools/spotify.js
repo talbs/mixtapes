@@ -7,7 +7,9 @@ export function playlistIdFromUrl(url) {
     return uriMatch[1];
   }
 
-  const webMatch = url.match(/^https:\/\/open\.spotify\.com\/playlist\/([A-Za-z0-9]+)(\?.*)?$/);
+  const webMatch = url.match(
+    /^https:\/\/open\.spotify\.com\/(?:intl-[A-Za-z-]+\/)?playlist\/([A-Za-z0-9]+)\/?(?:\?.*)?$/
+  );
   if (webMatch) {
     return webMatch[1];
   }
@@ -78,9 +80,9 @@ export function songsFromEntries(entries) {
       title: track.name,
       artists,
       isrc: track.external_ids?.isrc,
-      spotifyUrl: track.external_urls.spotify,
-      albumId: track.album.id,
-      artUrl: imageClosestToArtWidth(track.album.images)?.url,
+      spotifyUrl: track.external_urls?.spotify,
+      albumId: track.album?.id,
+      artUrl: imageClosestToArtWidth(track.album?.images ?? [])?.url,
     });
   }
   return { songs, skippedCount };

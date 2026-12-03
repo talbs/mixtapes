@@ -8,10 +8,14 @@ export const SERVICES = [
 
 const trailingCreditParenthetical = /\s*\((feat\.|with|from)\s[^()]*\)$/i;
 
+export function withoutCredit(title) {
+  return title.replace(trailingCreditParenthetical, '');
+}
+
 export function cleanTitle(title) {
   const tagStart = title.indexOf(' - ');
   const titleWithoutTag = tagStart === -1 ? title : title.slice(0, tagStart);
-  return titleWithoutTag.replace(trailingCreditParenthetical, '');
+  return withoutCredit(titleWithoutTag);
 }
 
 export function searchText(song) {
