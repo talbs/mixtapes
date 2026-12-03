@@ -1,0 +1,39 @@
+export const SERVICES = [
+  { id: 'spotify', label: 'Spotify', searchUrl: 'https://open.spotify.com/search/' },
+  { id: 'apple', label: 'Apple Music', searchUrl: 'https://music.apple.com/us/search?term=' },
+  { id: 'youtube', label: 'YouTube Music', searchUrl: 'https://music.youtube.com/search?q=' },
+  { id: 'deezer', label: 'Deezer', searchUrl: 'https://www.deezer.com/search/' },
+  { id: 'tidal', label: 'Tidal', searchUrl: 'https://tidal.com/search?q=' },
+];
+
+const trailingCreditParenthetical = /\s*\((feat\.|with|from)\s[^()]*\)$/i;
+
+export function cleanTitle(title) {
+  const tagStart = title.indexOf(' - ');
+  const titleWithoutTag = tagStart === -1 ? title : title.slice(0, tagStart);
+  return titleWithoutTag.replace(trailingCreditParenthetical, '');
+}
+
+export function searchText(song) {
+  return `${song.artists.join(' ')} ${cleanTitle(song.title)}`;
+}
+
+export function linkFor(song, serviceId) {
+  const exactUrl = song.links?.[serviceId];
+  if (exactUrl) {
+    return { url: exactUrl, isExact: true };
+  }
+
+  const service = SERVICES.find(candidate => candidate.id === serviceId);
+  let query = searchText(song);
+  // Deezer shows a not-found page when the search path contains an encoded slash (%2F).
+  if (serviceId === 'deezer') {
+    query = query.replaceAll('/', ' ');
+  }
+  return { url: service.searchUrl + encodeURIComponent(query), isExact: false };
+}
+
+export function listAsText(songs) {
+  const lines = songs.map((song, index) => `${index + 1}. ${song.artists.join(', ')} - ${song.title}`);
+  return lines.join('\n');
+}
