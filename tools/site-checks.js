@@ -37,6 +37,10 @@ async function idsPageScriptLooksUp() {
   return lookups.map(match => match[1]);
 }
 
+function loadsPageScript(html) {
+  return /<script\b[^>]*\bsrc="[^"]*\/page\.js"/.test(html);
+}
+
 export async function checkPages(pages, distDir) {
   const css = await readFile(join(distDir, 'assets', 'styles.css'), 'utf8');
   const lookedUpIds = await idsPageScriptLooksUp();
@@ -48,10 +52,10 @@ export async function checkPages(pages, distDir) {
     }
   }
   for (const { outputPath, content } of pages) {
-    const name = relative(distDir, outputPath);
-    if (name === 'index.html') {
+    if (!loadsPageScript(content)) {
       continue;
     }
+    const name = relative(distDir, outputPath);
     for (const id of lookedUpIds) {
       if (!content.includes(`id="${id}"`)) {
         throw new Error(`${name}: no #${id}, which src/page.js looks up`);

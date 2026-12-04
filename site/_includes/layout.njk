@@ -7,12 +7,16 @@
     {%- if metaDescription %}
     <meta name="description" content="{{ metaDescription }}" />
     {%- endif %}
+    {%- if isNotFoundPage %}
+    <meta name="robots" content="noindex" />
+    {%- else %}
     <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    {%- endif %}
     <meta property="og:title" content="{{ metaTitle }}" />
     {%- if metaDescription %}
     <meta property="og:description" content="{{ metaDescription }}" />
     {%- endif %}
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
     <meta property="og:type" content="website" />
     <link rel="stylesheet" href="{{ assetBase }}styles.css" />
     {%- if hasPageScript %}
