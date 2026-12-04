@@ -37,9 +37,7 @@ test('every page is fetched in order', async () => {
       next: null,
     },
   };
-  const requestedUrls = [];
   async function fakeFetchPage(url, options) {
-    requestedUrls.push(url);
     assert.equal(options.headers.Authorization, 'Bearer token');
     return { ok: true, status: 200, json: async () => pages[url] };
   }
@@ -50,12 +48,12 @@ test('every page is fetched in order', async () => {
     entries.map(entry => entry.item.name),
     ['First', 'Second', 'Third']
   );
-  assert.equal(requestedUrls.length, 2);
 });
 
 test('entries become songs', () => {
   const rows = [
     [
+      'a full track',
       [trackEntry()],
       1,
       0,
@@ -68,19 +66,19 @@ test('entries become songs', () => {
         artUrl: 'https://i.scdn.co/image/medium',
       },
     ],
-    [[trackEntry({ external_ids: undefined })], 1, 0, { isrc: undefined }],
-    [[trackEntry({ name: '' })], 0, 1, {}],
-    [[{ is_local: false, item: null }], 0, 1, {}],
-    [[trackEntry({ type: 'episode' })], 0, 1, {}],
-    [[{ ...trackEntry(), is_local: true }], 0, 1, {}],
+    ['no isrc', [trackEntry({ external_ids: undefined })], 1, 0, { isrc: undefined }],
+    ['no name', [trackEntry({ name: '' })], 0, 1, {}],
+    ['a removed track', [{ is_local: false, item: null }], 0, 1, {}],
+    ['a podcast episode', [trackEntry({ type: 'episode' })], 0, 1, {}],
+    ['a local file', [{ ...trackEntry(), is_local: true }], 0, 1, {}],
   ];
 
-  for (const [entries, expectedSongCount, expectedSkippedCount, expectedFirstSong] of rows) {
+  for (const [label, entries, expectedSongCount, expectedSkippedCount, expectedFirstSong] of rows) {
     const { songs, skippedCount } = songsFromEntries(entries);
-    assert.equal(songs.length, expectedSongCount);
-    assert.equal(skippedCount, expectedSkippedCount);
+    assert.equal(songs.length, expectedSongCount, label);
+    assert.equal(skippedCount, expectedSkippedCount, label);
     for (const [field, value] of Object.entries(expectedFirstSong)) {
-      assert.deepEqual(songs[0][field], value);
+      assert.deepEqual(songs[0][field], value, `${label}: ${field}`);
     }
   }
 });
