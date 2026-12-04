@@ -4,13 +4,27 @@ import { fileURLToPath } from 'node:url';
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 
+function findLinkedFiles(html) {
+  const urls = [];
+  for (const [tag] of html.matchAll(/<link\b[^>]*>/g)) {
+    if (tag.includes('rel="canonical"')) {
+      continue;
+    }
+    const href = tag.match(/\bhref="((?:https?:)?\/\/[^"]+)"/)?.[1];
+    if (href) {
+      urls.push(href);
+    }
+  }
+  return urls;
+}
+
 function findThirdPartyLoads(html, css) {
-  const loads = [
-    ...html.matchAll(/\bsrc="((?:https?:)?\/\/[^"]+)"/g),
-    ...html.matchAll(/<link\b[^>]*\bhref="((?:https?:)?\/\/[^"]+)"/g),
-    ...css.matchAll(/url\(["']?((?:https?:)?\/\/[^)"']+)/g),
+  const urls = [
+    ...[...html.matchAll(/\bsrc="((?:https?:)?\/\/[^"]+)"/g)].map(match => match[1]),
+    ...findLinkedFiles(html),
+    ...[...css.matchAll(/url\(["']?((?:https?:)?\/\/[^)"']+)/g)].map(match => match[1]),
   ];
-  const hosts = loads.map(match => new URL(match[1], 'https://localhost').host);
+  const hosts = urls.map(url => new URL(url, 'https://localhost').host);
   return [...new Set(hosts)];
 }
 

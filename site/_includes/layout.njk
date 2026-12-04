@@ -3,7 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{% block title %}{% endblock %}</title>
+    <title>{{ metaTitle }}</title>
+    {%- if metaDescription %}
+    <meta name="description" content="{{ metaDescription }}" />
+    {%- endif %}
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+    <meta property="og:title" content="{{ metaTitle }}" />
+    {%- if metaDescription %}
+    <meta property="og:description" content="{{ metaDescription }}" />
+    {%- endif %}
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta property="og:type" content="website" />
     <link rel="stylesheet" href="{{ assetBase }}styles.css" />
     {%- if hasPageScript %}
     <script type="module" src="{{ assetBase }}page.js"></script>
