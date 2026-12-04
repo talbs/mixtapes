@@ -1,0 +1,64 @@
+---
+pagination:
+  data: playlists
+  size: 1
+  alias: playlist
+permalink: "/{{ playlist.slug }}/index.html"
+assetBase: ../assets/
+hasPageScript: true
+---
+{% extends "layout.njk" %}
+{% block title %}{{ playlist.pageTitle }}{% endblock %}
+{% block body %}
+    <main>
+      <h1 class="wa-heading-3xl">{{ playlist.title }}</h1>
+      {% if playlist.introText %}<p class="meta wa-color-text-quiet">{{ playlist.introText }}</p>{% endif %}
+
+      <section class="whole-list" aria-labelledby="whole-list-heading">
+        <h2 id="whole-list-heading" class="wa-heading-m">Take the whole list</h2>
+        <div class="actions wa-cluster wa-gap-s">
+          {%- if playlist.source %}
+          <wa-button href="{{ playlist.source }}" variant="neutral" appearance="accent">
+            <wa-icon slot="start" library="services" name="spotify"></wa-icon>
+            Open the playlist in Spotify
+          </wa-button>
+          {%- endif %}
+          {%- if playlist.soundiizUrl %}
+          <wa-button href="{{ playlist.soundiizUrl }}" appearance="outlined">Add it to another service</wa-button>
+          {%- endif %}
+          {%- for other in playlist.otherServicePlaylists %}
+          <wa-button href="{{ other.url }}" appearance="outlined">Open the playlist in {{ other.label }}</wa-button>
+          {%- endfor %}
+          <wa-copy-button value="{{ playlist.listText }}" tooltip="copy">
+            <wa-button appearance="outlined">Copy the list as text</wa-button>
+          </wa-copy-button>
+        </div>
+      </section>
+
+      <div class="service-bar wa-stack wa-gap-xs">
+        <wa-select id="service" label="Open songs in" value="spotify">
+          {%- for service in services %}
+          <wa-option value="{{ service.id }}">{{ service.label }}</wa-option>
+          {%- endfor %}
+        </wa-select>
+        <p id="search-note" class="wa-caption-s" hidden></p>
+      </div>
+
+      <ol id="songs" class="songs wa-list-plain" role="list">
+        {%- for song in playlist.songs %}
+        <li>
+          <a class="song" href="{{ song.spotifyUrl }}" target="_blank" rel="noopener"{% for link in song.serviceLinks %} data-{{ link.id }}="{{ link.url }}"{% endfor %} data-exact="{{ song.exactIds }}">
+            <span class="rank wa-color-text-quiet wa-text-end" aria-hidden="true">{{ loop.index }}</span>
+            {% if song.art %}<img class="art wa-border-radius-s" src="{{ song.art }}" alt="" loading="lazy" />{% else %}<span class="art wa-border-radius-s"></span>{% endif %}
+            <span class="wa-stack wa-gap-0"><span class="title wa-font-weight-semibold">{{ song.title }}</span> <span class="artist wa-caption-s">{{ song.artistsText }}</span></span>
+            <span class="opens-in wa-visually-hidden">opens in Spotify (new tab)</span>
+            <wa-icon class="wa-color-text-quiet wa-font-size-l" library="services" name="spotify"></wa-icon>
+          </a>
+        </li>
+        {%- endfor %}
+      </ol>
+    </main>
+    <footer>
+      <p class="wa-caption-s">Song and cover data from <a href="https://www.spotify.com">Spotify</a>.</p>
+    </footer>
+{% endblock %}

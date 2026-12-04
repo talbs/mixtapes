@@ -1,0 +1,16 @@
+---
+permalink: /index.html
+assetBase: assets/
+---
+{% extends "layout.njk" %}
+{% block title %}Playlists{% endblock %}
+{% block body %}
+    <main>
+      <h1>Playlists</h1>
+      <ul>
+        {%- for playlist in playlists %}
+        <li><a href="{{ playlist.slug }}/">{{ playlist.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </main>
+{% endblock %}

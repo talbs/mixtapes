@@ -1,0 +1,34 @@
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Eleventy } from '@11ty/eleventy';
+
+let distDir;
+
+before(async () => {
+  process.env.PLAYLISTS_DIR = 'test/fixtures';
+  distDir = await mkdtemp(join(tmpdir(), 'playlist-page-'));
+  const eleventy = new Eleventy('site', distDir, {
+    configPath: 'eleventy.config.js',
+    quietMode: true,
+    // Only a CLI-style call lets these folders win over the ones in eleventy.config.js.
+    source: 'cli',
+  });
+  await eleventy.write();
+});
+
+after(() => rm(distDir, { recursive: true, force: true }));
+
+test('a hand-written file builds at its slug', async () => {
+  await access(join(distDir, 'minimal', 'index.html'));
+  await access(join(distDir, 'index.html'));
+});
+
+test('page text is escaped', async () => {
+  const html = await readFile(join(distDir, 'escaping', 'index.html'), 'utf8');
+  assert.ok(!html.includes('<script>alert(1)</script>'));
+  assert.ok(!html.includes('"><script>'));
+  assert.ok(html.includes('Tom &amp; Jerry'));
+});
