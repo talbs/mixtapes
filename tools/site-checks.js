@@ -4,27 +4,13 @@ import { fileURLToPath } from 'node:url';
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 
-function findLinkedFiles(html) {
-  const urls = [];
-  for (const [tag] of html.matchAll(/<link\b[^>]*>/g)) {
-    if (tag.includes('rel="canonical"')) {
-      continue;
-    }
-    const href = tag.match(/\bhref="((?:https?:)?\/\/[^"]+)"/)?.[1];
-    if (href) {
-      urls.push(href);
-    }
-  }
-  return urls;
-}
-
-function findThirdPartyLoads(html, css) {
+function findThirdPartyLoads(html, css, siteHost) {
   const urls = [
     ...[...html.matchAll(/\bsrc="((?:https?:)?\/\/[^"]+)"/g)].map(match => match[1]),
-    ...findLinkedFiles(html),
+    ...[...html.matchAll(/<link\b[^>]*\bhref="((?:https?:)?\/\/[^"]+)"/g)].map(match => match[1]),
     ...[...css.matchAll(/url\(["']?((?:https?:)?\/\/[^)"']+)/g)].map(match => match[1]),
   ];
-  const hosts = urls.map(url => new URL(url, 'https://localhost').host);
+  const hosts = urls.map(url => new URL(url, 'https://localhost').host).filter(host => host !== siteHost);
   return [...new Set(hosts)];
 }
 
@@ -41,21 +27,20 @@ function loadsPageScript(html) {
   return /<script\b[^>]*\bsrc="[^"]*\/page\.js"/.test(html);
 }
 
-export async function checkPages(pages, distDir) {
+export async function checkPages(pages, distDir, siteUrl) {
   const css = await readFile(join(distDir, 'assets', 'styles.css'), 'utf8');
   const lookedUpIds = await idsPageScriptLooksUp();
+  const siteHost = new URL(siteUrl).host;
 
   for (const { outputPath, content } of pages) {
-    const strays = findThirdPartyLoads(content, css);
+    const name = relative(distDir, outputPath);
+    const strays = findThirdPartyLoads(content, css, siteHost);
     if (strays.length) {
-      throw new Error(`${relative(distDir, outputPath)} loads from ${strays.join(', ')}`);
+      throw new Error(`${name} loads from ${strays.join(', ')}`);
     }
-  }
-  for (const { outputPath, content } of pages) {
     if (!loadsPageScript(content)) {
       continue;
     }
-    const name = relative(distDir, outputPath);
     for (const id of lookedUpIds) {
       if (!content.includes(`id="${id}"`)) {
         throw new Error(`${name}: no #${id}, which src/page.js looks up`);

@@ -17,7 +17,7 @@ hasPageScript: true
 
       <section class="whole-list" aria-labelledby="whole-list-heading">
         <h2 id="whole-list-heading" class="wa-heading-m">Take the whole list</h2>
-        <div class="actions wa-cluster wa-gap-s">
+        <div class="wa-cluster wa-gap-s">
           {%- if playlist.source %}
           <wa-button href="{{ playlist.source }}" variant="neutral" appearance="accent">
             <wa-icon slot="start" library="services" name="spotify"></wa-icon>
@@ -51,7 +51,7 @@ hasPageScript: true
           <a class="song" href="{{ song.spotifyUrl }}" target="_blank" rel="noopener"{% for link in song.serviceLinks %} data-{{ link.id }}="{{ link.url }}"{% endfor %} data-exact="{{ song.exactIds }}">
             <span class="rank wa-color-text-quiet wa-text-end" aria-hidden="true">{{ loop.index }}</span>
             {% if song.art %}<img class="art wa-border-radius-s" src="{{ song.art }}" alt="" loading="lazy" />{% else %}<span class="art wa-border-radius-s"></span>{% endif %}
-            <span class="wa-stack wa-gap-0"><span class="title wa-font-weight-semibold">{{ song.title }}</span> <span class="artist wa-caption-s">{{ song.artistsText }}</span></span>
+            <span class="wa-stack wa-gap-0"><span class="title wa-font-weight-semibold">{{ song.title }}</span> <span class="wa-caption-s">{{ song.artistsText }}</span></span>
             <span class="opens-in wa-visually-hidden">opens in Spotify (new tab)</span>
             <wa-icon class="wa-color-text-quiet wa-font-size-l" library="services" name="spotify"></wa-icon>
           </a>

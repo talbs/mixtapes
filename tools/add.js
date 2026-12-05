@@ -1,31 +1,20 @@
-import { cp, mkdir, mkdtemp, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { setTimeout as pause } from 'node:timers/promises';
-import { slugProblem, validatePlaylist } from '../src/playlist-file.js';
+import { listPlaylistFolders, playlistsDir, slugProblem, validatePlaylist } from '../src/playlist-file.js';
 import { SERVICES } from '../src/services.js';
 import { findAppleLink } from './apple.js';
 import { findDeezerLink } from './deezer.js';
 import { fetchAllEntries, fetchPlaylistDetails, playlistIdFromUrl, songsFromEntries } from './spotify.js';
 import { getAccessToken } from './spotify-login.js';
 
-const playlistsDir = fileURLToPath(new URL('../playlists', import.meta.url));
 const usage = 'Usage: npm run add -- <spotify-playlist-url> <slug>';
 const noSongsMessage =
   'Spotify returned no songs. It only returns songs for playlists you own. Copy the songs into a playlist of your own and try again.';
 const pauseBetweenSongsMs = 3000;
 const artTimeoutMs = 15000;
 const namedEntities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-
-async function existingSlugs() {
-  try {
-    const entries = await readdir(playlistsDir, { withFileTypes: true });
-    return entries.filter(entry => entry.isDirectory()).map(entry => entry.name);
-  } catch {
-    return [];
-  }
-}
 
 function decodeEntity(entity, name) {
   if (!name.startsWith('#')) {
@@ -105,20 +94,17 @@ function playlistSong(song, links, savedAlbumIds) {
     savedSong.art = `art/${song.albumId}.jpg`;
   }
   savedSong.links = {};
-  if (song.spotifyUrl) {
-    savedSong.links.spotify = song.spotifyUrl;
-  }
-  if (links.deezer) {
-    savedSong.links.deezer = links.deezer;
-  }
-  if (links.apple) {
-    savedSong.links.apple = links.apple;
+  const foundUrls = { spotify: song.spotifyUrl, deezer: links.deezer, apple: links.apple };
+  for (const [serviceId, url] of Object.entries(foundUrls)) {
+    if (url) {
+      savedSong.links[serviceId] = url;
+    }
   }
   return savedSong;
 }
 
 async function moveIntoPlace(tempDir, playlistDir) {
-  await mkdir(playlistsDir, { recursive: true });
+  await mkdir(playlistsDir(), { recursive: true });
   try {
     await rename(tempDir, playlistDir);
   } catch (error) {
@@ -143,6 +129,16 @@ function printSummary(playlist, skippedCount) {
   }
 }
 
+function emptyWholeList() {
+  const wholeList = { soundiiz: '' };
+  for (const service of SERVICES) {
+    if (service.id !== 'spotify') {
+      wholeList[service.id] = '';
+    }
+  }
+  return wholeList;
+}
+
 async function readSpotifyPlaylist(playlistId) {
   const accessToken = await getAccessToken();
   const details = await fetchPlaylistDetails(playlistId, accessToken);
@@ -151,7 +147,7 @@ async function readSpotifyPlaylist(playlistId) {
 }
 
 async function addPlaylist(playlistUrl, slug) {
-  const problem = slugProblem(slug, await existingSlugs());
+  const problem = slugProblem(slug, listPlaylistFolders());
   if (problem) {
     console.error(problem);
     return 1;
@@ -185,8 +181,8 @@ async function addPlaylist(playlistUrl, slug) {
     description: plainText(details.description),
     savedOn: todayAsLocalDate(),
     source: `https://open.spotify.com/playlist/${playlistId}`,
-    wholeList: { soundiiz: '', apple: '', youtube: '', deezer: '', tidal: '' },
-    songs: songs.map(song => ({ title: song.title, artists: song.artists, isrc: song.isrc })),
+    wholeList: emptyWholeList(),
+    songs,
   };
   const problems = validatePlaylist(draftPlaylist);
   if (problems.length > 0) {
@@ -196,7 +192,7 @@ async function addPlaylist(playlistUrl, slug) {
 
   const foundLinks = await findLinks(songs);
 
-  const tempDir = await mkdtemp(join(tmpdir(), 'playlist-page-add-'));
+  const tempDir = await mkdtemp(join(tmpdir(), 'mixtapes-add-'));
   try {
     const savedAlbumIds = await downloadAllArt(songs, join(tempDir, 'art'));
     const playlist = {
@@ -205,7 +201,7 @@ async function addPlaylist(playlistUrl, slug) {
     };
 
     await writeFile(join(tempDir, 'playlist.json'), `${JSON.stringify(playlist, null, 2)}\n`);
-    await moveIntoPlace(tempDir, join(playlistsDir, slug));
+    await moveIntoPlace(tempDir, join(playlistsDir(), slug));
     printSummary(playlist, skippedCount);
     return 0;
   } catch (error) {

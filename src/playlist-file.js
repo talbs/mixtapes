@@ -1,7 +1,28 @@
+import { readdirSync } from 'node:fs';
+
 const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-function isFilledString(value) {
+export function isFilledString(value) {
   return typeof value === 'string' && value.trim() !== '';
+}
+
+export function playlistsDir() {
+  return process.env.PLAYLISTS_DIR ?? 'playlists';
+}
+
+export function listPlaylistFolders() {
+  try {
+    const entries = readdirSync(playlistsDir(), { withFileTypes: true });
+    return entries
+      .filter(entry => entry.isDirectory())
+      .map(entry => entry.name)
+      .sort();
+  } catch (error) {
+    if (error.code !== 'ENOENT') {
+      throw error;
+    }
+    return [];
+  }
 }
 
 export function slugProblem(slug, existingSlugs) {
