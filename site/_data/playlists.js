@@ -3,6 +3,15 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { SERVICES, linkFor, listAsText } from '../../src/services.js';
 import { listPlaylistFolders, playlistsDir, validatePlaylist } from '../../src/playlist-file.js';
+import {
+  cardDesignOf,
+  countArtists,
+  countSearches,
+  hueOf,
+  kindOf,
+  monthHuesFor,
+  yearPatternOf,
+} from '../../src/tape-facts.js';
 
 const savedOnFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -69,10 +78,19 @@ function prepareSong(song, folderPath) {
   };
 }
 
-function preparePlaylist(playlist, folderPath) {
+function preparePlaylist(playlist, folderPath, allPlaylists) {
   const wholeList = playlist.wholeList ?? {};
+  const kind = kindOf(playlist);
   return {
     ...playlist,
+    kind,
+    hue: hueOf(playlist),
+    design: cardDesignOf(kind),
+    pattern: kind === 'mix' ? undefined : yearPatternOf(playlist.year),
+    monthHues: monthHuesFor(playlist, allPlaylists),
+    artistCount: countArtists(playlist.songs),
+    searchCounts: countSearches(playlist.songs),
+    songCount: playlist.songs.length,
     pageTitle: playlist.owner ? `${playlist.title} · ${playlist.owner}` : playlist.title,
     introText: describeIntro(playlist),
     feedUpdated: `${playlist.savedOn}T12:00:00Z`,
@@ -84,14 +102,17 @@ function preparePlaylist(playlist, folderPath) {
 }
 
 export default async function () {
-  const playlists = [];
+  const filesRead = [];
   for (const folderName of listPlaylistFolders()) {
     const folderPath = join(playlistsDir(), folderName);
     if (!existsSync(join(folderPath, 'playlist.json'))) {
       console.warn(`build: skipping ${folderPath}, it has no playlist.json`);
       continue;
     }
-    playlists.push(preparePlaylist(await readPlaylist(folderPath, folderName), folderPath));
+    filesRead.push({ playlist: await readPlaylist(folderPath, folderName), folderPath });
   }
+
+  const allPlaylists = filesRead.map(file => file.playlist);
+  const playlists = filesRead.map(file => preparePlaylist(file.playlist, file.folderPath, allPlaylists));
   return playlists.sort((a, b) => b.savedOn.localeCompare(a.savedOn));
 }
