@@ -111,6 +111,7 @@ h1 {
   .art {
     display: block;
     inline-size: var(--art-size);
+    block-size: auto;
     aspect-ratio: 1;
   }
 

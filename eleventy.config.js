@@ -1,20 +1,25 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { listPlaylistFolders, playlistsDir } from './src/playlist-file.js';
+import { dirname, join } from 'node:path';
+import Image from '@11ty/eleventy-img';
+import { playlistsDir } from './src/playlist-file.js';
 import { SERVICES } from './src/services.js';
 import { bundleAssets } from './tools/site-assets.js';
 import { checkPages } from './tools/site-checks.js';
 import site from './site/_data/site.json' with { type: 'json' };
 
 const BRAND_ICONS = 'node_modules/@fortawesome/fontawesome-free/svgs/brands';
+// Twice --art-size in src/styles.css, so covers stay sharp on high-density screens.
+const ART_WIDTH = 96;
 
-function copyPlaylistArt(eleventyConfig) {
-  for (const folderName of listPlaylistFolders()) {
-    const artDir = join(playlistsDir(), folderName, 'art');
-    if (existsSync(artDir)) {
-      eleventyConfig.addPassthroughCopy({ [artDir]: `${folderName}/art` });
-    }
-  }
+function addCoverArt(eleventyConfig) {
+  eleventyConfig.addAsyncShortcode('coverArt', async function (file) {
+    const metadata = await Image(file, {
+      widths: [ART_WIDTH],
+      formats: ['webp'],
+      outputDir: join(dirname(this.page.outputPath), 'art'),
+      urlPath: 'art/',
+    });
+    return Image.generateHTML(metadata, { alt: '', class: 'art wa-border-radius-s', loading: 'lazy' });
+  });
 }
 
 function copyServiceIcons(eleventyConfig) {
@@ -26,7 +31,7 @@ function copyServiceIcons(eleventyConfig) {
 export default function (eleventyConfig) {
   eleventyConfig.setTemplateFormats(['njk']);
   eleventyConfig.addGlobalData('services', SERVICES);
-  copyPlaylistArt(eleventyConfig);
+  addCoverArt(eleventyConfig);
   copyServiceIcons(eleventyConfig);
   eleventyConfig.addWatchTarget('src/');
   eleventyConfig.addWatchTarget(playlistsDir());

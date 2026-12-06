@@ -51,7 +51,7 @@ function listOtherServicePlaylists(wholeList) {
   return buttons;
 }
 
-function prepareSong(song) {
+function prepareSong(song, folderPath) {
   const serviceLinks = [];
   const exactServiceIds = [];
   for (const service of SERVICES) {
@@ -67,10 +67,11 @@ function prepareSong(song) {
     spotifyUrl: serviceLinks.find(link => link.id === 'spotify').url,
     serviceLinks,
     exactIds: exactServiceIds.join(' '),
+    artFile: song.art && join(folderPath, song.art),
   };
 }
 
-function preparePlaylist(playlist) {
+function preparePlaylist(playlist, folderPath) {
   const wholeList = playlist.wholeList ?? {};
   return {
     ...playlist,
@@ -79,7 +80,7 @@ function preparePlaylist(playlist) {
     soundiizUrl: wholeList.soundiiz,
     otherServicePlaylists: listOtherServicePlaylists(wholeList),
     listText: listAsText(playlist.songs),
-    songs: playlist.songs.map(prepareSong),
+    songs: playlist.songs.map(song => prepareSong(song, folderPath)),
   };
 }
 
@@ -91,7 +92,7 @@ export default async function () {
       console.warn(`build: skipping ${folderPath}, it has no playlist.json`);
       continue;
     }
-    playlists.push(preparePlaylist(await readPlaylist(folderPath, folderName)));
+    playlists.push(preparePlaylist(await readPlaylist(folderPath, folderName), folderPath));
   }
   return playlists.sort((a, b) => (b.savedOn ?? '').localeCompare(a.savedOn ?? ''));
 }

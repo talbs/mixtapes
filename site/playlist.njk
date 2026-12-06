@@ -50,7 +50,7 @@ hasPageScript: true
         <li>
           <a class="song" href="{{ song.spotifyUrl }}" target="_blank" rel="noopener"{% for link in song.serviceLinks %} data-{{ link.id }}="{{ link.url }}"{% endfor %} data-exact="{{ song.exactIds }}">
             <span class="rank wa-color-text-quiet wa-text-end" aria-hidden="true">{{ loop.index }}</span>
-            {% if song.art %}<img class="art wa-border-radius-s" src="{{ song.art }}" alt="" loading="lazy" />{% else %}<span class="art wa-border-radius-s"></span>{% endif %}
+            {% if song.artFile %}{% coverArt song.artFile %}{% else %}<span class="art wa-border-radius-s"></span>{% endif %}
             <span class="wa-stack wa-gap-0"><span class="title wa-font-weight-semibold">{{ song.title }}</span> <span class="wa-caption-s">{{ song.artistsText }}</span></span>
             <span class="opens-in wa-visually-hidden">opens in Spotify (new tab)</span>
             <wa-icon class="wa-color-text-quiet wa-font-size-l" library="services" name="spotify"></wa-icon>
