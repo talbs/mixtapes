@@ -3,10 +3,10 @@ permalink: /index.html
 assetBase: assets/
 ---
 {% extends "layout.njk" %}
-{% set metaTitle = "Playlists" %}
+{% set metaTitle = site.title %}
 {% block body %}
     <main>
-      <h1>Playlists</h1>
+      <h1>{{ site.title }}</h1>
       <ul>
         {%- for playlist in playlists %}
         <li><a href="{{ playlist.slug }}/">{{ playlist.title }}</a></li>

@@ -34,9 +34,7 @@ function describeIntro(playlist) {
   } else if (playlist.owner) {
     sentences.push(`A playlist by ${playlist.owner}.`);
   }
-  if (playlist.savedOn) {
-    sentences.push(`Saved ${savedOnFormat.format(new Date(playlist.savedOn))}.`);
-  }
+  sentences.push(`Saved ${savedOnFormat.format(new Date(playlist.savedOn))}.`);
   return sentences.join(' ');
 }
 
@@ -77,6 +75,7 @@ function preparePlaylist(playlist, folderPath) {
     ...playlist,
     pageTitle: playlist.owner ? `${playlist.title} · ${playlist.owner}` : playlist.title,
     introText: describeIntro(playlist),
+    feedUpdated: `${playlist.savedOn}T12:00:00Z`,
     soundiizUrl: wholeList.soundiiz,
     otherServicePlaylists: listOtherServicePlaylists(wholeList),
     listText: listAsText(playlist.songs),
@@ -94,5 +93,5 @@ export default async function () {
     }
     playlists.push(preparePlaylist(await readPlaylist(folderPath, folderName), folderPath));
   }
-  return playlists.sort((a, b) => (b.savedOn ?? '').localeCompare(a.savedOn ?? ''));
+  return playlists.sort((a, b) => b.savedOn.localeCompare(a.savedOn));
 }
