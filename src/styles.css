@@ -4,6 +4,7 @@
 @import '@awesome.me/webawesome/dist/styles/utilities/text.css';
 @import '@awesome.me/webawesome/dist/styles/utilities/border-radius.css';
 @import '@awesome.me/webawesome/dist/styles/utilities/visually-hidden.css';
+@import './styles/tokens.css';
 
 .whole-list:has(:not(:defined)),
 .service-bar:has(:not(:defined)) {

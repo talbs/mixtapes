@@ -1,0 +1,121 @@
+@font-face {
+  font-family: 'Cartridge';
+  src: url('/assets/fonts/Cartridge-Bold.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Funnel Sans';
+  src: url('/assets/fonts/FunnelSans.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('/assets/fonts/MartianMono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hepta Slab';
+  src: url('/assets/fonts/HeptaSlab.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --wa-color-brand-95: oklch(95.9% 0.042 85);
+  --wa-color-brand-90: oklch(92.4% 0.078 85);
+  --wa-color-brand-80: oklch(83.8% 0.106 85);
+  --wa-color-brand-70: oklch(75.2% 0.127 85);
+  --wa-color-brand-60: oklch(67.2% 0.138 85);
+  --wa-color-brand-50: oklch(56.7% 0.116 85);
+  --wa-color-brand-40: oklch(46.7% 0.096 85);
+  --wa-color-brand-30: oklch(39.5% 0.081 85);
+  --wa-color-brand-20: oklch(32.1% 0.066 85);
+  --wa-color-brand-10: oklch(23.5% 0.048 85);
+  --wa-color-brand-05: oklch(18.4% 0.038 85);
+  --wa-color-brand: oklch(84.3% 0.141 85);
+  --wa-color-brand-on: var(--wa-color-brand-10);
+
+  --wa-color-neutral-95: oklch(95.9% 0.007 85);
+  --wa-color-neutral-90: oklch(92.3% 0.012 85);
+  --wa-color-neutral-80: oklch(83.7% 0.015 85);
+  --wa-color-neutral-70: oklch(75.2% 0.018 85);
+  --wa-color-neutral-60: oklch(66.9% 0.019 85);
+  --wa-color-neutral-50: oklch(56.4% 0.021 85);
+  --wa-color-neutral-40: oklch(46.5% 0.02 85);
+  --wa-color-neutral-30: oklch(39.2% 0.018 85);
+  --wa-color-neutral-20: oklch(31.9% 0.015 85);
+  --wa-color-neutral-10: oklch(23.5% 0.012 85);
+  --wa-color-neutral-05: oklch(18.3% 0.009 85);
+
+  --page: var(--wa-color-neutral-05);
+  --well: var(--wa-color-neutral-10);
+  --recess: var(--wa-color-neutral-05);
+  --key: var(--wa-color-neutral-20);
+  --line: var(--wa-color-neutral-30);
+  --tape: var(--wa-color-neutral-40);
+  --ink: var(--wa-color-neutral-95);
+  --ink-quiet: var(--wa-color-neutral-70);
+  --lamp: var(--wa-color-brand);
+
+  --wa-color-surface-default: var(--page);
+  --wa-color-surface-raised: var(--well);
+  --wa-color-surface-lowered: var(--page);
+  --wa-color-surface-border: var(--line);
+  --wa-color-text-normal: var(--ink);
+  --wa-color-text-quiet: var(--ink-quiet);
+  --wa-color-text-link: var(--lamp);
+  --wa-color-focus: var(--lamp);
+  --wa-shadow-s: none;
+  --wa-shadow-m: none;
+  --wa-shadow-l: none;
+
+  --font-display: 'Cartridge', 'Arial Narrow', sans-serif;
+  --font-label: 'Martian Mono', ui-monospace, monospace;
+  --font-phony: 'Hepta Slab', Rockwell, serif;
+  --wa-font-family-body: 'Funnel Sans', system-ui, sans-serif;
+  --weight-label: 500;
+  --track-label: 0.08em;
+
+  --type-title: var(--wa-font-size-2xl);
+  --type-heading: var(--wa-font-size-l);
+  --type-body: var(--wa-font-size-m);
+  --type-detail: var(--wa-font-size-s);
+  --type-fine: var(--wa-font-size-xs);
+  --leading-title: 1;
+  --leading-heading: 1.2;
+  --leading-body: 1.5;
+  --leading-detail: 1.35;
+  --leading-fine: 1.3;
+
+  --gutter: var(--wa-space-l);
+
+  --corner-body: 24px;
+  --corner-part: 8px;
+  --corner-key: 4px;
+
+  --ease-clunk: cubic-bezier(0.55, 0, 1, 0.75);
+  --ease-spin: cubic-bezier(0.1, 0.6, 0.3, 1);
+  --ease-slide: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  color-scheme: dark;
+}
+
+@media (width < 22.5rem) {
+  :root {
+    --gutter: var(--wa-space-m);
+  }
+}
+
+@media (width >= 62rem) {
+  :root {
+    --type-title: var(--wa-font-size-3xl);
+    --gutter: var(--wa-space-3xl);
+    --corner-body: 32px;
+  }
+}

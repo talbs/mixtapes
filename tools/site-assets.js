@@ -116,6 +116,7 @@ export async function bundleAssets(assetsDir) {
     entryPoints: [`${SRC}styles.css`],
     bundle: true,
     minify: true,
+    external: ['/assets/*'],
     outfile: join(assetsDir, 'styles.css'),
     logLevel: 'warning',
   });
