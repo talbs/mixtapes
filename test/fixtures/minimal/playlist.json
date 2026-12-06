@@ -1,0 +1,8 @@
+{
+  "title": "Minimal",
+  "slug": "minimal",
+  "songs": [
+    { "title": "Not Like Us", "artists": ["Kendrick Lamar"] },
+    { "title": "Right Back to It", "artists": ["Waxahatchee", "MJ Lenderman"] }
+  ]
+}

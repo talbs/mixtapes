@@ -1,0 +1,122 @@
+@import '@awesome.me/webawesome/dist/styles/themes/default.css';
+@import '@awesome.me/webawesome/dist/styles/utilities/layout.css';
+@import '@awesome.me/webawesome/dist/styles/utilities/gap.css';
+@import '@awesome.me/webawesome/dist/styles/utilities/text.css';
+@import '@awesome.me/webawesome/dist/styles/utilities/border-radius.css';
+@import '@awesome.me/webawesome/dist/styles/utilities/visually-hidden.css';
+
+.whole-list:has(:not(:defined)),
+.service-bar:has(:not(:defined)) {
+  display: none;
+}
+
+wa-icon:not(:defined) {
+  visibility: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--wa-color-surface-lowered);
+}
+
+main,
+footer {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding-inline: var(--wa-space-m);
+}
+
+main {
+  padding-block: var(--wa-space-xl) var(--wa-space-3xl);
+}
+
+footer {
+  padding-block-end: var(--wa-space-xl);
+}
+
+h1 {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  margin: var(--wa-space-xs) 0 0;
+}
+
+.whole-list {
+  margin-block-start: var(--wa-space-l);
+}
+
+.whole-list h2 {
+  margin: 0 0 var(--wa-space-s);
+}
+
+.service-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  margin-block-start: var(--wa-space-xl);
+  padding-block: var(--wa-space-s);
+  background: var(--wa-color-surface-lowered);
+  border-block-end: 1px solid var(--wa-color-surface-border);
+}
+
+.service-bar wa-select::part(form-control) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wa-space-s);
+}
+
+.service-bar wa-select::part(form-control-label) {
+  margin-block-end: 0;
+}
+
+.service-bar wa-select::part(form-control-input) {
+  flex: 0 1 12rem;
+}
+
+.service-bar wa-select::part(combobox) {
+  min-block-size: 44px;
+}
+
+.songs {
+  margin: 0;
+}
+
+.songs li + li {
+  border-block-start: 1px solid var(--wa-color-surface-border);
+}
+
+.song {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3ch 48px 1fr auto;
+  gap: var(--wa-space-s);
+  align-items: center;
+  padding-block: var(--wa-space-s);
+  color: inherit;
+  text-decoration: none;
+}
+
+.song:hover .title {
+  text-decoration: underline;
+}
+
+.song .rank {
+  font-variant-numeric: tabular-nums;
+}
+
+.song .art {
+  display: block;
+  inline-size: 48px;
+  block-size: 48px;
+}
+
+.song span.art {
+  background: var(--wa-color-neutral-fill-normal);
+}
+
+.song .title {
+  line-height: var(--wa-line-height-condensed);
+}

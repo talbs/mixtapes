@@ -9,8 +9,8 @@
     "add": "node --env-file-if-exists=.env tools/add.js",
     "build": "node tools/build.js",
     "dev": "node tools/serve.js",
-    "format": "prettier --write src tools test *.js package.json .claude/launch.json",
-    "test": "prettier --check src tools test *.js package.json .claude/launch.json && eslint src/styles.css && node --test && TZ=Asia/Tokyo node --test"
+    "format": "prettier --write src tools test *.js package.json",
+    "test": "prettier --check src tools test *.js package.json && eslint src/styles.css && node --test && TZ=Asia/Tokyo node --test"
   },
   "dependencies": {
     "@awesome.me/webawesome": "3.14.0"
