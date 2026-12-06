@@ -27,8 +27,45 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      # A new key each run saves what the run added; restore-keys brings back the newest earlier save.
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: eleventy-cache-${{ github.run_id }}
+          restore-keys: eleventy-cache-
+      # The tests build the site, so they need the icons too.
       - run: npm test
+        env:
+          FONTAWESOME_API_TOKEN: ${{ secrets.FONTAWESOME_API_TOKEN }}
+
+      # The title font is licensed and stays out of the repo, so it arrives as a secret.
+      # A missing or damaged font stops the deploy: fallback titles should never go live unnoticed.
+      # A woff2 file starts with the letters wOF2 and stores its own length in bytes 8 to 11, so a cut-off secret is caught too.
+      - name: Add the title font
+        env:
+          CARTRIDGE_BOLD_WOFF2_BASE64: ${{ secrets.CARTRIDGE_BOLD_WOFF2_BASE64 }}
+        run: |
+          if [ -z "$CARTRIDGE_BOLD_WOFF2_BASE64" ]; then
+            echo "::error::The CARTRIDGE_BOLD_WOFF2_BASE64 secret is missing or empty."
+            exit 1
+          fi
+          font_file=site/assets/fonts/Cartridge-Bold.woff2
+          mkdir -p site/assets/fonts
+          printf '%s' "$CARTRIDGE_BOLD_WOFF2_BASE64" | base64 --decode > "$font_file"
+          if [ "$(head -c 4 "$font_file")" != "wOF2" ]; then
+            echo "::error::The CARTRIDGE_BOLD_WOFF2_BASE64 secret did not decode to a woff2 file."
+            exit 1
+          fi
+          length_in_header=$((16#$(xxd -s 8 -l 4 -p "$font_file")))
+          length_on_disk=$(wc -c < "$font_file" | tr -d ' ')
+          if [ "$length_in_header" != "$length_on_disk" ]; then
+            echo "::error::The CARTRIDGE_BOLD_WOFF2_BASE64 secret is cut off: the font should be $length_in_header bytes and is $length_on_disk."
+            exit 1
+          fi
+
       - run: npm run build
+        env:
+          FONTAWESOME_API_TOKEN: ${{ secrets.FONTAWESOME_API_TOKEN }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
