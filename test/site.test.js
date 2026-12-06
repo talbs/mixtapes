@@ -32,3 +32,10 @@ test('page text is escaped', async () => {
   assert.ok(!html.includes('"><script>'));
   assert.ok(html.includes('Tom &amp; Jerry'));
 });
+
+test('the feed has one escaped entry per playlist', async () => {
+  const feed = await readFile(join(distDir, 'feed.xml'), 'utf8');
+  assert.equal(feed.match(/<entry>/g)?.length, 2);
+  assert.ok(!feed.includes('<script>'));
+  assert.ok(feed.includes('Tom &amp; Jerry'));
+});

@@ -75,6 +75,7 @@ function preparePlaylist(playlist, folderPath) {
     ...playlist,
     pageTitle: playlist.owner ? `${playlist.title} · ${playlist.owner}` : playlist.title,
     introText: describeIntro(playlist),
+    feedUpdated: `${playlist.savedOn}T12:00:00Z`,
     soundiizUrl: wholeList.soundiiz,
     otherServicePlaylists: listOtherServicePlaylists(wholeList),
     listText: listAsText(playlist.songs),

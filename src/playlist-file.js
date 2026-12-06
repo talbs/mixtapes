@@ -1,9 +1,14 @@
 import { readdirSync } from 'node:fs';
 
 const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 export function isFilledString(value) {
   return typeof value === 'string' && value.trim() !== '';
+}
+
+function isIsoDate(value) {
+  return typeof value === 'string' && isoDatePattern.test(value) && !Number.isNaN(Date.parse(value));
 }
 
 export function playlistsDir() {
@@ -52,8 +57,7 @@ export function validatePlaylist(data) {
     problems.push(slugIssue);
   }
 
-  const isSavedOnDate = /^\d{4}-\d{2}-\d{2}$/.test(data.savedOn ?? '') && !Number.isNaN(Date.parse(data.savedOn));
-  if (!isSavedOnDate) {
+  if (!isIsoDate(data.savedOn)) {
     problems.push('savedOn must be a date in YYYY-MM-DD form, like 2026-12-03.');
   }
 

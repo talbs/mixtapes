@@ -1,0 +1,25 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title }}</title>
+  <id>{{ site.url }}/</id>
+  <link href="{{ site.url }}/" />
+  <link rel="self" href="{{ site.url }}/feed.xml" />
+  <updated>{{ playlists[0].feedUpdated }}</updated>
+  <author><name>talbs</name></author>
+  {%- for playlist in playlists %}
+  {%- set entryUrl = site.url + '/' + playlist.slug + '/' %}
+  <entry>
+    <title>{{ playlist.title }}</title>
+    <id>{{ entryUrl }}</id>
+    <link href="{{ entryUrl }}" />
+    <updated>{{ playlist.feedUpdated }}</updated>
+    <content type="text">{{ playlist.introText }}
+
+{{ playlist.listText }}</content>
+  </entry>
+  {%- endfor %}
+</feed>
