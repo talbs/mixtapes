@@ -20,7 +20,7 @@ hasPageScript: true
         <div class="wa-cluster wa-gap-s">
           {%- if playlist.source %}
           <wa-button href="{{ playlist.source }}" variant="neutral" appearance="accent">
-            <wa-icon slot="start" library="services" name="spotify"></wa-icon>
+            <wa-icon slot="start" family="brands" name="spotify"></wa-icon>
             Open the playlist in Spotify
           </wa-button>
           {%- endif %}
@@ -53,7 +53,7 @@ hasPageScript: true
             {% if song.artFile %}{% coverArt song.artFile %}{% else %}<span class="art wa-border-radius-s"></span>{% endif %}
             <span class="wa-stack wa-gap-0"><span class="title wa-font-weight-semibold">{{ song.title }}</span> <span class="wa-caption-s">{{ song.artistsText }}</span></span>
             <span class="opens-in wa-visually-hidden">opens in Spotify (new tab)</span>
-            <wa-icon class="wa-color-text-quiet wa-font-size-l" library="services" name="spotify"></wa-icon>
+            <wa-icon class="wa-color-text-quiet wa-font-size-l" family="brands" name="spotify"></wa-icon>
           </a>
         </li>
         {%- endfor %}

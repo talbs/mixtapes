@@ -2,6 +2,7 @@ import { build } from 'esbuild';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readAttribute } from './icons.js';
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 const SYSTEM_ICONS_MARKER = '// src/components/icon/library.system.ts';
@@ -10,10 +11,6 @@ const SYSTEM_ICONS_TO_KEEP = {
   // circle-question is what the system library shows for a name it doesn't have.
   regular: ['copy', 'circle-xmark', 'circle-question'],
 };
-
-function readAttribute(tag, attribute) {
-  return tag.match(new RegExp(`\\s${attribute}="([^"]*)"`))?.[1];
-}
 
 function removeUnusedSystemIcons(source) {
   const keptLines = [];
@@ -128,6 +125,7 @@ export async function bundleAssets(assetsDir) {
     bundle: true,
     minify: true,
     format: 'esm',
+    external: ['/assets/*'],
     outfile: join(assetsDir, 'page.js'),
     logLevel: 'warning',
     plugins: [keepOnlyUsedSystemIcons()],

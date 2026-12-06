@@ -1,12 +1,13 @@
+import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import Image from '@11ty/eleventy-img';
 import { playlistsDir } from './src/playlist-file.js';
 import { SERVICES } from './src/services.js';
+import { writeIcons } from './tools/icons.js';
 import { bundleAssets } from './tools/site-assets.js';
 import { checkPages } from './tools/site-checks.js';
 import site from './site/_data/site.json' with { type: 'json' };
 
-const BRAND_ICONS = 'node_modules/@fortawesome/fontawesome-free/svgs/brands';
 // Twice --art-size in src/styles.css, so covers stay sharp on high-density screens.
 const ART_WIDTH = 96;
 
@@ -22,17 +23,19 @@ function addCoverArt(eleventyConfig) {
   });
 }
 
-function copyServiceIcons(eleventyConfig) {
-  for (const service of SERVICES) {
-    eleventyConfig.addPassthroughCopy({ [`${BRAND_ICONS}/${service.id}.svg`]: `assets/icons/${service.id}.svg` });
-  }
+if (existsSync('.env')) {
+  process.loadEnvFile();
+}
+
+function copyFonts(eleventyConfig) {
+  eleventyConfig.addPassthroughCopy({ 'site/assets/open-fonts': 'assets/fonts', 'site/assets/fonts': 'assets/fonts' });
 }
 
 export default function (eleventyConfig) {
   eleventyConfig.setTemplateFormats(['njk']);
   eleventyConfig.addGlobalData('services', SERVICES);
   addCoverArt(eleventyConfig);
-  copyServiceIcons(eleventyConfig);
+  copyFonts(eleventyConfig);
   eleventyConfig.addWatchTarget('src/');
   eleventyConfig.addWatchTarget(playlistsDir());
   // The dev server would otherwise patch the open page in place, which puts every row back on Spotify while the dropdown still shows the visitor's service.
@@ -40,6 +43,7 @@ export default function (eleventyConfig) {
   eleventyConfig.on('eleventy.after', async ({ directories, results }) => {
     await bundleAssets(join(directories.output, 'assets'));
     const pages = results.filter(result => result.outputPath?.endsWith('.html'));
+    await writeIcons(pages, join(directories.output, 'assets'));
     await checkPages(pages, directories.output, site.url);
   });
 
