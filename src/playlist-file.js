@@ -1,10 +1,45 @@
 import { readdirSync } from 'node:fs';
+import { DATED_KINDS, KINDS } from './tape-facts.js';
 
 const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 export function isFilledString(value) {
   return typeof value === 'string' && value.trim() !== '';
+}
+
+function isWholeNumberBetween(value, lowest, highest) {
+  return Number.isInteger(value) && value >= lowest && value <= highest;
+}
+
+function tapeFieldProblems(data) {
+  const problems = [];
+  if (data.hue !== undefined && !(typeof data.hue === 'number' && data.hue >= 0 && data.hue <= 360)) {
+    problems.push('hue must be a number from 0 to 360, like 85.');
+  }
+  if (data.kind !== undefined && !KINDS.includes(data.kind)) {
+    problems.push(`"${data.kind}" is not a kind. Use annual, quarterly, monthly or mix.`);
+  }
+  if (data.year !== undefined && !Number.isInteger(data.year)) {
+    problems.push('year must be a whole number, like 2026.');
+  }
+  if (data.quarter !== undefined && !isWholeNumberBetween(data.quarter, 1, 4)) {
+    problems.push('quarter must be a whole number from 1 to 4.');
+  }
+  if (data.month !== undefined && !isWholeNumberBetween(data.month, 1, 12)) {
+    problems.push('month must be a whole number from 1 to 12.');
+  }
+
+  if (DATED_KINDS.includes(data.kind) && data.year === undefined) {
+    problems.push(`A ${data.kind} tape needs a year.`);
+  }
+  if (data.kind === 'quarterly' && data.quarter === undefined) {
+    problems.push('A quarterly tape needs a quarter.');
+  }
+  if (data.kind === 'monthly' && data.month === undefined) {
+    problems.push('A monthly tape needs a month.');
+  }
+  return problems;
 }
 
 function isIsoDate(value) {
@@ -60,6 +95,8 @@ export function validatePlaylist(data) {
   if (!isIsoDate(data.savedOn)) {
     problems.push('savedOn must be a date in YYYY-MM-DD form, like 2026-12-03.');
   }
+
+  problems.push(...tapeFieldProblems(data));
 
   if (!Array.isArray(data.songs) || data.songs.length === 0) {
     problems.push('The playlist has no songs.');
