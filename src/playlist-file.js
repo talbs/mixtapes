@@ -52,6 +52,11 @@ export function validatePlaylist(data) {
     problems.push(slugIssue);
   }
 
+  const isSavedOnDate = /^\d{4}-\d{2}-\d{2}$/.test(data.savedOn ?? '') && !Number.isNaN(Date.parse(data.savedOn));
+  if (!isSavedOnDate) {
+    problems.push('savedOn must be a date in YYYY-MM-DD form, like 2026-12-03.');
+  }
+
   if (!Array.isArray(data.songs) || data.songs.length === 0) {
     problems.push('The playlist has no songs.');
     return problems;

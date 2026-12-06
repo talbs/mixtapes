@@ -1,6 +1,7 @@
 {
   "title": "Minimal",
   "slug": "minimal",
+  "savedOn": "2026-01-01",
   "songs": [
     { "title": "Not Like Us", "artists": ["Kendrick Lamar"] },
     { "title": "Right Back to It", "artists": ["Waxahatchee", "MJ Lenderman"] }
