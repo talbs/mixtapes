@@ -5,9 +5,11 @@ import { fileURLToPath } from 'node:url';
 import { readAttribute } from './icons.js';
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
+
+export const PAGE_SCRIPTS = ['tape', 'index'];
 const SYSTEM_ICONS_MARKER = '// src/components/icon/library.system.ts';
 const SYSTEM_ICONS_TO_KEEP = {
-  solid: ['check', 'chevron-down', 'xmark'],
+  solid: ['bars', 'check', 'chevron-down', 'xmark'],
   // circle-question is what the system library shows for a name it doesn't have.
   regular: ['copy', 'circle-xmark', 'circle-question'],
 };
@@ -116,18 +118,18 @@ export async function bundleAssets(assetsDir) {
     entryPoints: [`${SRC}styles.css`],
     bundle: true,
     minify: true,
-    external: ['/assets/*'],
+    external: ['/assets/fonts/*'],
     outfile: join(assetsDir, 'styles.css'),
     logLevel: 'warning',
   });
 
   await build({
-    entryPoints: [`${SRC}page.js`],
+    entryPoints: PAGE_SCRIPTS.map(script => `${SRC}${script}.js`),
     bundle: true,
     minify: true,
     format: 'esm',
     external: ['/assets/icons.js'],
-    outfile: join(assetsDir, 'page.js'),
+    outdir: assetsDir,
     logLevel: 'warning',
     plugins: [keepOnlyUsedSystemIcons()],
   });

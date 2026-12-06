@@ -1,20 +1,9 @@
 import '@awesome.me/webawesome/dist/components/button/button.js';
 import '@awesome.me/webawesome/dist/components/select/select.js';
 import '@awesome.me/webawesome/dist/components/option/option.js';
-import '@awesome.me/webawesome/dist/components/icon/icon.js';
 import '@awesome.me/webawesome/dist/components/copy-button/copy-button.js';
-import { registerIconLibrary } from '@awesome.me/webawesome/dist/components/icon/library.js';
-import defaultLibrary from '@awesome.me/webawesome/dist/components/icon/library.default.js';
-import icons from '/assets/icons.js';
+import './frame.js';
 import { findService } from './services.js';
-
-registerIconLibrary('default', {
-  resolver: (name, family) => {
-    const svg = icons[`${family || 'classic'}/${name}`];
-    return svg ? `data:image/svg+xml,${encodeURIComponent(svg)}` : '';
-  },
-  mutator: defaultLibrary.mutator,
-});
 
 const servicePicker = document.getElementById('service');
 const searchNote = document.getElementById('search-note');

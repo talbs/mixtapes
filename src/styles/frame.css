@@ -1,0 +1,28 @@
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+
+wa-icon:not(:defined) {
+  visibility: hidden;
+}
+
+wa-page {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+
+wa-page > main,
+wa-page > footer {
+  padding: var(--gutter);
+}
+
+wa-dialog p {
+  margin-block: 0 var(--wa-space-s);
+  max-inline-size: 36em;
+}
