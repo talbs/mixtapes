@@ -27,7 +27,7 @@ wa-dialog p {
   max-inline-size: 36em;
 }
 
-:where(:is(main, footer, wa-dialog) a:not([class])) {
+:where(:is(main, footer, wa-dialog) a) {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-style: solid;
@@ -36,17 +36,17 @@ wa-dialog p {
   text-underline-offset: 0.35em;
 }
 
-:where(:is(main, footer, wa-dialog) a:not([class]):hover) {
+:where(:is(main, footer, wa-dialog) a:hover) {
   text-decoration-thickness: var(--link-hover-thickness);
   text-decoration-color: var(--lamp);
 }
 
-:where(:is(main, footer, wa-dialog) a:not([class]):active) {
+:where(:is(main, footer, wa-dialog) a:active) {
   color: var(--lamp);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :where(:is(main, footer, wa-dialog) a:not([class])) {
+  :where(:is(main, footer, wa-dialog) a) {
     transition-property: text-decoration-color;
     transition-duration: var(--wa-transition-fast);
     transition-timing-function: var(--wa-transition-easing);
