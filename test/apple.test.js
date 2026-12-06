@@ -27,22 +27,24 @@ test('apple lookup matches strictly', async () => {
   };
   const rows = [
     [
+      'skips a cover for the original',
       notLikeUs,
       { results: [pianoCover, kendrickTrack] },
       'https://music.apple.com/us/album/not-like-us/1744776162?i=1744776167',
     ],
-    [notLikeUs, { results: [pianoCover] }, null],
-    [notLikeUs, { results: [liveVersion] }, null],
+    ['a cover only', notLikeUs, { results: [pianoCover] }, null],
+    ['a live version only', notLikeUs, { results: [liveVersion] }, null],
     [
+      'a featured artist in the title',
       rightBackToIt,
       { results: [waxahatcheeTrack] },
       'https://music.apple.com/us/album/right-back-to-it/1720000000?i=1720000001',
     ],
-    [notLikeUs, { results: [] }, null],
-    [notLikeUs, new Error('network down'), null],
+    ['no results', notLikeUs, { results: [] }, null],
+    ['network error', notLikeUs, new Error('network down'), null],
   ];
 
-  for (const [song, response, expectedLink] of rows) {
+  for (const [label, song, response, expectedLink] of rows) {
     async function fakeFetchJson() {
       if (response instanceof Error) {
         throw response;
@@ -50,6 +52,6 @@ test('apple lookup matches strictly', async () => {
       return response;
     }
 
-    assert.equal(await findAppleLink(song, fakeFetchJson), expectedLink);
+    assert.equal(await findAppleLink(song, fakeFetchJson), expectedLink, label);
   }
 });
