@@ -26,3 +26,29 @@ wa-dialog p {
   margin-block: 0 var(--wa-space-s);
   max-inline-size: 36em;
 }
+
+:where(:is(main, footer, wa-dialog) a:not([class])) {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: color-mix(in oklab, currentColor 34%, transparent);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.35em;
+}
+
+:where(:is(main, footer, wa-dialog) a:not([class]):hover) {
+  text-decoration-thickness: var(--link-hover-thickness);
+  text-decoration-color: var(--lamp);
+}
+
+:where(:is(main, footer, wa-dialog) a:not([class]):active) {
+  color: var(--lamp);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(:is(main, footer, wa-dialog) a:not([class])) {
+    transition-property: text-decoration-color;
+    transition-duration: var(--wa-transition-fast);
+    transition-timing-function: var(--wa-transition-easing);
+  }
+}

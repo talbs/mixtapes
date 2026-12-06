@@ -81,6 +81,7 @@
   --wa-font-family-body: 'Funnel Sans', system-ui, sans-serif;
   --weight-label: 500;
   --track-label: 0.08em;
+  --link-hover-thickness: max(1px, 0.1em);
 
   --type-title: var(--wa-font-size-2xl);
   --type-heading: var(--wa-font-size-l);
