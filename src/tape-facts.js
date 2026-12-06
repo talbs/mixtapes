@@ -1,5 +1,8 @@
 import { SERVICES, linkFor } from './services.js';
 
+export const DATED_KINDS = ['annual', 'quarterly', 'monthly'];
+export const KINDS = [...DATED_KINDS, 'mix'];
+
 const HOUSE_HUE = 85;
 const YEAR_PATTERNS = ['slant', 'dots', 'lines'];
 

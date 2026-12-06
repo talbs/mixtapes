@@ -1,8 +1,8 @@
 import { readdirSync } from 'node:fs';
+import { DATED_KINDS, KINDS } from './tape-facts.js';
 
 const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
-const KINDS = ['annual', 'quarterly', 'monthly', 'mix'];
 
 export function isFilledString(value) {
   return typeof value === 'string' && value.trim() !== '';
@@ -30,8 +30,7 @@ function tapeFieldProblems(data) {
     problems.push('month must be a whole number from 1 to 12.');
   }
 
-  const isDatedKind = data.kind === 'annual' || data.kind === 'quarterly' || data.kind === 'monthly';
-  if (isDatedKind && data.year === undefined) {
+  if (DATED_KINDS.includes(data.kind) && data.year === undefined) {
     problems.push(`A ${data.kind} tape needs a year.`);
   }
   if (data.kind === 'quarterly' && data.quarter === undefined) {

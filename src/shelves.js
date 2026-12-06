@@ -1,9 +1,7 @@
-import { kindOf } from './tape-facts.js';
-
-const KIND_ORDER = ['annual', 'quarterly', 'monthly'];
+import { DATED_KINDS, kindOf } from './tape-facts.js';
 
 function compareInsideYear(a, b) {
-  const kindGap = KIND_ORDER.indexOf(kindOf(a)) - KIND_ORDER.indexOf(kindOf(b));
+  const kindGap = DATED_KINDS.indexOf(kindOf(a)) - DATED_KINDS.indexOf(kindOf(b));
   if (kindGap !== 0) {
     return kindGap;
   }
