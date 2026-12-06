@@ -4,3 +4,5 @@ dist/
 .env
 .spotify-token.json
 .claude/plans/
+site/assets/fonts/
+.cache/
