@@ -15,6 +15,13 @@ test('hand-written file rules', () => {
     ['missing songs', { ...minimal, songs: undefined }, 1],
     ['missing savedOn', { ...minimal, savedOn: undefined }, 1],
     ['savedOn with a time', { ...minimal, savedOn: '2026-12-03T10:00' }, 1],
+    ['all new fields', { ...minimal, hue: 15, kind: 'monthly', year: 2026, month: 11 }, 0],
+    ['hue out of range', { ...minimal, hue: 400 }, 1],
+    ['an unknown kind', { ...minimal, kind: 'weekly' }, 1],
+    ['a dated kind with no year', { ...minimal, kind: 'annual' }, 1],
+    ['a monthly tape with no month', { ...minimal, kind: 'monthly', year: 2026 }, 1],
+    ['a quarterly tape with no quarter', { ...minimal, kind: 'quarterly', year: 2026 }, 1],
+    ['month out of range', { ...minimal, kind: 'monthly', year: 2026, month: 13 }, 1],
   ];
   for (const [label, data, expectedCount] of rows) {
     assert.equal(validatePlaylist(data).length, expectedCount, label);
