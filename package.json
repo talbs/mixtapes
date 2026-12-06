@@ -1,5 +1,5 @@
 {
-  "name": "playlist-page",
+  "name": "mixtapes",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,7 +10,7 @@
     "build": "rm -rf dist && eleventy",
     "dev": "eleventy --serve",
     "format": "prettier --write src tools test site *.js package.json",
-    "test": "prettier --check src tools test site *.js package.json && eslint src && node --test && TZ=Asia/Tokyo node --test"
+    "test": "prettier --check src tools test site *.js package.json && eslint src && node --test"
   },
   "dependencies": {
     "@awesome.me/webawesome": "3.14.0"

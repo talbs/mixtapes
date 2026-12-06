@@ -12,7 +12,7 @@ export function withoutCredit(title) {
   return title.replace(trailingCreditParenthetical, '');
 }
 
-export function cleanTitle(title) {
+function cleanTitle(title) {
   const tagStart = title.indexOf(' - ');
   const titleWithoutTag = tagStart === -1 ? title : title.slice(0, tagStart);
   return withoutCredit(titleWithoutTag);
@@ -22,13 +22,17 @@ export function searchText(song) {
   return `${song.artists.join(' ')} ${cleanTitle(song.title)}`;
 }
 
+export function findService(serviceId) {
+  return SERVICES.find(service => service.id === serviceId);
+}
+
 export function linkFor(song, serviceId) {
   const exactUrl = song.links?.[serviceId];
   if (exactUrl) {
     return { url: exactUrl, isExact: true };
   }
 
-  const service = SERVICES.find(candidate => candidate.id === serviceId);
+  const service = findService(serviceId);
   let query = searchText(song);
   // Deezer shows a not-found page when the search path contains an encoded slash (%2F).
   if (serviceId === 'deezer') {

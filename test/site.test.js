@@ -9,7 +9,7 @@ let distDir;
 
 before(async () => {
   process.env.PLAYLISTS_DIR = 'test/fixtures';
-  distDir = await mkdtemp(join(tmpdir(), 'playlist-page-'));
+  distDir = await mkdtemp(join(tmpdir(), 'mixtapes-'));
   const eleventy = new Eleventy('site', distDir, {
     configPath: 'eleventy.config.js',
     quietMode: true,

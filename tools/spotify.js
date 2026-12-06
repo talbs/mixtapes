@@ -1,3 +1,5 @@
+import { isFilledString } from '../src/playlist-file.js';
+
 const apiBase = 'https://api.spotify.com/v1';
 const artWidth = 300;
 
@@ -44,10 +46,6 @@ export async function fetchAllEntries(playlistId, accessToken, fetchPage = fetch
     pageUrl = page.next;
   }
   return entries;
-}
-
-function isFilledString(value) {
-  return typeof value === 'string' && value.trim() !== '';
 }
 
 function imageClosestToArtWidth(images) {

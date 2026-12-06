@@ -4,19 +4,15 @@ import '@awesome.me/webawesome/dist/components/option/option.js';
 import '@awesome.me/webawesome/dist/components/icon/icon.js';
 import '@awesome.me/webawesome/dist/components/copy-button/copy-button.js';
 import { registerIconLibrary } from '@awesome.me/webawesome/dist/components/icon/library.js';
-import { SERVICES } from './services.js';
+import { findService } from './services.js';
 
 registerIconLibrary('services', {
-  resolver: name => `../assets/icons/${name}.svg`,
+  resolver: name => new URL(`icons/${name}.svg`, import.meta.url).href,
 });
 
 const servicePicker = document.getElementById('service');
 const searchNote = document.getElementById('search-note');
 const songLinks = document.getElementById('songs').querySelectorAll('.song');
-
-function findService(serviceId) {
-  return SERVICES.find(service => service.id === serviceId);
-}
 
 function readSavedService() {
   try {

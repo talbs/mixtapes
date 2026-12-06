@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 
-function findThirdPartyLoads(html, css) {
-  const loads = [
-    ...html.matchAll(/\bsrc="((?:https?:)?\/\/[^"]+)"/g),
-    ...html.matchAll(/<link\b[^>]*\bhref="((?:https?:)?\/\/[^"]+)"/g),
-    ...css.matchAll(/url\(["']?((?:https?:)?\/\/[^)"']+)/g),
+function findThirdPartyLoads(html, css, siteHost) {
+  const urls = [
+    ...[...html.matchAll(/\bsrc="((?:https?:)?\/\/[^"]+)"/g)].map(match => match[1]),
+    ...[...html.matchAll(/<link\b[^>]*\bhref="((?:https?:)?\/\/[^"]+)"/g)].map(match => match[1]),
+    ...[...css.matchAll(/url\(["']?((?:https?:)?\/\/[^)"']+)/g)].map(match => match[1]),
   ];
-  const hosts = loads.map(match => new URL(match[1], 'https://localhost').host);
+  const hosts = urls.map(url => new URL(url, 'https://localhost').host).filter(host => host !== siteHost);
   return [...new Set(hosts)];
 }
 
@@ -23,19 +23,22 @@ async function idsPageScriptLooksUp() {
   return lookups.map(match => match[1]);
 }
 
-export async function checkPages(pages, distDir) {
+function loadsPageScript(html) {
+  return /<script\b[^>]*\bsrc="[^"]*\/page\.js"/.test(html);
+}
+
+export async function checkPages(pages, distDir, siteUrl) {
   const css = await readFile(join(distDir, 'assets', 'styles.css'), 'utf8');
   const lookedUpIds = await idsPageScriptLooksUp();
+  const siteHost = new URL(siteUrl).host;
 
   for (const { outputPath, content } of pages) {
-    const strays = findThirdPartyLoads(content, css);
-    if (strays.length) {
-      throw new Error(`${relative(distDir, outputPath)} loads from ${strays.join(', ')}`);
-    }
-  }
-  for (const { outputPath, content } of pages) {
     const name = relative(distDir, outputPath);
-    if (name === 'index.html') {
+    const strays = findThirdPartyLoads(content, css, siteHost);
+    if (strays.length) {
+      throw new Error(`${name} loads from ${strays.join(', ')}`);
+    }
+    if (!loadsPageScript(content)) {
       continue;
     }
     for (const id of lookedUpIds) {

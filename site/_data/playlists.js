@@ -1,23 +1,10 @@
 import { existsSync } from 'node:fs';
-import { readdir, readFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { SERVICES, linkFor, listAsText } from '../../src/services.js';
-import { validatePlaylist } from '../../src/playlist-file.js';
+import { listPlaylistFolders, playlistsDir, validatePlaylist } from '../../src/playlist-file.js';
 
-const monthNames = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
+const savedOnFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
 async function readPlaylist(folderPath, folderName) {
   const filePath = join(folderPath, 'playlist.json');
@@ -40,11 +27,6 @@ async function readPlaylist(folderPath, folderName) {
   return playlist;
 }
 
-function formatSavedOn(savedOn) {
-  const [year, month, day] = savedOn.split('-');
-  return `${monthNames[Number(month) - 1]} ${Number(day)}, ${year}`;
-}
-
 function describeIntro(playlist) {
   const sentences = [];
   if (playlist.description) {
@@ -53,7 +35,7 @@ function describeIntro(playlist) {
     sentences.push(`A playlist by ${playlist.owner}.`);
   }
   if (playlist.savedOn) {
-    sentences.push(`Saved ${formatSavedOn(playlist.savedOn)}.`);
+    sentences.push(`Saved ${savedOnFormat.format(new Date(playlist.savedOn))}.`);
   }
   return sentences.join(' ');
 }
@@ -82,7 +64,7 @@ function prepareSong(song) {
   return {
     ...song,
     artistsText: song.artists.join(', '),
-    spotifyUrl: linkFor(song, 'spotify').url,
+    spotifyUrl: serviceLinks.find(link => link.id === 'spotify').url,
     serviceLinks,
     exactIds: exactServiceIds.join(' '),
   };
@@ -102,15 +84,9 @@ function preparePlaylist(playlist) {
 }
 
 export default async function () {
-  const playlistsDir = process.env.PLAYLISTS_DIR ?? 'playlists';
-  const folders = (await readdir(playlistsDir, { withFileTypes: true }))
-    .filter(entry => entry.isDirectory())
-    .map(entry => entry.name)
-    .sort();
-
   const playlists = [];
-  for (const folderName of folders) {
-    const folderPath = join(playlistsDir, folderName);
+  for (const folderName of listPlaylistFolders()) {
+    const folderPath = join(playlistsDir(), folderName);
     if (!existsSync(join(folderPath, 'playlist.json'))) {
       console.warn(`build: skipping ${folderPath}, it has no playlist.json`);
       continue;
