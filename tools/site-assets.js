@@ -125,7 +125,7 @@ export async function bundleAssets(assetsDir) {
     bundle: true,
     minify: true,
     format: 'esm',
-    external: ['/assets/*'],
+    external: ['/assets/icons.js'],
     outfile: join(assetsDir, 'page.js'),
     logLevel: 'warning',
     plugins: [keepOnlyUsedSystemIcons()],

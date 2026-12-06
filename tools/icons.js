@@ -27,8 +27,9 @@ function keyOf(icon) {
 function listDistinct(icons) {
   const iconsByKey = new Map();
   for (const icon of icons) {
-    if (!iconsByKey.has(keyOf(icon))) {
-      iconsByKey.set(keyOf(icon), icon);
+    const key = keyOf(icon);
+    if (!iconsByKey.has(key)) {
+      iconsByKey.set(key, icon);
     }
   }
   return [...iconsByKey.values()];
@@ -92,7 +93,12 @@ async function fetchIcons(icons, apiToken) {
   if (errors?.length) {
     throw new Error(`Icons: the Font Awesome API said ${errors.map(error => error.message).join('; ')}`);
   }
-  return icons.map((icon, index) => data.release[`i${index}`]?.svgs?.[0]?.html);
+  const svgs = icons.map((icon, index) => data.release[`i${index}`]?.svgs?.[0]?.html);
+  const missingKeys = icons.filter((icon, index) => !svgs[index]).map(keyOf);
+  if (missingKeys.length > 0) {
+    throw new Error(`Icons: Font Awesome has no ${missingKeys.join(', ')}`);
+  }
+  return svgs;
 }
 
 function cachePathOf(icon) {
@@ -104,16 +110,12 @@ async function cacheIcons(icons) {
   if (uncachedIcons.length === 0) {
     return;
   }
-  const uncachedKeys = uncachedIcons.map(keyOf).join(', ');
   const apiToken = process.env.FONTAWESOME_API_TOKEN;
   if (!apiToken) {
+    const uncachedKeys = uncachedIcons.map(keyOf).join(', ');
     throw new Error(`Icons: FONTAWESOME_API_TOKEN isn't set, and these aren't cached: ${uncachedKeys}`);
   }
   const svgs = await fetchIcons(uncachedIcons, apiToken);
-  const missingKeys = uncachedIcons.filter((icon, index) => !svgs[index]).map(keyOf);
-  if (missingKeys.length > 0) {
-    throw new Error(`Icons: Font Awesome has no ${missingKeys.join(', ')}`);
-  }
   for (const [index, icon] of uncachedIcons.entries()) {
     await mkdir(dirname(cachePathOf(icon)), { recursive: true });
     await writeFile(cachePathOf(icon), svgs[index]);

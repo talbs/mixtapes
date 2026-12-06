@@ -8,6 +8,10 @@ import { bundleAssets } from './tools/site-assets.js';
 import { checkPages } from './tools/site-checks.js';
 import site from './site/_data/site.json' with { type: 'json' };
 
+if (existsSync('.env')) {
+  process.loadEnvFile();
+}
+
 // Twice --art-size in src/styles.css, so covers stay sharp on high-density screens.
 const ART_WIDTH = 96;
 
@@ -21,10 +25,6 @@ function addCoverArt(eleventyConfig) {
     });
     return Image.generateHTML(metadata, { alt: '', class: 'art wa-border-radius-s', loading: 'lazy' });
   });
-}
-
-if (existsSync('.env')) {
-  process.loadEnvFile();
 }
 
 function copyFonts(eleventyConfig) {
