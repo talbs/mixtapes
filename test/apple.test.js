@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { findAppleLink } from '../tools/apple.js';
 
+const throwsError = Symbol('throws an error');
+
 test('apple lookup matches strictly', async () => {
   const notLikeUs = { title: 'Not Like Us', artists: ['Kendrick Lamar'] };
   const rightBackToIt = { title: 'Right Back to It', artists: ['Waxahatchee', 'MJ Lenderman'] };
@@ -41,7 +43,7 @@ test('apple lookup matches strictly', async () => {
       'https://music.apple.com/us/album/right-back-to-it/1720000000?i=1720000001',
     ],
     ['no results', notLikeUs, { results: [] }, null],
-    ['network error', notLikeUs, new Error('network down'), null],
+    ['a failed request throws', notLikeUs, new Error('HTTP 403'), throwsError],
   ];
 
   for (const [label, song, response, expectedLink] of rows) {
@@ -52,6 +54,10 @@ test('apple lookup matches strictly', async () => {
       return response;
     }
 
-    assert.equal(await findAppleLink(song, fakeFetchJson), expectedLink, label);
+    if (expectedLink === throwsError) {
+      await assert.rejects(findAppleLink(song, fakeFetchJson), label);
+    } else {
+      assert.equal(await findAppleLink(song, fakeFetchJson), expectedLink, label);
+    }
   }
 });

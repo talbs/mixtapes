@@ -35,14 +35,10 @@ function withoutTrackingParameter(url) {
 
 export async function findAppleLink(song, fetchJson = defaultFetchJson) {
   const searchUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(searchText(song))}&entity=song&limit=10`;
-  try {
-    const { results } = await fetchJson(searchUrl);
-    const match = results.find(result => isSameSong(result, song));
-    if (!match) {
-      return null;
-    }
-    return withoutTrackingParameter(match.trackViewUrl);
-  } catch {
+  const { results } = await fetchJson(searchUrl);
+  const match = results.find(result => isSameSong(result, song));
+  if (!match) {
     return null;
   }
+  return withoutTrackingParameter(match.trackViewUrl);
 }

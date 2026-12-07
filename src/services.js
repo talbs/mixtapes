@@ -41,7 +41,11 @@ export function linkFor(song, serviceId) {
   return { url: service.searchUrl + encodeURIComponent(query), isExact: false };
 }
 
+export function songLabel(song) {
+  return `${song.artists.join(', ')} - ${song.title}`;
+}
+
 export function listAsText(songs) {
-  const lines = songs.map((song, index) => `${index + 1}. ${song.artists.join(', ')} - ${song.title}`);
+  const lines = songs.map((song, index) => `${index + 1}. ${songLabel(song)}`);
   return lines.join('\n');
 }
