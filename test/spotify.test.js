@@ -71,6 +71,7 @@ test('entries become songs', () => {
     ['a removed track', [{ is_local: false, item: null }], 0, 1, {}],
     ['a podcast episode', [trackEntry({ type: 'episode' })], 0, 1, {}],
     ['a local file', [{ ...trackEntry(), is_local: true }], 0, 1, {}],
+    ['the same track twice', [trackEntry(), trackEntry()], 1, 1, {}],
   ];
 
   for (const [label, entries, expectedSongCount, expectedSkippedCount, expectedFirstSong] of rows) {

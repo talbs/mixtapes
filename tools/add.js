@@ -145,7 +145,7 @@ function printSummary(playlist, skippedCount, failedLookups) {
   const songs = playlist.songs;
   const songsWithoutArt = songs.filter(song => !song.art).length;
   console.log(`\nSaved ${songs.length} songs to playlists/${playlist.slug}/.`);
-  console.log(`Skipped ${skippedCount} (episodes, local files or missing tracks).`);
+  console.log(`Skipped ${skippedCount} (episodes, local files, missing tracks or repeats).`);
   console.log(`Songs without art: ${songsWithoutArt}.`);
   for (const service of lookedUpServiceIds.map(findService)) {
     const exactCount = songs.filter(song => song.links[service.id]).length;
