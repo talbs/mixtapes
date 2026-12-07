@@ -1,0 +1,130 @@
+{
+  "title": "Top Ten Q1 2026",
+  "slug": "top-ten-q1-2026",
+  "owner": "talbs",
+  "description": "The ten I liked most out of everything I found, January through March. One per artist.",
+  "savedOn": "2026-03-31",
+  "kind": "quarterly",
+  "year": 2026,
+  "quarter": 1,
+  "source": "https://open.spotify.com/playlist/0mCQiwI8ZoaNElnI3yl4LD",
+  "wholeList": {
+    "soundiiz": "",
+    "apple": "",
+    "youtube": "",
+    "deezer": "",
+    "tidal": ""
+  },
+  "songs": [
+    {
+      "title": "start with a dream (the spark)",
+      "artists": ["Uppermost"],
+      "isrc": "FR7JQ2500080",
+      "art": "art/49OnCFnf5divJcIJRlpd7T.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/5xLhuWzmc1VTQ299NEMoh3",
+        "deezer": "https://www.deezer.com/track/3532340311",
+        "apple": "https://music.apple.com/us/album/start-with-a-dream-the-spark/1836460380?i=1836460389"
+      }
+    },
+    {
+      "title": "Waterbreathing",
+      "artists": ["Che-Yung"],
+      "isrc": "GBKQU2253210",
+      "art": "art/6fHQ5v7AgS4kO6JGUMirBV.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/5bWxrQsK48VHhHBpGOlbXR",
+        "deezer": "https://www.deezer.com/track/2813765652",
+        "apple": "https://music.apple.com/us/album/waterbreathing/6803298244?i=6803298245"
+      }
+    },
+    {
+      "title": "Diving",
+      "artists": ["Catching Flies"],
+      "isrc": "FRX762577490",
+      "art": "art/0yQHW3TPiuNdfWvkumo4ac.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/5yvebIe0Qv4tatS9P84Sg6",
+        "deezer": "https://www.deezer.com/track/3491010851",
+        "apple": "https://music.apple.com/us/album/diving/1830987684?i=1830987702"
+      }
+    },
+    {
+      "title": "Disappear",
+      "artists": ["Lane 8", "Sultan + Shepard", "sadHAPPY"],
+      "isrc": "GBEWA2507010",
+      "art": "art/2ZPLlTDzBUd5bVPk9638IZ.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/37ZcB8M4ih07SExmSCNrf0",
+        "deezer": "https://www.deezer.com/track/3761721492",
+        "apple": "https://music.apple.com/us/album/disappear/1893297569?i=1893297570"
+      }
+    },
+    {
+      "title": "Childhood",
+      "artists": ["Barry Can't Swim"],
+      "isrc": "GBCFB2501493",
+      "art": "art/6aE10Kz82jIDkcOM2hRhR5.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/3efypTRurdVvf2kCuUWr2Q",
+        "deezer": "https://www.deezer.com/track/3277394951",
+        "apple": "https://music.apple.com/us/album/childhood/1798245645?i=1798245868"
+      }
+    },
+    {
+      "title": "What It Takes To Save Someone",
+      "artists": ["Julian Schwarz"],
+      "isrc": "FXQ892500146",
+      "art": "art/3lZhPrl3qbKH84YbfIHXUq.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/3IWBzOhgfYLuaDeUIGu6T6",
+        "deezer": "https://www.deezer.com/track/3397862451",
+        "apple": "https://music.apple.com/us/album/what-it-takes-to-save-someone/1828967139?i=1828967157"
+      }
+    },
+    {
+      "title": "Finder",
+      "artists": ["Catching Shapes"],
+      "isrc": "CA5KR2595162",
+      "art": "art/7hW64Clg0ShaDd6UKLK7a5.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/5YbAUeEr2CuZRmOkPVQK3w",
+        "deezer": "https://www.deezer.com/track/3583903371",
+        "apple": "https://music.apple.com/us/album/finder/1843676351?i=1843676358"
+      }
+    },
+    {
+      "title": "Dialtone",
+      "artists": ["Hotel Apache"],
+      "isrc": "TCADU1835217",
+      "art": "art/4sYAlr9GHPXief3z6U8UIW.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/1ZU4sfiDDvSTvFfLMNr6su",
+        "deezer": "https://www.deezer.com/track/3075858991",
+        "apple": "https://music.apple.com/us/album/dialtone/1777912013?i=1777912019"
+      }
+    },
+    {
+      "title": "Hotspot",
+      "artists": ["NIGHT TRAVELER"],
+      "isrc": "QM24S2406324",
+      "art": "art/1FsDnLmWzOKywQlZv45GPX.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/0MQtMtaxoXE5ybt6pOgqnw",
+        "deezer": "https://www.deezer.com/track/3034225561",
+        "apple": "https://music.apple.com/us/album/hotspot/1772899425?i=1772899426"
+      }
+    },
+    {
+      "title": "Till The Morning",
+      "artists": ["Electric Guest"],
+      "isrc": "QMDA62570042",
+      "art": "art/45uZQwpr5tWdNQloLHYuLn.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/47flggyMkYNQlIvTW9XcLj",
+        "deezer": "https://www.deezer.com/track/3465718411",
+        "apple": "https://music.apple.com/us/album/till-the-morning/1827308975?i=1827308985"
+      }
+    }
+  ]
+}
