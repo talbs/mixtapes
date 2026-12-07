@@ -78,6 +78,7 @@ export function songsFromEntries(entries) {
       title: track.name,
       artists,
       isrc: track.external_ids?.isrc,
+      durationMs: track.duration_ms,
       spotifyUrl: track.external_urls?.spotify,
       albumId: track.album?.id,
       artUrl: imageClosestToArtWidth(track.album?.images ?? [])?.url,
