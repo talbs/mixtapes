@@ -1,0 +1,304 @@
+{
+  "title": "March 2026",
+  "slug": "march-2026",
+  "owner": "talbs",
+  "description": "Everything that hit me in March. Some new, some just new to me.",
+  "savedOn": "2026-03-31",
+  "kind": "monthly",
+  "year": 2026,
+  "month": 3,
+  "source": "https://open.spotify.com/playlist/5NfH9UgcW6ub4YzkFuVk8L",
+  "wholeList": {
+    "soundiiz": "",
+    "apple": "",
+    "youtube": "",
+    "deezer": "",
+    "tidal": ""
+  },
+  "songs": [
+    {
+      "title": "Martin",
+      "artists": ["Ben Böhmer"],
+      "isrc": "GBCFB2400391",
+      "art": "art/57OLEpkhCXysV9FWrSbwid.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/6o9cf8uFietnTZLtSGCvHH",
+        "deezer": "https://www.deezer.com/track/2833595072",
+        "apple": "https://music.apple.com/us/album/martin/1747704747?i=1747704749"
+      }
+    },
+    {
+      "title": "Out Of Ten - Shingo Nakamura & before saudade Remix",
+      "artists": ["Lonely in the Rain", "Shingo Nakamura", "before saudade"],
+      "isrc": "FXQ892500034",
+      "art": "art/2muoiXwIB1Jw4JMXRFgrbz.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/6EU7osUcQJSBc5dHiNTlPj",
+        "deezer": "https://www.deezer.com/track/3230315341",
+        "apple": "https://music.apple.com/us/album/out-of-ten-shingo-nakamura-before-saudade-remix/1795716625?i=1795716630"
+      }
+    },
+    {
+      "title": "What It Takes To Save Someone",
+      "artists": ["Julian Schwarz"],
+      "isrc": "FXQ892500146",
+      "art": "art/3lZhPrl3qbKH84YbfIHXUq.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/3IWBzOhgfYLuaDeUIGu6T6",
+        "deezer": "https://www.deezer.com/track/3397862451",
+        "apple": "https://music.apple.com/us/album/what-it-takes-to-save-someone/1828967139?i=1828967157"
+      }
+    },
+    {
+      "title": "Big Skies, Silly Faces - Roosevelt Remix",
+      "artists": ["Orlando Weeks", "Roosevelt"],
+      "isrc": "GBENL2103075",
+      "art": "art/48bFvjjTSjScpTs7EdwsA0.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/3YpoUPBFwtWamSZhrLKODb",
+        "deezer": "https://www.deezer.com/track/1448784152",
+        "apple": "https://music.apple.com/us/album/big-skies-silly-faces-roosevelt-remix/1578755201?i=1578755215"
+      }
+    },
+    {
+      "title": "Tomorrow's Sky",
+      "artists": ["Approaching Black"],
+      "isrc": "GBKQU2442916",
+      "art": "art/5Tn3ga34ueT4fWZBrmkK4w.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/3g0HJC70tDzOY61tzH3NN4",
+        "deezer": "https://www.deezer.com/track/2809869562",
+        "apple": "https://music.apple.com/us/album/tomorrows-sky/1745906563?i=1745906564"
+      }
+    },
+    {
+      "title": "Oceans Under",
+      "artists": ["Blugazer"],
+      "isrc": "CA5KR2603198",
+      "art": "art/5RFPGxifYO0ewln5G5seQN.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/6eYcDi7BY6mafrhnDpE5dB",
+        "deezer": "https://www.deezer.com/track/3662063772",
+        "apple": "https://music.apple.com/us/album/oceans-under/1853677586?i=1853677587"
+      }
+    },
+    {
+      "title": "Somewhere",
+      "artists": ["Slow Magic", "Woven in Hiatus"],
+      "isrc": "QZ8QY1800178",
+      "art": "art/62PLeXBXAAo4eRR3a8lKIs.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/08268zHjynUGeLKDQaZ2Zv",
+        "deezer": "https://www.deezer.com/track/1862945597",
+        "apple": "https://music.apple.com/us/album/somewhere-feat-woven-in-hiatus/1514809698?i=1514809702"
+      }
+    },
+    {
+      "title": "Bleed",
+      "artists": ["Slow Magic"],
+      "isrc": "QZ8QY1800195",
+      "art": "art/62PLeXBXAAo4eRR3a8lKIs.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/779jQvVcC7LeRqCCbcCtZC",
+        "deezer": "https://www.deezer.com/track/1862945637",
+        "apple": "https://music.apple.com/us/album/bleed/1540627175?i=1540628211"
+      }
+    },
+    {
+      "title": "Best Life",
+      "artists": ["Ben Böhmer", "JONAH"],
+      "isrc": "GBCFB2400393",
+      "art": "art/57OLEpkhCXysV9FWrSbwid.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/7fGQdbvLqB72In9mUF1EFB",
+        "deezer": "https://www.deezer.com/track/2813911922"
+      }
+    },
+    {
+      "title": "IWD4U",
+      "artists": ["Hotel Apache"],
+      "isrc": "QZ22B1618911",
+      "art": "art/2by3ebWekvMRv6BH6MkrYC.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/3gwySHKniUzzMcQGb26KGp",
+        "deezer": "https://www.deezer.com/track/3076116401",
+        "apple": "https://music.apple.com/us/album/iwd4u/1777900950?i=1777900953"
+      }
+    },
+    {
+      "title": "Upward",
+      "artists": ["Overcrest"],
+      "isrc": "QZHNC2082612",
+      "art": "art/1e5tyHnOGfHyftvfmGfCNq.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/6e9ywuhzlUvQCDcugWXMCg",
+        "deezer": "https://www.deezer.com/track/2486546271",
+        "apple": "https://music.apple.com/us/album/upward/1529223082?i=1529223084"
+      }
+    },
+    {
+      "title": "Hotspot",
+      "artists": ["NIGHT TRAVELER"],
+      "isrc": "QM24S2406324",
+      "art": "art/1FsDnLmWzOKywQlZv45GPX.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/0MQtMtaxoXE5ybt6pOgqnw",
+        "deezer": "https://www.deezer.com/track/3034225561",
+        "apple": "https://music.apple.com/us/album/hotspot/1772899425?i=1772899426"
+      }
+    },
+    {
+      "title": "Love Nobody Else",
+      "artists": ["NIGHT TRAVELER"],
+      "isrc": "QM24S2404498",
+      "art": "art/1FsDnLmWzOKywQlZv45GPX.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/7tVFTOxeUuuxrmiyTfazde",
+        "deezer": "https://www.deezer.com/track/2896148151",
+        "apple": "https://music.apple.com/us/album/love-nobody-else/1759187002?i=1759187003"
+      }
+    },
+    {
+      "title": "Thoughts",
+      "artists": ["Lstn"],
+      "isrc": "QZFYY2118248",
+      "art": "art/7DHbPummZ1zYW6kWfcpF7E.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/0wW2ee5FlJLiZS9tNXK9GX",
+        "deezer": "https://www.deezer.com/track/1205655562",
+        "apple": "https://music.apple.com/us/album/thoughts/1554181629?i=1554181639"
+      }
+    },
+    {
+      "title": "Finder",
+      "artists": ["Catching Shapes"],
+      "isrc": "CA5KR2595162",
+      "art": "art/7hW64Clg0ShaDd6UKLK7a5.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/5YbAUeEr2CuZRmOkPVQK3w",
+        "deezer": "https://www.deezer.com/track/3583903371",
+        "apple": "https://music.apple.com/us/album/finder/1843676351?i=1843676358"
+      }
+    },
+    {
+      "title": "Keeper",
+      "artists": ["Catching Shapes"],
+      "isrc": "CA5KR2595163",
+      "art": "art/7hW64Clg0ShaDd6UKLK7a5.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/68ABsDuDLd5ddqxpSZ3XbJ",
+        "deezer": "https://www.deezer.com/track/3583903381",
+        "apple": "https://music.apple.com/us/album/keeper/1843676351?i=1843676360"
+      }
+    },
+    {
+      "title": "Music Lights Color",
+      "artists": ["ford.", "A Beacon School"],
+      "isrc": "QZ5FN2621897",
+      "art": "art/2RnsbcsKcjgttzkTkCqnSn.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/0nNNppCcXMMq9PkwW9oH28",
+        "deezer": "https://www.deezer.com/track/3791372672",
+        "apple": "https://music.apple.com/us/album/music-lights-color/1871239132?i=1871239330"
+      }
+    },
+    {
+      "title": "House Tour",
+      "artists": ["Sabrina Carpenter"],
+      "isrc": "USUM72504449",
+      "art": "art/1aqg30bNvLSWgShZgX4oop.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/25jgQBxuUkGDdCG1WGKKN9",
+        "deezer": "https://www.deezer.com/track/3529873581",
+        "apple": "https://music.apple.com/us/album/house-tour/1819861154?i=1819861170"
+      }
+    },
+    {
+      "title": "Sol jam",
+      "artists": ["ford."],
+      "isrc": "QZ5FN2619729",
+      "art": "art/2RnsbcsKcjgttzkTkCqnSn.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/2M11TkhCyg3Om1lSU2bZuq",
+        "deezer": "https://www.deezer.com/track/3791372642",
+        "apple": "https://music.apple.com/us/album/sol-jam/1871239132?i=1871239137"
+      }
+    },
+    {
+      "title": "No Holds Barred",
+      "artists": ["ford."],
+      "isrc": "QZ5FN2621891",
+      "art": "art/2RnsbcsKcjgttzkTkCqnSn.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/5jqrIihGpGSedTW9BIv1zO",
+        "deezer": "https://www.deezer.com/track/3791372662",
+        "apple": "https://music.apple.com/us/album/no-holds-barred/1874431687?i=1874431936"
+      }
+    },
+    {
+      "title": "Second Death of My Face",
+      "artists": ["W. H. Lung"],
+      "isrc": "GBJGV1900007",
+      "art": "art/74zQF1PTbVajuu2aZW9pr2.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/4vDLhXqDHbaNOgJD32tk3Q",
+        "apple": "https://music.apple.com/us/album/second-death-of-my-face/1451234190?i=1451234198"
+      }
+    },
+    {
+      "title": "Passionfruit",
+      "artists": ["Drake"],
+      "isrc": "USCM51700072",
+      "art": "art/1lXY618HWkwYKJWBRYR4MK.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/5mCPDVBb16L4XQwDdbRUpz",
+        "deezer": "https://www.deezer.com/track/144572210",
+        "apple": "https://music.apple.com/us/album/passionfruit/1440891750?i=1440892167"
+      }
+    },
+    {
+      "title": "The Thrill",
+      "artists": ["Wiz Khalifa", "Empire Of The Sun"],
+      "isrc": "USA2P2033760",
+      "art": "art/3YNKd21Z57lbdZimG7DP2Q.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/42F7AY5a40owYmUeq0QQTl",
+        "deezer": "https://www.deezer.com/track/3629966032",
+        "apple": "https://music.apple.com/us/album/the-thrill/1849008580?i=1849008583"
+      }
+    },
+    {
+      "title": "Find Love",
+      "artists": ["Future Islands"],
+      "isrc": "GBAFL2500712",
+      "art": "art/5SapQRCc4mFyXNP73gvy9q.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/6ZbcDWGCVngCgSV8v0Q9gz",
+        "deezer": "https://www.deezer.com/track/3885549671",
+        "apple": "https://music.apple.com/us/album/find-love/1883045480?i=1883045494"
+      }
+    },
+    {
+      "title": "Feel Like",
+      "artists": ["Approaching Black"],
+      "isrc": "GBKQU2442917",
+      "art": "art/5Tn3ga34ueT4fWZBrmkK4w.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/2JfDBav8B8OKuxHq5JC2Rj",
+        "deezer": "https://www.deezer.com/track/2809869572",
+        "apple": "https://music.apple.com/us/album/feel-like/1745906563?i=1745906565"
+      }
+    },
+    {
+      "title": "Dialtone",
+      "artists": ["Hotel Apache"],
+      "isrc": "TCADU1835217",
+      "art": "art/4sYAlr9GHPXief3z6U8UIW.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/1ZU4sfiDDvSTvFfLMNr6su",
+        "deezer": "https://www.deezer.com/track/3075858991",
+        "apple": "https://music.apple.com/us/album/dialtone/1777912013?i=1777912019"
+      }
+    }
+  ]
+}

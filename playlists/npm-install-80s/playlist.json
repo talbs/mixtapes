@@ -1,0 +1,418 @@
+{
+  "title": "$ npm install 80s@2.0.0",
+  "slug": "npm-install-80s",
+  "owner": "talbs",
+  "description": "Everything that hit me like a new wave of 80s. Synthwave, mostly.",
+  "savedOn": "2026-12-06",
+  "hue": 330,
+  "kind": "mix",
+  "source": "https://open.spotify.com/playlist/5ijkmB6Kpl72JOtwg82rM2",
+  "wholeList": {
+    "soundiiz": "",
+    "apple": "",
+    "youtube": "",
+    "deezer": "",
+    "tidal": ""
+  },
+  "songs": [
+    {
+      "title": "Way To Go",
+      "artists": ["Empire Of The Sun"],
+      "isrc": "AUUM71600596",
+      "art": "art/2P33ELQaFVcZdLcDh3V7DG.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/0zGP3UoHl6STd6jc8ugAtL",
+        "deezer": "https://www.deezer.com/track/134954116",
+        "apple": "https://music.apple.com/us/album/way-to-go/1440889952?i=1440890095"
+      }
+    },
+    {
+      "title": "A Real Hero",
+      "artists": ["College", "Electric Youth"],
+      "isrc": "FR6V80039200",
+      "art": "art/1fpoZQUSFwlfSve4rkFjCI.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/1aJrVsHwcQMZ8TZ6mlvT5J",
+        "deezer": "https://www.deezer.com/track/5092738",
+        "apple": "https://music.apple.com/us/album/a-real-hero-feat-electric-youth/347480488?i=347480516"
+      }
+    },
+    {
+      "title": "Dreamers",
+      "artists": ["Scavenger Hunt"],
+      "isrc": "TCABT1417557",
+      "art": "art/2Koj3qO6UMm9LIwfljEU0T.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/40HiSQLKz8tWnLrEFASg09",
+        "deezer": "https://www.deezer.com/track/74360845",
+        "apple": "https://music.apple.com/us/album/dreamers/955729443?i=955729461"
+      }
+    },
+    {
+      "title": "Dreams (feat. Dana Jean Phoenix)",
+      "artists": ["Timecop1983", "Dana Jean Phoenix"],
+      "isrc": "TCACK1555463",
+      "art": "art/1anegoPu8sLkE9f2xdxlh7.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/2SkAKJcwOkVbnSH8njtVw5",
+        "deezer": "https://www.deezer.com/track/115102946",
+        "apple": "https://music.apple.com/us/album/dreams-feat-dana-jean-phoenix/1066381142?i=1066381204"
+      }
+    },
+    {
+      "title": "Montage",
+      "artists": ["Mitch Murder"],
+      "isrc": "USA2P1009945",
+      "art": "art/4wJmWEuo2ezowJeJVdQWYS.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/65xbSPnQmiWr92S3JvePdV",
+        "apple": "https://music.apple.com/us/album/montage/1487321297?i=1487321303"
+      }
+    },
+    {
+      "title": "Help Me Run Away",
+      "artists": ["St. Lucia"],
+      "isrc": "USSM11507982",
+      "art": "art/4qH5TQZxM5v7tKT0E09WAK.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/5ZMXWxz3752G8bUNJXqFLi",
+        "deezer": "https://www.deezer.com/track/118185618",
+        "apple": "https://music.apple.com/us/album/help-me-run-away/1061252953?i=1061253664"
+      }
+    },
+    {
+      "title": "Suburban Garden",
+      "artists": ["Teen Daze"],
+      "isrc": "CA0581600018",
+      "art": "art/1PlfS3vpF3iY6bUbK6dvUY.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/7sLpVMRIPeNXTGR01LYJpT",
+        "deezer": "https://www.deezer.com/track/2558201362",
+        "apple": "https://music.apple.com/us/album/suburban-garden/1718294011?i=1718294013"
+      }
+    },
+    {
+      "title": "Love & the Movies",
+      "artists": ["Midi Matilda"],
+      "isrc": "USDPK1212301",
+      "art": "art/7HObHfPSVcMESb0pdNoNsy.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/5iAQYqrOCrJWSCjXORAWKG",
+        "apple": "https://music.apple.com/us/album/love-the-movies/1695704362?i=1695704365"
+      }
+    },
+    {
+      "title": "Need You Now",
+      "artists": ["Cut Copy"],
+      "isrc": "AUUM71002403",
+      "art": "art/4JTBXeHQ3n6koQtMxnWLJu.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/3TjGopIWapEoeWfRsHFRjs",
+        "deezer": "https://www.deezer.com/track/8103069",
+        "apple": "https://music.apple.com/us/album/need-you-now/1444619150?i=1444619167"
+      }
+    },
+    {
+      "title": "Ok Pal",
+      "artists": ["M83"],
+      "isrc": "GB55H1100014",
+      "art": "art/5lZrn6dy53gXNatTjgiIoi.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/4EeknMV2R113EDDChabZLQ",
+        "deezer": "https://www.deezer.com/track/92213574",
+        "apple": "https://music.apple.com/us/album/ok-pal/1674216738?i=1674218173"
+      }
+    },
+    {
+      "title": "Road Blaster",
+      "artists": ["M83"],
+      "isrc": "GB55H1600010",
+      "art": "art/0iSRofVrTOCOs841JkSgwk.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/7kiOd0p7v2WEuPnbqIwIfF",
+        "deezer": "https://www.deezer.com/track/121917482",
+        "apple": "https://music.apple.com/us/album/road-blaster/1179157297?i=1179157541"
+      }
+    },
+    {
+      "title": "The Best Thing",
+      "artists": ["Electric Youth"],
+      "isrc": "US38W1431907",
+      "art": "art/6Q5Eoqn8GrxgJ6YzS1HunY.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/6NCyxy0ymVNqJXTvcbgpoY",
+        "deezer": "https://www.deezer.com/track/84360127",
+        "apple": "https://music.apple.com/us/album/the-best-thing/890533249?i=890533261"
+      }
+    },
+    {
+      "title": "Nightdrive with You (Fear Of Tigers Remix)",
+      "artists": ["Anoraak", "Fear Of Tigers"],
+      "isrc": "FR6V80816118",
+      "art": "art/6HTthd5XYDnhDRAm74AZFy.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/1LfCv940X922yIfJu9eOFY",
+        "deezer": "https://www.deezer.com/track/17521840",
+        "apple": "https://music.apple.com/us/album/nightdrive-with-you-fear-of-tigers-remix/510905823?i=510906013"
+      }
+    },
+    {
+      "title": "Superheroes",
+      "artists": ["Futurecop!", "KRISTINE"],
+      "isrc": "DEBL61330122",
+      "art": "art/4Mh9czHUhxM7KXnJs0szn1.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/3LLa8ib8ehETZThfGp6QXu",
+        "deezer": "https://www.deezer.com/track/67373856"
+      }
+    },
+    {
+      "title": "Tonight's Hero",
+      "artists": ["Futurecop!"],
+      "isrc": "USQY51566470",
+      "art": "art/4ZshkgaG6Cs0htHp5lPlL6.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/4fTNvTyFsXPV5w3g4kcsFg"
+      }
+    },
+    {
+      "title": "Higher",
+      "artists": ["The Naked And Famous"],
+      "isrc": "NZNK11600001",
+      "art": "art/0m9VQlYqaZTktKzkbGPsve.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/2s9M78CDrQDjB2D827XXr4",
+        "deezer": "https://www.deezer.com/track/1892858017",
+        "apple": "https://music.apple.com/us/album/higher/1136207223?i=1136207648"
+      }
+    },
+    {
+      "title": "Borderline",
+      "artists": ["Classixx"],
+      "isrc": "USD8D1239002",
+      "art": "art/5wdsIALWy0SsvmNoy872Rr.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/4tSoKbLjO7rdy4bdPUxbop",
+        "deezer": "https://www.deezer.com/track/1642106032",
+        "apple": "https://music.apple.com/us/album/borderline-feat-jesse-kivel/1608122023?i=1608122221"
+      }
+    },
+    {
+      "title": "You Said",
+      "artists": ["Nightriders"],
+      "isrc": "USEY51400198",
+      "art": "art/6l4cPy3LCFc6oIWsIkVF1i.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/6V02IFT5gQ77Mm9uhH5ioC",
+        "deezer": "https://www.deezer.com/track/75515153",
+        "apple": "https://music.apple.com/us/album/you-said/827753685?i=827753776"
+      }
+    },
+    {
+      "title": "Time Wind (feat. Beck)",
+      "artists": ["M83", "Beck"],
+      "isrc": "GB55H1600013",
+      "art": "art/0iSRofVrTOCOs841JkSgwk.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/1XdVTIt44WcjvrKqIlXMsL",
+        "deezer": "https://www.deezer.com/track/121917488",
+        "apple": "https://music.apple.com/us/album/time-wind-feat-beck/1160747196?i=1160747597"
+      }
+    },
+    {
+      "title": "Carmel",
+      "artists": ["Teen Daze"],
+      "isrc": "CAP431601321",
+      "art": "art/4pQvnenO5YrnuEp1qd24rZ.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/5N8JUiG7xDh6Qj2bhySXaC",
+        "deezer": "https://www.deezer.com/track/3634399122",
+        "apple": "https://music.apple.com/us/album/carmel/1850297828?i=1850297831"
+      }
+    },
+    {
+      "title": "Arcade Summer",
+      "artists": ["FM-84"],
+      "isrc": "QM4DW1652418",
+      "art": "art/30JbhlAXrxQH4hfjdFnhSR.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/6Vy3rIRe1ANhRLm6vL1nGB",
+        "deezer": "https://www.deezer.com/track/3574988591",
+        "apple": "https://music.apple.com/us/album/arcade-summer/1842390497?i=1842390773"
+      }
+    },
+    {
+      "title": "Auto Pilot",
+      "artists": ["College"],
+      "isrc": "FR96X1651093",
+      "art": "art/5uBL2CS2J2MQh7S73ohHvJ.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/1EMr0SPlT0jPIla6GYfnuR",
+        "deezer": "https://www.deezer.com/track/134306928"
+      }
+    },
+    {
+      "title": "Old 45's",
+      "artists": ["Chromeo"],
+      "isrc": "USAT21400504",
+      "art": "art/1rqJZhedmCFNbaoTRQz9Zj.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/3tynLfCMPGbkMKLm9p960T",
+        "deezer": "https://www.deezer.com/track/77803741",
+        "apple": "https://music.apple.com/us/album/old-45s/824496847?i=824496860"
+      }
+    },
+    {
+      "title": "Senior Year",
+      "artists": ["The Northern Lights"],
+      "isrc": "USHM81686202",
+      "art": "art/6cpsWusvfm8EuWqWnW7081.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/2MCFWkjTFE0X6ASVTFBFWt",
+        "deezer": "https://www.deezer.com/track/136087074",
+        "apple": "https://music.apple.com/us/album/senior-year/1175790818?i=1175791031"
+      }
+    },
+    {
+      "title": "Coming Home - FM Attack Remix",
+      "artists": ["Visitor", "FM Attack"],
+      "isrc": "FR6V80090359",
+      "art": "art/2YdyHAP176uJpkyCJoATKc.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/1Mjol5yblQhVol3FOblrsr",
+        "deezer": "https://www.deezer.com/track/2553909382",
+        "apple": "https://music.apple.com/us/album/coming-home-fm-attack-remix/6808948339?i=6808948349"
+      }
+    },
+    {
+      "title": "Tonight",
+      "artists": ["Timecop1983"],
+      "isrc": "SE3OH1508756",
+      "art": "art/4LalDWthkBO0oBb5Ju2K1s.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/4U2jdMI0T6sRIdpCm0dOHl",
+        "deezer": "https://www.deezer.com/track/1791684177",
+        "apple": "https://music.apple.com/us/album/tonight-feat-backinthefuture/1005700016?i=1005700024"
+      }
+    },
+    {
+      "title": "Power Core",
+      "artists": ["Power Glove"],
+      "isrc": "CA2BN1301026",
+      "art": "art/231L8hGyehsAzmrPrd785m.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/1JcwHjETNNbUH0yfrc9w9n",
+        "deezer": "https://www.deezer.com/track/71263097",
+        "apple": "https://music.apple.com/us/album/power-core/636431312?i=636431370"
+      }
+    },
+    {
+      "title": "DeLorean",
+      "artists": ["FM-84"],
+      "isrc": "UST8K1570865",
+      "art": "art/7hkbkuVR9ICH6Wud8bzunH.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/2riBwoNv9OHzF6dQ9Z6RgT",
+        "deezer": "https://www.deezer.com/track/666423062",
+        "apple": "https://music.apple.com/us/album/delorean/1842390015?i=1842390016"
+      }
+    },
+    {
+      "title": "N.A.S.A.",
+      "artists": ["Futurecop!"],
+      "isrc": "USQY51566472",
+      "art": "art/4ZshkgaG6Cs0htHp5lPlL6.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/1AQsBUGZbJJ5sR2JEcP9yk",
+        "apple": "https://music.apple.com/us/album/n-a-s-a-feat-codebreaker/437951909?i=437951963"
+      }
+    },
+    {
+      "title": "To Her Door",
+      "artists": ["Empire Of The Sun"],
+      "isrc": "AUUM71600600",
+      "art": "art/2P33ELQaFVcZdLcDh3V7DG.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/0curkMeCMe8PB7MEf3klbb",
+        "deezer": "https://www.deezer.com/track/134954132",
+        "apple": "https://music.apple.com/us/album/to-her-door/1440889952?i=1440890266"
+      }
+    },
+    {
+      "title": "Tantalized",
+      "artists": ["Fever High"],
+      "isrc": "TCACI1557661",
+      "art": "art/5SJTPzkk5fvbHvHtwUuYZL.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/7kj3L7BSwwAMN9qvkoFa9i",
+        "deezer": "https://www.deezer.com/track/1850921627",
+        "apple": "https://music.apple.com/us/album/tantalized/1284697522?i=1284697912"
+      }
+    },
+    {
+      "title": "Strong",
+      "artists": ["Tesla Boy"],
+      "isrc": "FR4GL1112561",
+      "art": "art/5jKttCwE5mur4cjPTqGAPG.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/73MUjIcRB7yBfVDuShpv8d",
+        "deezer": "https://www.deezer.com/track/80974878"
+      }
+    },
+    {
+      "title": "Never Stop",
+      "artists": ["FM-84", "Ollie Wride"],
+      "isrc": "QZ8LD1758246",
+      "art": "art/2L4sKiETTDaNCw2g6ozN3V.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/2U9xilwDVbl5upU99insIn",
+        "deezer": "https://www.deezer.com/track/3574981121",
+        "apple": "https://music.apple.com/us/album/never-stop/1842391062?i=1842391063"
+      }
+    },
+    {
+      "title": "Edge of the Universe",
+      "artists": ["Parallels", "Futurecop!"],
+      "isrc": "TCADW1887822",
+      "art": "art/5L1KNEGxuacTky3bT3u33x.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/3PNdMfGMlYdFhPxmLQZGcw",
+        "deezer": "https://www.deezer.com/track/583221982",
+        "apple": "https://music.apple.com/us/album/edge-of-the-universe-feat-parallels/1444640471?i=1444640474"
+      }
+    },
+    {
+      "title": "The Deepest Blue",
+      "artists": ["KRISTINE"],
+      "isrc": "AU9031500098",
+      "art": "art/7McQf4SkP9hQpgB30agxUj.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/0T7vtBdwYwx6k7XsfJtNe8",
+        "deezer": "https://www.deezer.com/track/349347841",
+        "apple": "https://music.apple.com/us/album/the-deepest-blue/1225596881?i=1225598329"
+      }
+    },
+    {
+      "title": "Summer Long Gone",
+      "artists": ["KRISTINE"],
+      "isrc": "AU9031500092",
+      "art": "art/7McQf4SkP9hQpgB30agxUj.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/4RSYLi1GuEFsMQ955f9Mlv",
+        "deezer": "https://www.deezer.com/track/349347771",
+        "apple": "https://music.apple.com/us/album/summer-long-gone/1225593604?i=1225593798"
+      }
+    },
+    {
+      "title": "Fruity",
+      "artists": ["Rubblebucket"],
+      "isrc": "QM5BK1800204",
+      "art": "art/5Nzqg5Xb7xaKfl3XudeNiY.jpg",
+      "links": {
+        "spotify": "https://open.spotify.com/track/2cNZzxSe048owMCdRloYkH",
+        "deezer": "https://www.deezer.com/track/494377392",
+        "apple": "https://music.apple.com/us/album/fruity/1378009458?i=1378009470"
+      }
+    }
+  ]
+}

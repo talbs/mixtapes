@@ -2,6 +2,8 @@ import { cp, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
+import { format } from 'prettier';
+import formatRules from '../prettier.config.js';
 import { listPlaylistFolders, playlistsDir, slugProblem, validatePlaylist } from '../src/playlist-file.js';
 import { SERVICES } from '../src/services.js';
 import { findAppleLink } from './apple.js';
@@ -200,7 +202,8 @@ async function addPlaylist(playlistUrl, slug) {
       songs: songs.map((song, index) => playlistSong(song, foundLinks[index], savedAlbumIds)),
     };
 
-    await writeFile(join(tempDir, 'playlist.json'), `${JSON.stringify(playlist, null, 2)}\n`);
+    const playlistFileText = await format(JSON.stringify(playlist, null, 2), { ...formatRules, parser: 'json' });
+    await writeFile(join(tempDir, 'playlist.json'), playlistFileText);
     await moveIntoPlace(tempDir, join(playlistsDir(), slug));
     printSummary(playlist, skippedCount);
     return 0;
