@@ -4,10 +4,50 @@ export const DATED_KINDS = ['annual', 'quarterly', 'monthly'];
 export const KINDS = [...DATED_KINDS, 'mix'];
 
 const HOUSE_HUE = 85;
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+const MONTH_SLUG_WORDS = MONTH_NAMES.map(name => name.toLowerCase());
 const YEAR_PATTERNS = ['slant', 'dots', 'lines'];
 
 export function kindOf(playlist) {
   return playlist.kind ?? 'mix';
+}
+
+export function tapeFactsFromSlug(slug) {
+  const monthlyMatch = slug.match(/^([a-z]+)-(\d{4})$/);
+  if (monthlyMatch) {
+    const monthIndex = MONTH_SLUG_WORDS.indexOf(monthlyMatch[1]);
+    if (monthIndex !== -1) {
+      const year = Number(monthlyMatch[2]);
+      return { kind: 'monthly', year, month: monthIndex + 1, title: `${MONTH_NAMES[monthIndex]} ${year}` };
+    }
+  }
+
+  const quarterlyMatch = slug.match(/^top-ten-q([1-4])-(\d{4})$/);
+  if (quarterlyMatch) {
+    const quarter = Number(quarterlyMatch[1]);
+    const year = Number(quarterlyMatch[2]);
+    return { kind: 'quarterly', year, quarter, title: `Top Ten Q${quarter} ${year}` };
+  }
+
+  const annualMatch = slug.match(/^top-songs-(\d{4})$/);
+  if (annualMatch) {
+    return { kind: 'annual', year: Number(annualMatch[1]) };
+  }
+
+  return { kind: 'mix' };
 }
 
 export function hueOf(playlist) {

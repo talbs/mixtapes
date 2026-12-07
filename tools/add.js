@@ -6,6 +6,7 @@ import { format } from 'prettier';
 import formatRules from '../prettier.config.js';
 import { listPlaylistFolders, playlistsDir, slugProblem, validatePlaylist } from '../src/playlist-file.js';
 import { SERVICES, findService, songLabel } from '../src/services.js';
+import { tapeFactsFromSlug } from '../src/tape-facts.js';
 import { findAppleLink } from './apple.js';
 import { findDeezerLink } from './deezer.js';
 import { fetchAllEntries, fetchPlaylistDetails, playlistIdFromUrl, songsFromEntries } from './spotify.js';
@@ -200,12 +201,14 @@ async function addPlaylist(playlistUrl, slug) {
     return 1;
   }
 
+  const { title: titleFromSlug, ...periodFields } = tapeFactsFromSlug(slug);
   const draftPlaylist = {
-    title: details.title,
+    title: titleFromSlug ?? details.title,
     slug,
     owner: details.owner ?? '',
     description: plainText(details.description),
     savedOn: todayAsLocalDate(),
+    ...periodFields,
     source: `https://open.spotify.com/playlist/${playlistId}`,
     wholeList: emptyWholeList(),
     songs,
