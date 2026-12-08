@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { findAppleLink } from '../tools/apple.js';
 
+const throwsError = Symbol('throws an error');
+
 test('apple lookup matches strictly', async () => {
   const notLikeUs = { title: 'Not Like Us', artists: ['Kendrick Lamar'] };
   const rightBackToIt = { title: 'Right Back to It', artists: ['Waxahatchee', 'MJ Lenderman'] };
@@ -25,6 +27,14 @@ test('apple lookup matches strictly', async () => {
     artistName: 'Waxahatchee',
     trackViewUrl: 'https://music.apple.com/us/album/right-back-to-it/1720000000?i=1720000001&uo=4',
   };
+  const timedNotLikeUs = { ...notLikeUs, durationMs: 274192 };
+  const longLiveCut = { ...kendrickTrack, trackTimeMillis: 314192 };
+  const futureSong = { title: 'Seasons', artists: ['Future'] };
+  const futureIslandsTrack = {
+    trackName: 'Seasons',
+    artistName: 'Future Islands',
+    trackViewUrl: 'https://music.apple.com/us/album/seasons/1730000000?i=1730000001&uo=4',
+  };
   const rows = [
     [
       'skips a cover for the original',
@@ -40,8 +50,10 @@ test('apple lookup matches strictly', async () => {
       { results: [waxahatcheeTrack] },
       'https://music.apple.com/us/album/right-back-to-it/1720000000?i=1720000001',
     ],
+    ['same title, live cut 40 s longer', timedNotLikeUs, { results: [longLiveCut] }, null],
+    ['Future vs Future Islands', futureSong, { results: [futureIslandsTrack] }, null],
     ['no results', notLikeUs, { results: [] }, null],
-    ['network error', notLikeUs, new Error('network down'), null],
+    ['a failed request throws', notLikeUs, new Error('HTTP 403'), throwsError],
   ];
 
   for (const [label, song, response, expectedLink] of rows) {
@@ -52,6 +64,10 @@ test('apple lookup matches strictly', async () => {
       return response;
     }
 
-    assert.equal(await findAppleLink(song, fakeFetchJson), expectedLink, label);
+    if (expectedLink === throwsError) {
+      await assert.rejects(findAppleLink(song, fakeFetchJson), label);
+    } else {
+      assert.equal(await findAppleLink(song, fakeFetchJson), expectedLink, label);
+    }
   }
 });

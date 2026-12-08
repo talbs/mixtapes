@@ -60,6 +60,7 @@ function imageClosestToArtWidth(images) {
 
 export function songsFromEntries(entries) {
   const songs = [];
+  const seenSpotifyUrls = new Set();
   let skippedCount = 0;
   for (const entry of entries) {
     const track = entry.item ?? entry.track;
@@ -74,11 +75,19 @@ export function songsFromEntries(entries) {
       continue;
     }
 
+    const spotifyUrl = track.external_urls?.spotify;
+    if (spotifyUrl && seenSpotifyUrls.has(spotifyUrl)) {
+      skippedCount++;
+      continue;
+    }
+    seenSpotifyUrls.add(spotifyUrl);
+
     songs.push({
       title: track.name,
       artists,
       isrc: track.external_ids?.isrc,
-      spotifyUrl: track.external_urls?.spotify,
+      durationMs: track.duration_ms,
+      spotifyUrl,
       albumId: track.album?.id,
       artUrl: imageClosestToArtWidth(track.album?.images ?? [])?.url,
     });

@@ -38,7 +38,9 @@ async function requestToken(fields) {
     body: new URLSearchParams(fields),
   });
   if (!response.ok) {
-    throw new Error(`Spotify token request failed (HTTP ${response.status}): ${await response.text()}`);
+    const error = new Error(`Spotify token request failed (HTTP ${response.status}): ${await response.text()}`);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }
@@ -131,7 +133,10 @@ async function renewedToken(clientId, cachedToken) {
   }
   try {
     return await refreshCachedToken(clientId, cachedToken);
-  } catch {
+  } catch (error) {
+    if (error.status !== 400) {
+      throw error;
+    }
     console.log('Saved login expired, opening Spotify in your browser.');
     return logInWithBrowser(clientId);
   }

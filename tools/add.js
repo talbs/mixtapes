@@ -5,7 +5,8 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { format } from 'prettier';
 import formatRules from '../prettier.config.js';
 import { listPlaylistFolders, playlistsDir, slugProblem, validatePlaylist } from '../src/playlist-file.js';
-import { SERVICES } from '../src/services.js';
+import { SERVICES, findService, songLabel } from '../src/services.js';
+import { tapeFactsFromSlug } from '../src/tape-facts.js';
 import { findAppleLink } from './apple.js';
 import { findDeezerLink } from './deezer.js';
 import { fetchAllEntries, fetchPlaylistDetails, playlistIdFromUrl, songsFromEntries } from './spotify.js';
@@ -15,6 +16,7 @@ const usage = 'Usage: npm run add -- <spotify-playlist-url> <slug>';
 const noSongsMessage =
   'Spotify returned no songs. It only returns songs for playlists you own. Copy the songs into a playlist of your own and try again.';
 const pauseBetweenSongsMs = 3000;
+const lookedUpServiceIds = ['spotify', 'apple', 'deezer'];
 const artTimeoutMs = 15000;
 const namedEntities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
@@ -75,19 +77,29 @@ function mark(link) {
   return link ? '✓' : '–';
 }
 
+async function lookUp(song, findLink, failures) {
+  try {
+    return await findLink();
+  } catch (error) {
+    failures.push({ song, reason: error.message });
+    return null;
+  }
+}
+
 async function findLinks(songs) {
   const foundLinks = [];
+  const failedLookups = { deezer: [], apple: [] };
   for (const [index, song] of songs.entries()) {
     if (index > 0) {
       await pause(pauseBetweenSongsMs);
     }
-    const deezer = await findDeezerLink(song.isrc);
-    const apple = await findAppleLink(song);
+    const deezer = await lookUp(song, () => findDeezerLink(song.isrc), failedLookups.deezer);
+    const apple = await lookUp(song, () => findAppleLink(song), failedLookups.apple);
     foundLinks.push({ deezer, apple });
     const position = `${index + 1}/${songs.length}`.padStart(7);
-    console.log(`${position}  ${song.artists.join(', ')} - ${song.title}  deezer ${mark(deezer)} apple ${mark(apple)}`);
+    console.log(`${position}  ${songLabel(song)}  deezer ${mark(deezer)} apple ${mark(apple)}`);
   }
-  return foundLinks;
+  return { foundLinks, failedLookups };
 }
 
 function playlistSong(song, links, savedAlbumIds) {
@@ -118,17 +130,30 @@ async function moveIntoPlace(tempDir, playlistDir) {
   }
 }
 
-function printSummary(playlist, skippedCount) {
+function printFailedLookups(failedLookups) {
+  for (const [serviceId, failures] of Object.entries(failedLookups)) {
+    if (failures.length === 0) {
+      continue;
+    }
+    console.log(`${findService(serviceId).label}: ${failures.length} lookups failed:`);
+    for (const { song, reason } of failures) {
+      console.log(`  ${songLabel(song)} (${reason})`);
+    }
+  }
+}
+
+function printSummary(playlist, skippedCount, failedLookups) {
   const songs = playlist.songs;
   const songsWithoutArt = songs.filter(song => !song.art).length;
   console.log(`\nSaved ${songs.length} songs to playlists/${playlist.slug}/.`);
-  console.log(`Skipped ${skippedCount} (episodes, local files or missing tracks).`);
+  console.log(`Skipped ${skippedCount} (episodes, local files, missing tracks or repeats).`);
   console.log(`Songs without art: ${songsWithoutArt}.`);
-  for (const service of SERVICES) {
+  for (const service of lookedUpServiceIds.map(findService)) {
     const exactCount = songs.filter(song => song.links[service.id]).length;
     const searchCount = songs.length - exactCount;
     console.log(`${service.label}: ${exactCount} exact, ${searchCount} search`);
   }
+  printFailedLookups(failedLookups);
 }
 
 function emptyWholeList() {
@@ -176,12 +201,14 @@ async function addPlaylist(playlistUrl, slug) {
     return 1;
   }
 
+  const { title: titleFromSlug, ...periodFields } = tapeFactsFromSlug(slug);
   const draftPlaylist = {
-    title: details.title,
+    title: titleFromSlug ?? details.title,
     slug,
     owner: details.owner ?? '',
     description: plainText(details.description),
     savedOn: todayAsLocalDate(),
+    ...periodFields,
     source: `https://open.spotify.com/playlist/${playlistId}`,
     wholeList: emptyWholeList(),
     songs,
@@ -192,7 +219,7 @@ async function addPlaylist(playlistUrl, slug) {
     return 1;
   }
 
-  const foundLinks = await findLinks(songs);
+  const { foundLinks, failedLookups } = await findLinks(songs);
 
   const tempDir = await mkdtemp(join(tmpdir(), 'mixtapes-add-'));
   try {
@@ -205,7 +232,7 @@ async function addPlaylist(playlistUrl, slug) {
     const playlistFileText = await format(JSON.stringify(playlist, null, 2), { ...formatRules, parser: 'json' });
     await writeFile(join(tempDir, 'playlist.json'), playlistFileText);
     await moveIntoPlace(tempDir, join(playlistsDir(), slug));
-    printSummary(playlist, skippedCount);
+    printSummary(playlist, skippedCount, failedLookups);
     return 0;
   } catch (error) {
     await rm(tempDir, { recursive: true, force: true });
