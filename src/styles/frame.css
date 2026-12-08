@@ -1,0 +1,54 @@
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+
+wa-icon:not(:defined) {
+  visibility: hidden;
+}
+
+wa-page {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+
+wa-page > main,
+wa-page > footer {
+  padding: var(--gutter);
+}
+
+wa-dialog p {
+  margin-block: 0 var(--wa-space-s);
+  max-inline-size: 36em;
+}
+
+:where(:is(main, footer, wa-dialog) a) {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: color-mix(in oklab, currentColor 34%, transparent);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.35em;
+}
+
+:where(:is(main, footer, wa-dialog) a:hover) {
+  text-decoration-thickness: var(--link-hover-thickness);
+  text-decoration-color: var(--lamp);
+}
+
+:where(:is(main, footer, wa-dialog) a:active) {
+  color: var(--lamp);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(:is(main, footer, wa-dialog) a) {
+    transition-property: text-decoration-color;
+    transition-duration: var(--wa-transition-fast);
+    transition-timing-function: var(--wa-transition-easing);
+  }
+}

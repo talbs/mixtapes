@@ -5,12 +5,12 @@ pagination:
   alias: playlist
 permalink: "/{{ playlist.slug }}/index.html"
 assetBase: ../assets/
-hasPageScript: true
+pageScript: tape
 ---
 {% extends "layout.njk" %}
 {% set metaTitle = playlist.pageTitle %}
 {% set metaDescription = playlist.introText %}
-{% block body %}
+{% block main %}
     <main>
       <h1 class="wa-heading-3xl">{{ playlist.title }}</h1>
       {% if playlist.introText %}<p class="meta wa-color-text-quiet">{{ playlist.introText }}</p>{% endif %}
@@ -59,7 +59,9 @@ hasPageScript: true
         {%- endfor %}
       </ol>
     </main>
-    <footer>
+{% endblock %}
+{% block footer %}
+    <footer slot="footer">
       <p class="wa-caption-s">Song and cover data from <a href="https://www.spotify.com">Spotify</a>.</p>
     </footer>
 {% endblock %}

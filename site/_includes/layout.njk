@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="wa-dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,11 +20,21 @@
     {%- endif %}
     <meta property="og:type" content="website" />
     <link rel="stylesheet" href="{{ assetBase }}styles.css" />
-    {%- if hasPageScript %}
-    <script type="module" src="{{ assetBase }}page.js"></script>
+    {%- if pageScript %}
+    <script type="module" src="{{ assetBase }}{{ pageScript }}.js"></script>
     {%- endif %}
   </head>
   <body>
-    {% block body %}{% endblock %}
+    <wa-page disable-navigation-toggle>
+      {%- block aside %}{% endblock %}
+      {%- block main %}{% endblock %}
+      {%- block footer %}{% endblock %}
+    </wa-page>
+    <wa-dialog id="about" label="About {{ site.title }}" light-dismiss>
+      <p>Playlists by Brian Talbot (<a href="https://talbs.me">talbs</a>), for whatever music service you use.</p>
+      <p class="wa-caption-m">
+        Song and cover data from <a href="https://www.spotify.com">Spotify</a>. Built with Web Awesome. Set in Cartridge by SimpleBits, with Funnel Sans, Martian Mono and Hepta Slab.
+      </p>
+    </wa-dialog>
   </body>
 </html>
