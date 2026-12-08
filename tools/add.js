@@ -37,11 +37,10 @@ function plainText(html) {
   return withoutTags.replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, decodeEntity).trim();
 }
 
-function todayAsLocalDate() {
-  const today = new Date();
-  const month = String(today.getMonth() + 1).padStart(2, '0');
-  const day = String(today.getDate()).padStart(2, '0');
-  return `${today.getFullYear()}-${month}-${day}`;
+function asLocalDate(moment) {
+  const month = String(moment.getMonth() + 1).padStart(2, '0');
+  const day = String(moment.getDate()).padStart(2, '0');
+  return `${moment.getFullYear()}-${month}-${day}`;
 }
 
 async function downloadArt(artUrl, artPath) {
@@ -195,7 +194,7 @@ async function addPlaylist(playlistUrl, slug) {
     console.error(error.isNotReadable ? noSongsMessage : error.message);
     return 1;
   }
-  const { details, songs, skippedCount } = spotifyPlaylist;
+  const { details, songs, skippedCount, lastAddedAt } = spotifyPlaylist;
   if (songs.length === 0) {
     console.error(noSongsMessage);
     return 1;
@@ -207,7 +206,8 @@ async function addPlaylist(playlistUrl, slug) {
     slug,
     owner: details.owner ?? '',
     description: plainText(details.description),
-    savedOn: todayAsLocalDate(),
+    savedOn: asLocalDate(new Date()),
+    ...(lastAddedAt && { updatedOn: asLocalDate(new Date(lastAddedAt)) }),
     ...periodFields,
     source: `https://open.spotify.com/playlist/${playlistId}`,
     wholeList: emptyWholeList(),

@@ -83,3 +83,19 @@ test('entries become songs', () => {
     }
   }
 });
+
+test('the newest added date is kept', () => {
+  const older = { ...trackEntry(), added_at: '2026-11-03T14:24:16Z' };
+  const newer = { ...trackEntry(), added_at: '2026-11-24T04:00:40Z' };
+  const undated = { ...trackEntry(), added_at: null };
+  const rows = [
+    ['newest first', [newer, older], newer.added_at],
+    ['newest last', [older, newer], newer.added_at],
+    ['an entry with no date', [older, undated], older.added_at],
+    ['no dates at all', [undated], undefined],
+  ];
+
+  for (const [label, entries, expectedLastAddedAt] of rows) {
+    assert.equal(songsFromEntries(entries).lastAddedAt, expectedLastAddedAt, label);
+  }
+});
