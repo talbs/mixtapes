@@ -95,6 +95,9 @@ export function validatePlaylist(data) {
   if (!isIsoDate(data.savedOn)) {
     problems.push('savedOn must be a date in YYYY-MM-DD form, like 2026-12-03.');
   }
+  if (data.updatedOn !== undefined && !isIsoDate(data.updatedOn)) {
+    problems.push('updatedOn must be a date in YYYY-MM-DD form, like 2026-12-03.');
+  }
 
   problems.push(...tapeFieldProblems(data));
 

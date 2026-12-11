@@ -62,6 +62,7 @@ export function songsFromEntries(entries) {
   const songs = [];
   const seenSpotifyUrls = new Set();
   let skippedCount = 0;
+  let lastAddedAt;
   for (const entry of entries) {
     const track = entry.item ?? entry.track;
     if (!track || track.type === 'episode' || entry.is_local) {
@@ -82,6 +83,10 @@ export function songsFromEntries(entries) {
     }
     seenSpotifyUrls.add(spotifyUrl);
 
+    if (entry.added_at && (!lastAddedAt || Date.parse(entry.added_at) > Date.parse(lastAddedAt))) {
+      lastAddedAt = entry.added_at;
+    }
+
     songs.push({
       title: track.name,
       artists,
@@ -92,5 +97,5 @@ export function songsFromEntries(entries) {
       artUrl: imageClosestToArtWidth(track.album?.images ?? [])?.url,
     });
   }
-  return { songs, skippedCount };
+  return { songs, skippedCount, lastAddedAt };
 }

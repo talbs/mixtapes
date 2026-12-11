@@ -83,6 +83,7 @@ function preparePlaylist(playlist, folderPath, allPlaylists) {
   const kind = kindOf(playlist);
   return {
     ...playlist,
+    updatedOn: playlist.updatedOn ?? playlist.savedOn,
     kind,
     hue: hueOf(playlist),
     design: cardDesignOf(kind),

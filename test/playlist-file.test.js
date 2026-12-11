@@ -15,6 +15,8 @@ test('hand-written file rules', () => {
     ['missing songs', { ...minimal, songs: undefined }, 1],
     ['missing savedOn', { ...minimal, savedOn: undefined }, 1],
     ['savedOn with a time', { ...minimal, savedOn: '2026-12-03T10:00' }, 1],
+    ['an updatedOn date', { ...minimal, updatedOn: '2026-11-24' }, 0],
+    ['updatedOn with a time', { ...minimal, updatedOn: '2026-11-24T04:00:40Z' }, 1],
     ['all new fields', { ...minimal, hue: 15, kind: 'monthly', year: 2026, month: 11 }, 0],
     ['hue out of range', { ...minimal, hue: 400 }, 1],
     ['an unknown kind', { ...minimal, kind: 'weekly' }, 1],
