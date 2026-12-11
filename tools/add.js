@@ -5,7 +5,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { format } from 'prettier';
 import formatRules from '../prettier.config.js';
 import { listPlaylistFolders, playlistsDir, slugProblem, validatePlaylist } from '../src/playlist-file.js';
-import { SERVICES, findService, songLabel } from '../src/services.js';
+import { findService, songLabel } from '../src/services.js';
 import { tapeFactsFromSlug } from '../src/tape-facts.js';
 import { findAppleLink } from './apple.js';
 import { findDeezerLink } from './deezer.js';
@@ -141,10 +141,10 @@ function printFailedLookups(failedLookups) {
   }
 }
 
-function printSummary(playlist, skippedCount, failedLookups) {
+function printSummary(playlist, slug, skippedCount, failedLookups) {
   const songs = playlist.songs;
   const songsWithoutArt = songs.filter(song => !song.art).length;
-  console.log(`\nSaved ${songs.length} songs to playlists/${playlist.slug}/.`);
+  console.log(`\nSaved ${songs.length} songs to playlists/${slug}/.`);
   console.log(`Skipped ${skippedCount} (episodes, local files, missing tracks or repeats).`);
   console.log(`Songs without art: ${songsWithoutArt}.`);
   for (const service of lookedUpServiceIds.map(findService)) {
@@ -153,16 +153,6 @@ function printSummary(playlist, skippedCount, failedLookups) {
     console.log(`${service.label}: ${exactCount} exact, ${searchCount} search`);
   }
   printFailedLookups(failedLookups);
-}
-
-function emptyWholeList() {
-  const wholeList = { soundiiz: '' };
-  for (const service of SERVICES) {
-    if (service.id !== 'spotify') {
-      wholeList[service.id] = '';
-    }
-  }
-  return wholeList;
 }
 
 async function readSpotifyPlaylist(playlistId) {
@@ -203,14 +193,11 @@ async function addPlaylist(playlistUrl, slug) {
   const { title: titleFromSlug, ...periodFields } = tapeFactsFromSlug(slug);
   const draftPlaylist = {
     title: titleFromSlug ?? details.title,
-    slug,
-    owner: details.owner ?? '',
     description: plainText(details.description),
     savedOn: asLocalDate(new Date()),
     ...(lastAddedAt && { updatedOn: asLocalDate(new Date(lastAddedAt)) }),
     ...periodFields,
     source: `https://open.spotify.com/playlist/${playlistId}`,
-    wholeList: emptyWholeList(),
     songs,
   };
   const problems = validatePlaylist(draftPlaylist);
@@ -232,7 +219,7 @@ async function addPlaylist(playlistUrl, slug) {
     const playlistFileText = await format(JSON.stringify(playlist, null, 2), { ...formatRules, parser: 'json' });
     await writeFile(join(tempDir, 'playlist.json'), playlistFileText);
     await moveIntoPlace(tempDir, join(playlistsDir(), slug));
-    printSummary(playlist, skippedCount, failedLookups);
+    printSummary(playlist, slug, skippedCount, failedLookups);
     return 0;
   } catch (error) {
     await rm(tempDir, { recursive: true, force: true });

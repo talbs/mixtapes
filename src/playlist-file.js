@@ -87,11 +87,6 @@ export function validatePlaylist(data) {
     problems.push('The playlist has no title.');
   }
 
-  const slugIssue = slugProblem(data.slug, []);
-  if (slugIssue) {
-    problems.push(slugIssue);
-  }
-
   if (!isIsoDate(data.savedOn)) {
     problems.push('savedOn must be a date in YYYY-MM-DD form, like 2026-12-03.');
   }

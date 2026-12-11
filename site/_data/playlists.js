@@ -30,9 +30,7 @@ async function readPlaylist(folderPath, folderName) {
   if (problems.length) {
     throw new Error(`${filePath}:\n  ${problems.join('\n  ')}`);
   }
-  if (playlist.slug !== folderName) {
-    throw new Error(`${filePath}: slug "${playlist.slug}" does not match its folder "${folderName}"`);
-  }
+  playlist.slug = folderName;
   return playlist;
 }
 
