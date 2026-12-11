@@ -12,6 +12,7 @@ import {
   monthHuesFor,
   yearPatternOf,
 } from '../../src/tape-facts.js';
+import site from './site.json' with { type: 'json' };
 
 const savedOnFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -38,8 +39,8 @@ function describeIntro(playlist) {
   const sentences = [];
   if (playlist.description) {
     sentences.push(playlist.description);
-  } else if (playlist.owner) {
-    sentences.push(`A playlist by ${playlist.owner}.`);
+  } else {
+    sentences.push(`A playlist by ${site.owner}.`);
   }
   sentences.push(`Saved ${savedOnFormat.format(new Date(playlist.savedOn))}.`);
   return sentences.join(' ');
@@ -90,7 +91,7 @@ function preparePlaylist(playlist, folderPath, allPlaylists) {
     artistCount: countArtists(playlist.songs),
     searchCounts: countSearches(playlist.songs),
     songCount: playlist.songs.length,
-    pageTitle: playlist.owner ? `${playlist.title} · ${playlist.owner}` : playlist.title,
+    pageTitle: `${playlist.title} · ${site.owner}`,
     introText: describeIntro(playlist),
     feedUpdated: `${playlist.savedOn}T12:00:00Z`,
     soundiizUrl: wholeList.soundiiz,

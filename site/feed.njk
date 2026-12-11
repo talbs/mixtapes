@@ -9,7 +9,7 @@ eleventyExcludeFromCollections: true
   <link href="{{ site.url }}/" />
   <link rel="self" href="{{ site.url }}/feed.xml" />
   <updated>{{ playlists[0].feedUpdated }}</updated>
-  <author><name>talbs</name></author>
+  <author><name>{{ site.owner }}</name></author>
   {%- for playlist in playlists %}
   {%- set entryUrl = site.url + '/' + playlist.slug + '/' %}
   <entry>
