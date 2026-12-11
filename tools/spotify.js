@@ -64,10 +64,6 @@ export function songsFromEntries(entries) {
   let skippedCount = 0;
   let lastAddedAt;
   for (const entry of entries) {
-    if (entry.added_at && (!lastAddedAt || Date.parse(entry.added_at) > Date.parse(lastAddedAt))) {
-      lastAddedAt = entry.added_at;
-    }
-
     const track = entry.item ?? entry.track;
     if (!track || track.type === 'episode' || entry.is_local) {
       skippedCount++;
@@ -86,6 +82,10 @@ export function songsFromEntries(entries) {
       continue;
     }
     seenSpotifyUrls.add(spotifyUrl);
+
+    if (entry.added_at && (!lastAddedAt || Date.parse(entry.added_at) > Date.parse(lastAddedAt))) {
+      lastAddedAt = entry.added_at;
+    }
 
     songs.push({
       title: track.name,

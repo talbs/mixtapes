@@ -85,14 +85,19 @@ test('entries become songs', () => {
 });
 
 test('the newest added date is kept', () => {
-  const older = { ...trackEntry(), added_at: '2026-11-03T14:24:16Z' };
-  const newer = { ...trackEntry(), added_at: '2026-11-24T04:00:40Z' };
-  const undated = { ...trackEntry(), added_at: null };
+  const firstTrack = { external_urls: { spotify: 'https://open.spotify.com/track/first' } };
+  const secondTrack = { external_urls: { spotify: 'https://open.spotify.com/track/second' } };
+  const older = { ...trackEntry(firstTrack), added_at: '2026-11-03T14:24:16Z' };
+  const newer = { ...trackEntry(secondTrack), added_at: '2026-11-24T04:00:40Z' };
+  const undated = { ...trackEntry(secondTrack), added_at: null };
+  const newerRepeat = { ...trackEntry(firstTrack), added_at: newer.added_at };
+  const newerEpisode = { ...trackEntry({ type: 'episode' }), added_at: newer.added_at };
   const rows = [
     ['newest first', [newer, older], newer.added_at],
     ['newest last', [older, newer], newer.added_at],
     ['an entry with no date', [older, undated], older.added_at],
     ['no dates at all', [undated], undefined],
+    ['a newer skipped entry', [older, newerRepeat, newerEpisode], older.added_at],
   ];
 
   for (const [label, entries, expectedLastAddedAt] of rows) {
