@@ -11,7 +11,7 @@ const SYSTEM_ICONS_MARKER = '// src/components/icon/library.system.ts';
 const SYSTEM_ICONS_TO_KEEP = {
   solid: ['bars', 'check', 'chevron-down', 'chevron-left', 'chevron-right', 'xmark'],
   // circle-question is what the system library shows for a name it doesn't have.
-  regular: ['copy', 'circle-xmark', 'circle-question'],
+  regular: ['circle-question'],
 };
 // Matches name=${isRtl ? "chevron-left" : "chevron-right"}, quoted or not: either name can show.
 const NAME_FROM_TWO_CHOICES = /\sname="?\$\{\s*\w+\s*\?\s*"([a-z0-9-]+)"\s*:\s*"([a-z0-9-]+)"\s*\}/;

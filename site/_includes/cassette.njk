@@ -1,0 +1,53 @@
+<div
+  class="cassette"
+  data-design="{{ tape.design }}"
+  {%- if tape.isBlank %} data-blank{% else %} style="--tape-light: {{ tape.tone }}{% if tape.band %}; --tape-band: {{ tape.band }}{% endif %}"{% endif %}
+>
+  <svg class="shell" viewBox="0 0 320 204" aria-hidden="true">
+    <defs>
+      <clipPath id="glass-shape">
+        <rect width="196" height="54" rx="27" />
+      </clipPath>
+      {%- if tape.stripes.length %}
+      <linearGradient id="stripes">
+        {%- for stripe in tape.stripes %}
+        <stop style="stop-color: {{ stripe }}" offset="{{ loop.index0 / loop.length }}" />
+        <stop style="stop-color: {{ stripe }}" offset="{{ loop.index / loop.length }}" />
+        {%- endfor %}
+      </linearGradient>
+      {%- endif %}
+    </defs>
+    <rect class="body" x="1" y="1" width="318" height="202" rx="12" />
+    <path class="screws" d="M10 10h.01M310 10h.01M10 194h.01M310 194h.01" />
+    <rect class="sticker" x="16" y="16" width="288" height="138" rx="2" />
+    <path class="band" d="M16 76H304V152a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2Z" />
+    <g transform="translate(62 88)">
+      <rect class="glass" width="196" height="54" rx="27" />
+      <g clip-path="url(#glass-shape)">
+        <circle class="pack supply" cx="27" cy="27" r="76" />
+        <circle class="pack takeup" cx="169" cy="27" r="76" />
+        <path class="glint" d="M112 0h18l-24 54h-18zM137 0h6l-24 54h-6z" />
+      </g>
+      {%- for hubX in [27, 169] %}
+      <g class="hub">
+        <circle cx="{{ hubX }}" cy="27" r="15" />
+        <circle class="wall" cx="{{ hubX }}" cy="27" r="9.5" />
+        <circle class="teeth" cx="{{ hubX }}" cy="27" r="6.75" pathLength="6" />
+      </g>
+      {%- endfor %}
+    </g>
+    <path class="foot" d="M78 203 92 158H228L242 203" />
+    <g class="holes">
+      <circle cx="114" cy="184" r="5.5" />
+      <circle cx="206" cy="184" r="5.5" />
+      <rect x="140" y="179" width="9" height="10" rx="1.5" />
+      <rect x="171" y="179" width="9" height="10" rx="1.5" />
+      <circle cx="160" cy="167" r="2" />
+    </g>
+  </svg>
+  <div class="label" aria-hidden="true">
+    <p class="tape-title"><span class="tape-name">{{ tape.title }}</span></p>
+    <p class="side-letter">A</p>
+    <p class="tape-count">{{ tape.songCount }}</p>
+  </div>
+</div>

@@ -1,0 +1,268 @@
+.cassette {
+  --field: var(--tape-light);
+  --lift: -15%;
+  --lift-peak: -21%;
+  --lift-pop: -12%;
+  --band: var(--tape-band);
+  --on-band: var(--on-tape);
+
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 320 / 204;
+  max-inline-size: 26rem;
+  margin-inline: auto;
+}
+
+.cassette:is([data-design='months'], [data-design='paper']) {
+  --field: var(--cream);
+  --band: var(--tape-light);
+}
+
+.cassette[data-design='months'] {
+  --band: url('#stripes');
+}
+
+.shell {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.shell .body {
+  fill: var(--well);
+}
+
+.shell .screws {
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.shell :is(.sticker, .band, .glass, .pack, .glint) {
+  stroke: none;
+}
+
+.shell .sticker {
+  fill: var(--field);
+}
+
+.shell .band {
+  fill: var(--band);
+}
+
+.shell :is(.foot, .holes, .glass) {
+  fill: var(--recess);
+}
+
+.shell .pack {
+  fill: var(--tape);
+}
+
+.shell .glint {
+  fill: var(--ink);
+  opacity: 0.07;
+}
+
+.shell .hub {
+  fill: var(--recess);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.shell .hub .wall {
+  fill: none;
+  stroke-width: 2;
+}
+
+/* The teeth are one dashed circle whose length counts as 6, so each dash is one tooth. */
+.shell .hub .teeth {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-dasharray: 0.42 0.58;
+}
+
+/* The drawing is 320 units wide, so 1cqi is 3.2 units. Print starts or ends 14 units in from the sticker's edge. */
+.label {
+  position: absolute;
+  inset: 7.84% 5% auto;
+  block-size: 67.65%;
+  color: var(--on-tape);
+}
+
+.label p {
+  position: absolute;
+  margin: 0;
+}
+
+.tape-title,
+.side-letter {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  text-transform: uppercase;
+}
+
+.tape-title {
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  block-size: 18.75cqi;
+  padding-inline: 4.375cqi;
+  font-size: 9.6cqi;
+  line-height: 0.8;
+  letter-spacing: -0.005em;
+}
+
+/* Clipped sideways only: an accent or an emoji stands taller than a capital and must keep its top. */
+.tape-name {
+  min-inline-size: 0;
+  overflow-inline: clip;
+  overflow-block: visible;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.side-letter,
+.tape-count {
+  inset-block-start: 18.75cqi;
+  color: var(--on-band);
+  display: grid;
+  align-content: center;
+  box-sizing: border-box;
+  inline-size: 14.375cqi;
+  block-size: 24.375cqi;
+}
+
+.side-letter {
+  inset-inline-start: 0;
+  padding-inline-start: 4.375cqi;
+  font-size: 8.4cqi;
+  line-height: 0.8;
+}
+
+.tape-count {
+  inset-inline-end: 0;
+  justify-content: end;
+  padding-inline-end: 4.375cqi;
+  font-family: var(--font-label);
+  font-size: 3.8cqi;
+  font-stretch: 75%;
+  font-weight: var(--wa-font-weight-bold);
+  line-height: 0.85;
+}
+
+.tape-title[data-two-lines] {
+  font-size: 6.2cqi;
+  line-height: 1;
+}
+
+.tape-title[data-two-lines] .tape-name {
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: normal;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.shell :is(.pack, .hub) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The take-up pack starts at 0.447 of the supply pack's size, so the two meet at the same size halfway. */
+.shell .supply {
+  transform: scale(calc(1 - 0.553 * var(--played, 0)));
+}
+
+.shell .takeup {
+  transform: scale(calc(0.447 + 0.553 * var(--played, 0)));
+}
+
+.shell .hub {
+  transform: rotate(calc(var(--played, 0) * -2160deg));
+}
+
+@media (scripting: enabled) {
+  :root:not([data-tape='in']) .rig:not(:focus-within) .cassette {
+    z-index: 1;
+    translate: 0 var(--lift);
+    rotate: -3deg;
+  }
+}
+
+@media (width >= 62rem) {
+  .cassette {
+    --lift: -34%;
+    --lift-peak: -40%;
+    --lift-pop: -30%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell :is(.pack, .hub) {
+    transition: transform var(--time-fill) var(--ease-spin);
+  }
+
+  [data-tape='in'] .cassette {
+    animation: tape-in 900ms both;
+  }
+
+  [data-tape='out'] .cassette {
+    animation: tape-out 500ms both;
+  }
+}
+
+/* The clunk curve is written out in both keyframes: a var() in a keyframe's timing function is ignored. */
+@keyframes tape-in {
+  0% {
+    translate: 0 var(--lift);
+    rotate: -3deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+
+  32% {
+    translate: 0 var(--lift-peak);
+    rotate: 0deg;
+    scale: 1.08;
+  }
+
+  46% {
+    translate: 0 var(--lift-peak);
+    rotate: 0deg;
+    scale: 1.08;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.75);
+  }
+
+  68%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes tape-out {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.75);
+  }
+
+  36% {
+    translate: 0 var(--lift-pop);
+    rotate: 0deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+
+  100% {
+    translate: 0 var(--lift);
+    rotate: -3deg;
+    scale: 1;
+  }
+}

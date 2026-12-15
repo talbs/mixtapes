@@ -1,100 +1,369 @@
-.whole-list:has(:not(:defined)),
-.service-bar:has(:not(:defined)) {
-  display: none;
+.side {
+  --rank-size: 2rem;
+  --art-size: 48px;
+
+  position: relative;
+  container-type: inline-size;
 }
 
-main,
-footer {
-  max-inline-size: 40rem;
-  margin-inline: auto;
-}
-
-h1 {
+.eyebrow {
   margin: 0;
-  letter-spacing: -0.02em;
+  font-family: var(--font-label);
+  font-size: var(--type-fine);
+  font-stretch: 75%;
+  font-weight: var(--weight-label);
+  line-height: 1;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-quiet);
 }
 
-.meta {
-  margin-block: var(--wa-space-xs) 0;
+.list-head {
+  margin-block-end: var(--wa-space-l);
 }
 
-.whole-list {
-  margin-block-start: var(--wa-space-l);
+/* The heading is the tape's case from the shelf, cut to the song rows' columns:
+   its color block sits over the art and its title over the song titles. */
+.list-head .spine {
+  --lug: calc(var(--rank-size) + var(--wa-space-s));
+  --block-size: var(--art-size);
+  --title-cap: 1.375rem;
+  --title-room: calc(100cqi - 2 * var(--lug) - var(--block-size) - 3 * var(--wa-space-s) - var(--count-room, 0px));
 
-  h2 {
-    margin-block: 0 var(--wa-space-s);
-  }
+  min-block-size: 60px;
 }
 
-.service-bar {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 1;
-  margin-block-start: var(--wa-space-xl);
-  padding-block: var(--wa-space-s);
-  background: var(--wa-color-surface-lowered);
-  border-block-end: 1px solid var(--wa-color-surface-border);
+.list-head[data-design='paper'] .spine {
+  --block-size: 1.5rem;
+}
 
-  wa-select::part(form-control) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--wa-space-s);
+.list-title {
+  margin: 0;
+  padding-block: var(--wa-space-xs);
+  /* Shrinks a long title to one line: its room divided by its letters, each at most 0.65em wide. */
+  font-size: clamp(0.75rem, var(--title-room) / (var(--title-chars) * 0.65), var(--title-cap));
+  line-height: var(--leading-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-head .spine-count {
+  margin: 0;
+}
+
+.list-head .eyebrow {
+  display: none;
+  color: inherit;
+  white-space: nowrap;
+}
+
+@container (width >= 30rem) {
+  .list-head .spine {
+    --title-cap: 1.75rem;
+    --count-room: 4rem;
   }
 
-  wa-select::part(form-control-label) {
-    margin-block-end: 0;
+  .list-head[data-design='paper'] .spine {
+    --block-size: 4.75rem;
+    --count-room: 0px;
   }
 
-  wa-select::part(form-control-input) {
-    flex: 0 1 12rem;
-  }
-
-  wa-select::part(combobox) {
-    min-block-size: 44px;
+  .list-head .eyebrow {
+    display: block;
   }
 }
 
 .songs {
   margin: 0;
-
-  li + li {
-    border-block-start: 1px solid var(--wa-color-surface-border);
-  }
 }
 
 .song {
-  --art-size: 48px;
+  --band: transparent;
 
   position: relative;
   display: grid;
-  grid-template-columns: 3ch var(--art-size) 1fr auto;
+  grid-template-columns: var(--rank-size) var(--art-size) minmax(0, 1fr);
+  margin-inline: calc(var(--row-pad, 0px) * -1);
+  padding-inline: var(--row-pad, 0px);
   gap: var(--wa-space-s);
   align-items: center;
   padding-block: var(--wa-space-s);
   color: inherit;
   text-decoration: none;
+  border-image: linear-gradient(var(--band) 0 0) fill 0 / 0 / 0 100vi;
+}
 
-  &:hover .title {
-    text-decoration: underline;
+.song:focus-visible {
+  --band: var(--key);
+
+  outline: var(--wa-focus-ring);
+  outline-offset: calc(var(--wa-focus-ring-width) * -2);
+}
+
+.rank {
+  justify-self: end;
+  margin-inline-end: var(--wa-space-xs);
+}
+
+.song:focus-visible .rank {
+  color: var(--ink);
+}
+
+.art {
+  position: relative;
+  inline-size: var(--art-size);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--key);
+  border-radius: 2px;
+}
+
+.art img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.art::before,
+.art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.art::before {
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ink) 14%, transparent);
+  border-radius: inherit;
+}
+
+/* The same two slanted bars of light as the cassette's window. */
+.art::after {
+  background: linear-gradient(
+    112deg,
+    transparent 36%,
+    var(--ink) 36% 50%,
+    transparent 50% 56%,
+    var(--ink) 56% 60%,
+    transparent 60%
+  );
+  opacity: 0;
+}
+
+.song:focus-visible .art::after {
+  opacity: 0.08;
+}
+
+.words {
+  gap: var(--wa-space-3xs);
+}
+
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.artists {
+  font-size: var(--type-detail);
+  line-height: var(--leading-detail);
+}
+
+.opens {
+  display: none;
+}
+
+.song[data-search] .leaves,
+.song:not([data-search]) .searches {
+  display: none;
+}
+
+.side-end {
+  margin-block-start: var(--wa-space-xl);
+}
+
+.side-end .eyebrow {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--wa-space-m);
+}
+
+.side-end .eyebrow::after {
+  content: '';
+  flex: 1;
+  border-block-start: 1px solid var(--line);
+}
+
+.side-end .key {
+  margin-block-end: var(--key-drop);
+}
+
+.side-end wa-button:not(:defined) {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .song:hover {
+    --band: var(--key);
   }
 
+  .song:hover .rank {
+    color: var(--ink);
+  }
+
+  .song:hover .art::after {
+    opacity: 0.08;
+  }
+}
+
+.song:active {
+  --band: var(--line);
+}
+
+.songs li[data-now] .song::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  inline-size: 2px;
+  background: var(--lamp);
+}
+
+.songs li[data-now] .rank {
+  color: var(--lamp);
+}
+
+/* With script, one band slides from row to row instead of each row lighting itself. */
+.row-glider {
+  --glider-band: var(--key);
+
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: var(--glider-width, 0);
+  block-size: var(--glider-height, 0);
+  translate: var(--glider-left, 0) var(--glider-top, 0);
+  background: var(--glider-band);
+  border-image: linear-gradient(var(--glider-band) 0 0) fill 0 / 0 / 0 100vi;
+  pointer-events: none;
+}
+
+.row-glider:has(+ .songs .song:active) {
+  --glider-band: var(--line);
+}
+
+.songs.has-glider .song:is(:hover, :focus-visible, :active) {
+  --band: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .rank {
-    font-variant-numeric: tabular-nums;
+    transition: color var(--time-respond) ease;
   }
 
-  .art {
-    display: block;
-    inline-size: var(--art-size);
-    block-size: auto;
-    aspect-ratio: 1;
+  .art::after {
+    transition: opacity var(--time-respond) ease;
   }
 
-  span.art {
-    background: var(--wa-color-neutral-fill-normal);
+  .row-glider.can-glide {
+    transition:
+      translate var(--time-reveal) var(--ease-slide),
+      block-size var(--time-reveal) var(--ease-slide);
+  }
+}
+
+@container (width >= 38rem) {
+  .song {
+    grid-template-columns: var(--rank-size) var(--art-size) minmax(0, 1fr) 11rem;
   }
 
-  .title {
-    line-height: var(--wa-line-height-condensed);
+  .opens {
+    display: flex;
+    justify-content: flex-end;
+    font-size: var(--type-detail);
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  .opens wa-icon {
+    font-size: 0.85em;
+  }
+
+  .leaves {
+    color: var(--tape-light, currentColor);
+    translate: -2px 2px;
+  }
+
+  .song:focus-visible .opens {
+    opacity: 1;
+  }
+
+  .song:focus-visible .leaves {
+    translate: 0 0;
+  }
+
+  @media (hover: hover) {
+    .song:hover .opens {
+      opacity: 1;
+    }
+
+    .song:hover .leaves {
+      translate: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .opens {
+      transition: opacity var(--time-reveal) ease;
+    }
+
+    .leaves {
+      transition: translate var(--time-reveal) var(--ease-slide);
+    }
+  }
+}
+
+/* A row reaches out to the edge of its panel, so the playhead bar on that edge stands clear of the number. */
+@media (width < 62rem) {
+  .song {
+    --row-pad: var(--wa-space-m);
+  }
+}
+
+@media (width >= 62rem) {
+  .song {
+    --row-pad: var(--gutter);
+
+    border-image-outset: 0 100vi 0 0;
+  }
+
+  .row-glider {
+    border-image-outset: 0 100vi 0 0;
+  }
+}
+
+/* A touch screen never shows the hover label, so a row that opens as a search keeps its magnifier in the row's end padding. */
+@media (hover: none) {
+  .song[data-search] .opens {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    inline-size: var(--row-pad, 0px);
+    font-size: var(--type-detail);
+    color: var(--ink-quiet);
+    opacity: 1;
+  }
+
+  .song[data-search] .opens-label {
+    display: none;
+  }
+
+  .song[data-search] .opens wa-icon {
+    font-size: 0.85em;
   }
 }

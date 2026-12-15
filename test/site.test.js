@@ -54,3 +54,26 @@ test('every tape is a plain link on a shelf', async () => {
   }
   assert.match(html, /<wa-details[^>]*>[\s\S]*Mixes[\s\S]*3 tapes/);
 });
+
+test('a tape with no description starts its notes with the facts', async () => {
+  const html = await readFile(join(distDir, 'long-name', 'index.html'), 'utf8');
+  assert.ok(!html.includes('<p class="about-tape"></p>'));
+  assert.match(html, /2 songs by \d+ artists, updated/);
+});
+
+test('a long name is whole in the heading and hidden on the sticker', async () => {
+  const html = await readFile(join(distDir, 'long-name', 'index.html'), 'utf8');
+  const title = 'A Very Long Playlist Name That Runs Well Past What Any Sticker Could Hold';
+  assert.match(html, new RegExp(`<h1[^>]*>${title}</h1>`));
+  assert.match(html, /<div class="label" aria-hidden="true">/);
+});
+
+test('rows are Spotify links before any script runs', async () => {
+  const html = await readFile(join(distDir, 'minimal', 'index.html'), 'utf8');
+  const rows = html.match(/<a class="song"[^>]*>/g);
+  assert.equal(rows.length, 2);
+  for (const row of rows) {
+    assert.match(row, /href="https:\/\/open\.spotify\.com\//);
+    assert.match(row, /data-tidal="https:\/\/tidal\.com\//);
+  }
+});
