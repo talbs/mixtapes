@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { SERVICES, linkFor, listAsText } from '../../src/services.js';
-import { listPlaylistFolders, playlistsDir, validatePlaylist } from '../../src/playlist-file.js';
+import { listPlaylistFolders, playlistsDir, slugProblem, validatePlaylist } from '../../src/playlist-file.js';
 import {
   cardDesignOf,
   countArtists,
@@ -28,10 +28,13 @@ async function readPlaylist(folderPath, folderName) {
     throw new Error(`${filePath}: ${error.message}`);
   }
   const problems = validatePlaylist(playlist);
+  const folderNameProblem = slugProblem(folderName, []);
+  if (folderNameProblem) {
+    problems.push(folderNameProblem);
+  }
   if (problems.length) {
     throw new Error(`${filePath}:\n  ${problems.join('\n  ')}`);
   }
-  playlist.slug = folderName;
   return playlist;
 }
 
@@ -77,11 +80,12 @@ function prepareSong(song, folderPath) {
   };
 }
 
-function preparePlaylist(playlist, folderPath, allPlaylists) {
+function preparePlaylist(playlist, folderName, folderPath, allPlaylists) {
   const wholeList = playlist.wholeList ?? {};
   const kind = kindOf(playlist);
   return {
     ...playlist,
+    slug: folderName,
     updatedOn: playlist.updatedOn ?? playlist.savedOn,
     kind,
     hue: hueOf(playlist),
@@ -117,10 +121,12 @@ export default async function () {
       console.warn(`build: skipping ${folderPath}, it has no playlist.json`);
       continue;
     }
-    filesRead.push({ playlist: await readPlaylist(folderPath, folderName), folderPath });
+    filesRead.push({ playlist: await readPlaylist(folderPath, folderName), folderName, folderPath });
   }
 
   const allPlaylists = filesRead.map(file => file.playlist);
-  const playlists = filesRead.map(file => preparePlaylist(file.playlist, file.folderPath, allPlaylists));
+  const playlists = filesRead.map(file =>
+    preparePlaylist(file.playlist, file.folderName, file.folderPath, allPlaylists)
+  );
   return playlists.sort(compareNewestFirst);
 }
