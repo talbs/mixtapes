@@ -6,10 +6,21 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* eslint-disable-next-line css/use-baseline -- A browser without it keeps its own highlight, which still works. */
+::selection {
+  background: var(--lamp);
+  color: var(--on-tape);
 }
 
 wa-icon:not(:defined) {
   visibility: hidden;
+}
+
+wa-dialog:not(:defined) {
+  display: none;
 }
 
 wa-page {
@@ -18,16 +29,126 @@ wa-page {
 }
 
 wa-page > main,
+wa-page > .strip,
 wa-page > footer {
   padding: var(--gutter);
 }
 
-wa-dialog p {
-  margin-block: 0 var(--wa-space-s);
-  max-inline-size: 36em;
+wa-dialog {
+  --show-duration: 0s;
+  --hide-duration: 0s;
 }
 
-:where(:is(main, footer, wa-dialog) a) {
+wa-dialog::part(dialog) {
+  /* eslint-disable-next-line css/no-important -- Web Awesome's open animation also grows the dialog from 0.8, and only an important rule outranks a running keyframe. */
+  scale: 1 !important;
+}
+
+wa-dialog {
+  --spacing: var(--wa-space-l);
+}
+
+wa-dialog::part(dialog) {
+  border-radius: var(--corner-part);
+}
+
+wa-dialog::part(header) {
+  padding-block-start: var(--spacing);
+}
+
+/* The close button's 44px box is taller than the title, so it gives back the difference and the title sets the header's height. */
+wa-dialog::part(header-actions) {
+  margin-block: calc(var(--wa-space-s) * -1);
+}
+
+wa-dialog::part(body) {
+  padding-block-start: var(--wa-space-m);
+}
+
+wa-dialog::part(title) {
+  font-family: var(--font-display);
+  font-size: var(--wa-font-size-xl);
+  font-weight: var(--weight-display);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+wa-dialog::part(close-button) {
+  --wa-button-transform-active: none;
+}
+
+wa-dialog::part(close-button__base) {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  background: none;
+  color: var(--ink-quiet);
+  transition: none;
+}
+
+@media (hover: hover) {
+  wa-dialog::part(close-button__base):hover {
+    background: none;
+    color: var(--ink);
+  }
+}
+
+wa-dialog::part(close-button__base):active {
+  background: none;
+  color: var(--lamp);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  wa-dialog {
+    --show-duration: var(--time-reveal);
+    --hide-duration: var(--time-reveal);
+  }
+
+  wa-dialog::part(close-button__base) {
+    transition-property: background-color, color;
+    transition-duration: var(--time-respond);
+    transition-timing-function: ease;
+  }
+}
+
+.about-lead {
+  max-inline-size: 28em;
+  margin-block: 0 var(--wa-space-l);
+  line-height: var(--leading-body);
+  text-wrap: balance;
+}
+
+.credits {
+  display: grid;
+  gap: var(--wa-space-l);
+  margin: 0;
+  padding-block-start: var(--wa-space-l);
+  border-block-start: 1px solid var(--line);
+}
+
+.credits > div {
+  display: grid;
+  align-content: start;
+  gap: var(--wa-space-xs);
+}
+
+.credits dd {
+  margin: 0;
+  line-height: var(--leading-detail);
+}
+
+.credit-note {
+  display: block;
+  color: var(--ink-quiet);
+}
+
+@media (width >= 30rem) {
+  .credits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+:where(:is(main, footer, .strip, wa-dialog) a) {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-style: solid;
@@ -36,19 +157,122 @@ wa-dialog p {
   text-underline-offset: 0.35em;
 }
 
-:where(:is(main, footer, wa-dialog) a:hover) {
-  text-decoration-thickness: var(--link-hover-thickness);
-  text-decoration-color: var(--lamp);
+:where(:is(main, footer, .strip, wa-dialog) a:focus-visible),
+.skip-link:focus-visible {
+  outline: var(--wa-focus-ring);
+  outline-offset: var(--wa-focus-ring-offset);
 }
 
-:where(:is(main, footer, wa-dialog) a:active) {
+:where(:is(main, footer, .strip, wa-dialog) a:active) {
   color: var(--lamp);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :where(:is(main, footer, wa-dialog) a) {
-    transition-property: text-decoration-color;
-    transition-duration: var(--wa-transition-fast);
-    transition-timing-function: var(--wa-transition-easing);
+@media (hover: hover) {
+  :where(:is(main, footer, .strip, wa-dialog) a:hover) {
+    text-decoration-thickness: var(--link-hover-thickness);
+    text-decoration-color: var(--lamp);
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(:is(main, footer, .strip, wa-dialog) a) {
+    transition: text-decoration-color var(--time-respond) ease;
+  }
+}
+
+wa-page::part(skip-to-content) {
+  display: none;
+}
+
+.home-link {
+  text-decoration-line: none;
+}
+
+.deck-links {
+  display: none;
+}
+
+.side {
+  max-inline-size: 30rem;
+  margin: calc(var(--gutter) + var(--liner-overhang, 0px)) auto 0;
+  padding: var(--wa-space-xl) var(--wa-space-m);
+  background: var(--well);
+  box-shadow: 0 0 0 100vmax var(--well);
+  clip-path: inset(0 -100vmax);
+}
+
+.page-footer {
+  box-sizing: border-box;
+  max-inline-size: calc(30rem + var(--gutter) * 2);
+  margin-inline: auto;
+}
+
+@media (width >= 62rem) {
+  .tape-page {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: clamp(22rem, 31vi, 28rem) minmax(0, 1fr);
+    gap: calc(var(--gutter) * 2);
+    align-items: start;
+    max-inline-size: 82rem;
+    margin-inline: auto;
+    padding-block: 0;
+  }
+
+  /* Sitting at the end of its column and sticking by its bottom edge, the deck starts at the top of the page, then keeps its keys and links on screen when the window is shorter than it. */
+  .deck {
+    position: sticky;
+    inset-block-end: 0;
+    align-self: end;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--wa-space-l);
+    min-block-size: 100dvb;
+    padding-block: var(--gutter) calc(var(--gutter) - var(--wa-space-s));
+  }
+
+  .rig {
+    margin-block-end: var(--liner-overhang, 0px);
+  }
+
+  .deck-links {
+    display: flex;
+    align-self: end;
+  }
+
+  .side {
+    max-inline-size: none;
+    margin: 0;
+    padding-inline: 0;
+    padding-block: var(--gutter);
+    clip-path: inset(-100vmax -100vmax -100vmax calc(var(--gutter) * -1));
+  }
+
+  .page-footer {
+    display: none;
+  }
+}
+
+/* Measured ink at one size, Apple and Tidal read small and YouTube large, so each logo is drawn to look even. */
+wa-icon[family='brands'][name='apple'] {
+  --logo-size: 1.2;
+}
+
+wa-icon[family='brands'][name='tidal'] {
+  --logo-size: 1.1;
+}
+
+wa-icon[family='brands'][name='youtube'] {
+  --logo-size: 0.95;
+}
+
+wa-icon[family='brands']::part(svg) {
+  font-size: calc(1em * var(--logo-size, 1));
+}
+
+.not-found {
+  box-sizing: border-box;
+  max-inline-size: calc(30rem + var(--gutter) * 2);
+  margin-inline: auto;
 }

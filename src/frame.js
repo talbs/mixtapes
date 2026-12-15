@@ -12,3 +12,15 @@ registerIconLibrary('default', {
   },
   mutator: defaultLibrary.mutator,
 });
+
+function openDialogsFromLinks() {
+  for (const opener of document.querySelectorAll('[data-opens]')) {
+    opener.addEventListener('click', event => {
+      event.preventDefault();
+      document.getElementById(opener.dataset.opens).open = true;
+    });
+    opener.hidden = false;
+  }
+}
+
+openDialogsFromLinks();

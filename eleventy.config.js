@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import Image from '@11ty/eleventy-img';
 import { playlistsDir } from './src/playlist-file.js';
 import { SERVICES } from './src/services.js';
+import { buildShelves } from './src/shelves.js';
 import { writeIcons } from './tools/icons.js';
 import { bundleAssets } from './tools/site-assets.js';
 import { checkPages } from './tools/site-checks.js';
@@ -34,6 +35,7 @@ function copyFonts(eleventyConfig) {
 export default function (eleventyConfig) {
   eleventyConfig.setTemplateFormats(['njk']);
   eleventyConfig.addGlobalData('services', SERVICES);
+  eleventyConfig.addFilter('shelves', buildShelves);
   addCoverArt(eleventyConfig);
   copyFonts(eleventyConfig);
   eleventyConfig.addWatchTarget('src/');

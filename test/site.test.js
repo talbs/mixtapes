@@ -35,7 +35,22 @@ test('page text is escaped', async () => {
 
 test('the feed has one escaped entry per playlist', async () => {
   const feed = await readFile(join(distDir, 'feed.xml'), 'utf8');
-  assert.equal(feed.match(/<entry>/g)?.length, 2);
+  assert.equal(feed.match(/<entry>/g)?.length, 3);
   assert.ok(!feed.includes('<script>'));
   assert.ok(feed.includes('Tom &amp; Jerry'));
+});
+
+test('the index names the site and links out, with no script', async () => {
+  const html = await readFile(join(distDir, 'index.html'), 'utf8');
+  assert.match(html, /<h1[^>]*>[\s\S]*Mixtapes[\s\S]*<\/h1>/);
+  assert.ok(html.includes('href="https://open.spotify.com/user/talbeaux"'));
+  assert.match(html, /<a[^>]*\bhidden\b[^>]*>(<wa-icon[^>]*><\/wa-icon>)?Put one on/);
+});
+
+test('every tape is a plain link on a shelf', async () => {
+  const html = await readFile(join(distDir, 'index.html'), 'utf8');
+  for (const slug of ['minimal', 'escaping']) {
+    assert.match(html, new RegExp(`<a[^>]*href="${slug}/"`));
+  }
+  assert.match(html, /<wa-details[^>]*>[\s\S]*Mixes[\s\S]*3 tapes/);
 });

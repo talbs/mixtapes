@@ -1,0 +1,225 @@
+/* eslint-disable css/no-invalid-properties -- The linter pastes this file's own custom properties into shorthands and misreads them. */
+
+@property --pull {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.spine {
+  --accent: var(--tape-light);
+  --accent-deep: var(--tape-deep);
+  --on-accent: var(--on-tape);
+  --card: var(--cream);
+  --card-pulled: var(--wa-color-neutral-95);
+  --case-depth: var(--wa-space-s);
+  --wall: var(--wa-space-2xs);
+  --edge-width: 1px;
+  /* The card runs up to the case's far edge, leaving only the outline. */
+  --wall-far: var(--edge-width);
+  --pin-y: calc(50% + (var(--wall-far) - var(--wall)) / 2);
+  --lug: var(--wa-space-xl);
+  --pin-at: calc((var(--wall) + var(--lug)) / 2);
+  /* An 8px ring, as on a real case. */
+  --pin: transparent 3px, var(--line) 0 4px, transparent 0;
+  /* 24px of the light tone, then 12px of the deep one. */
+  --two-tone: linear-gradient(to right, var(--accent) calc(100% * 2 / 3), var(--accent-deep) 0);
+  --block-image: var(--two-tone);
+  --block-size: 2.25rem;
+  --block-side: left;
+  /* The glint has no clock of its own: it starts 24px short and arrives as the case does. */
+  --glint-back: calc((1 - var(--pull)) * 24px);
+  --glint-strength: clamp(0, var(--pull), 1);
+  --front: calc(var(--case-depth) + var(--pull) * var(--wa-space-2xs));
+  --edge: var(--case-edge);
+  --side-edge-width: 0px;
+  --far-edge-strength: 60%;
+
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  min-block-size: 44px;
+  margin-block-end: var(--case-depth);
+  padding: var(--wall-far) var(--lug) var(--wall);
+  background:
+    radial-gradient(circle at var(--pin-at) var(--pin-y), var(--pin)),
+    radial-gradient(circle at calc(100% - var(--pin-at)) var(--pin-y), var(--pin)),
+    color-mix(in oklab, var(--ink) 4%, transparent);
+  box-shadow:
+    inset 0 0 0 var(--edge-width) var(--edge),
+    inset 0 0 0 var(--wall) color-mix(in oklab, var(--ink) 5%, transparent);
+  color: var(--wa-color-neutral-10);
+  text-decoration: none;
+  border-radius: 2px 2px 0 0;
+  translate: 0 calc(var(--pull) * var(--wa-space-2xs) * -1);
+  scale: calc(1 + var(--pull) * 0.03);
+}
+
+/* The front, tipped back 45 degrees and seen from three-quarters of the case's width away, so its far edge
+   comes in about 8px at each end at any width. The 1.414 makes the tipped face 12px tall on screen. */
+.spine::before {
+  --shade: color-mix(in oklab, var(--recess) 50%, transparent);
+  --light: color-mix(in oklab, var(--ink) calc(var(--glint-strength) * 5%), transparent);
+  /* A 1px far edge lands on part of a pixel once tipped, so it drew faint at rest and full strength pulled out.
+     The 1.414 makes it a whole pixel on screen either way; the strength keeps the faint look. */
+  --far-edge: color-mix(in oklab, var(--edge) var(--far-edge-strength), transparent);
+
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  block-size: calc(var(--front) * 1.414);
+  padding-inline: var(--lug);
+  /* The glint's two bars carried straight on down through the fold; 1.095 matches their slant on the tipped face. */
+  background:
+    linear-gradient(to top, var(--far-edge) calc(var(--edge-width) * 1.414), transparent 0) padding-box,
+    linear-gradient(
+        to right,
+        var(--edge) var(--side-edge-width),
+        transparent 0 calc(100% - var(--side-edge-width)),
+        var(--edge) 0
+      )
+      padding-box,
+    linear-gradient(
+        to right,
+        transparent calc(84% - 37.1px - var(--glint-back) * 1.095),
+        var(--light) 0 calc(84% - 17.4px - var(--glint-back) * 1.095),
+        transparent 0 calc(84% - 9.7px - var(--glint-back) * 1.095),
+        var(--light) 0 calc(84% - 3.1px - var(--glint-back) * 1.095),
+        transparent 0
+      )
+      padding-box,
+    linear-gradient(var(--shade), var(--shade)) content-box,
+    var(--block-image) var(--block-side) / var(--block-size) 100% no-repeat content-box,
+    linear-gradient(var(--card), var(--card)) content-box,
+    color-mix(in oklab, var(--ink) 7%, transparent);
+  transform-origin: top center;
+  transform: perspective(75cqi) rotateX(-45deg);
+}
+
+.spine::after {
+  --light: color-mix(in oklab, var(--ink) calc(var(--glint-strength) * 7%), transparent);
+
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    114deg,
+    transparent calc(84% - 31px - var(--glint-back)),
+    var(--light) 0 calc(84% - 13px - var(--glint-back)),
+    transparent 0 calc(84% - 6px - var(--glint-back)),
+    var(--light) 0 calc(84% - var(--glint-back)),
+    transparent 0
+  );
+  pointer-events: none;
+}
+
+.spine-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--wa-space-s);
+  padding-inline-end: var(--wa-space-s);
+  background: var(--card);
+}
+
+.spine-tab {
+  align-self: stretch;
+  inline-size: var(--block-size);
+  background: var(--block-image);
+}
+
+.spine-name {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 1.125rem;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.spine-count {
+  font-weight: var(--wa-font-weight-bold);
+}
+
+[data-design='months'] .spine {
+  --block-image: var(--stripes);
+}
+
+[data-kind='annual'] {
+  margin-block-end: var(--wa-space-s);
+}
+
+[data-design='paper'] .spine {
+  --block-image: linear-gradient(to right, var(--accent-deep) var(--wa-space-xs), var(--accent) 0);
+  --block-size: 2.75rem;
+  --block-side: right;
+}
+
+[data-design='paper'] .spine-card {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-inline: var(--wa-space-s) 0;
+}
+
+[data-design='paper'] .spine-tab {
+  display: none;
+}
+
+[data-design='paper'] .spine-count {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--block-size);
+  padding-inline-start: var(--wa-space-xs);
+  background: var(--block-image);
+  color: var(--on-accent);
+}
+
+@media (hover: hover) {
+  a.spine:hover {
+    --pull: 1;
+    --card: var(--card-pulled);
+
+    z-index: 1;
+  }
+}
+
+.spine:focus-visible {
+  --pull: 1;
+  --card: var(--card-pulled);
+  --edge: var(--wa-color-focus);
+  --edge-width: var(--wa-focus-ring-width);
+  --side-edge-width: var(--wa-focus-ring-width);
+  --far-edge-strength: 100%;
+
+  z-index: 1;
+  outline: none;
+}
+
+a.spine:active {
+  --pull: 0.25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spine {
+    /* A hand pulling it: a small push in, a pull a little too far, a settle back. */
+    --pull-out: --pull 460ms linear(0, -0.12 14%, 0.08 26%, 0.62 44%, 1.12 62%, 1.03 76%, 0.99 88%, 1);
+
+    transition: --pull var(--time-move) var(--ease-spin);
+  }
+
+  .spine:focus-visible {
+    transition: var(--pull-out);
+  }
+
+  @media (hover: hover) {
+    a.spine:hover {
+      transition: var(--pull-out);
+    }
+  }
+
+  a.spine:active {
+    transition: --pull var(--time-respond) var(--ease-clunk);
+  }
+}

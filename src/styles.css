@@ -1,9 +1,13 @@
 @import '@awesome.me/webawesome/dist/styles/themes/default.css';
 @import '@awesome.me/webawesome/dist/styles/utilities/layout.css';
 @import '@awesome.me/webawesome/dist/styles/utilities/gap.css';
+@import '@awesome.me/webawesome/dist/styles/utilities/flex-wrap.css';
 @import '@awesome.me/webawesome/dist/styles/utilities/text.css';
 @import '@awesome.me/webawesome/dist/styles/utilities/border-radius.css';
 @import '@awesome.me/webawesome/dist/styles/utilities/visually-hidden.css';
 @import './styles/tokens.css';
 @import './styles/frame.css';
+@import './styles/strip.css';
+@import './styles/shelf.css';
+@import './styles/case.css';
 @import './styles/list.css';

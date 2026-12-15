@@ -1,0 +1,97 @@
+.strip wa-icon {
+  color: var(--tape);
+}
+
+.strip wa-divider {
+  --spacing: 0;
+}
+
+.put-one-on {
+  text-decoration-line: none;
+}
+
+.put-one-on wa-icon {
+  font-size: var(--wa-font-size-l);
+}
+
+@media (hover: hover) {
+  .put-one-on:hover,
+  .put-one-on:hover wa-icon {
+    color: var(--lamp);
+  }
+}
+
+.rack {
+  background: var(--well);
+}
+
+.lockup-mark {
+  flex: none;
+  block-size: 1.5rem;
+}
+
+.lockup-case {
+  fill: var(--tape);
+}
+
+.lockup-name {
+  /* Cartridge's capitals are 0.7 of its size, so this sets them 16px tall. */
+  font-size: calc(1rem / 0.7);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-feature-settings: 'ss03';
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-box: trim-both cap alphabetic;
+  margin-inline-end: -0.09em;
+}
+
+.lockup-small .lockup-mark {
+  block-size: 0.75rem;
+}
+
+.lockup-small .lockup-name {
+  font-size: var(--type-body);
+}
+
+/* 49rem is the rack's own width at 1280px, so the stacked columns read at the same measure. The grounds still run edge to edge. */
+@media (width < 62rem) {
+  wa-page > :is(.strip, .rack) {
+    padding-inline: max(var(--gutter), (100% - 49rem) / 2);
+  }
+}
+
+@media (width >= 62rem) {
+  wa-page:has(> .strip) {
+    --aside-width: calc(clamp(18rem, 24vw, 19rem) + var(--gutter) * 2);
+  }
+
+  wa-page:has(> .strip)::part(body) {
+    inline-size: 100%;
+    max-inline-size: 82rem;
+    margin-inline: auto;
+  }
+
+  wa-page > .strip {
+    box-sizing: border-box;
+    min-block-size: 100dvb;
+    /* The links' 44px boxes leave 12px under their words; take it back so the words sit one gutter up. */
+    padding-block-end: calc(var(--gutter) - var(--wa-space-s));
+  }
+
+  .strip-links {
+    margin-block-start: auto;
+  }
+
+  .strip wa-divider {
+    display: none;
+  }
+
+  .rack {
+    box-sizing: border-box;
+    min-block-size: 100dvb;
+    /* Carries the lighter ground out to the window's left edge once the page is capped at 82rem. */
+    box-shadow: 0 0 0 100vmax var(--well);
+    clip-path: inset(-100vmax 0 -100vmax -100vmax);
+  }
+}

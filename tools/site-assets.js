@@ -9,10 +9,12 @@ const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 export const PAGE_SCRIPTS = ['tape', 'index'];
 const SYSTEM_ICONS_MARKER = '// src/components/icon/library.system.ts';
 const SYSTEM_ICONS_TO_KEEP = {
-  solid: ['bars', 'check', 'chevron-down', 'xmark'],
+  solid: ['bars', 'check', 'chevron-down', 'chevron-left', 'chevron-right', 'xmark'],
   // circle-question is what the system library shows for a name it doesn't have.
   regular: ['copy', 'circle-xmark', 'circle-question'],
 };
+// Matches name=${isRtl ? "chevron-left" : "chevron-right"}, quoted or not: either name can show.
+const NAME_FROM_TWO_CHOICES = /\sname="?\$\{\s*\w+\s*\?\s*"([a-z0-9-]+)"\s*:\s*"([a-z0-9-]+)"\s*\}/;
 
 function removeUnusedSystemIcons(source) {
   const keptLines = [];
@@ -58,6 +60,12 @@ function collectSystemIcons(source, path, systemIcons) {
   for (const [tag] of source.matchAll(/<wa-icon\b[^>]*>/g)) {
     const isLibrarySetInCode = isSetInCode(tag, 'library');
     const isSystemIcon = readAttribute(tag, 'library') === 'system';
+    const twoChoices = tag.match(NAME_FROM_TWO_CHOICES);
+    if (isSystemIcon && twoChoices && !isSetInCode(tag, 'variant')) {
+      const variant = readAttribute(tag, 'variant') ?? 'solid';
+      systemIcons.push({ name: twoChoices[1], variant }, { name: twoChoices[2], variant });
+      continue;
+    }
     const name = readAttribute(tag, 'name');
     const isIconSetInCode = !name || isSetInCode(tag, 'name') || isSetInCode(tag, 'variant');
     if (isLibrarySetInCode || (isSystemIcon && isIconSetInCode)) {

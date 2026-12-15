@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14120e" />
     <title>{{ metaTitle }}</title>
     {%- if metaDescription %}
     <meta name="description" content="{{ metaDescription }}" />
@@ -19,22 +20,46 @@
     <meta property="og:description" content="{{ metaDescription }}" />
     {%- endif %}
     <meta property="og:type" content="website" />
+    <link rel="preload" href="/assets/fonts/Cartridge-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    {%- if showsCases %}
+    <link rel="preload" href="/assets/fonts/Cartridge-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    {%- endif %}
     <link rel="stylesheet" href="{{ assetBase }}styles.css" />
     {%- if pageScript %}
     <script type="module" src="{{ assetBase }}{{ pageScript }}.js"></script>
     {%- endif %}
   </head>
   <body>
+    <a class="skip-link wa-visually-hidden" href="#main-content">Skip to content</a>
     <wa-page disable-navigation-toggle>
       {%- block aside %}{% endblock %}
       {%- block main %}{% endblock %}
       {%- block footer %}{% endblock %}
     </wa-page>
-    <wa-dialog id="about" label="About {{ site.title }}" light-dismiss>
-      <p>Playlists by Brian Talbot (<a href="https://talbs.me">talbs</a>), for whatever music service you use.</p>
-      <p class="wa-caption-m">
-        Song and cover data from <a href="https://www.spotify.com">Spotify</a>. Built with Web Awesome. Set in Cartridge by SimpleBits, with Funnel Sans, Martian Mono and Hepta Slab.
-      </p>
+    <wa-dialog id="about" light-dismiss>
+      <span slot="label">About {{ site.title }}</span>
+      <p class="about-lead">Playlists by Brian Talbot (<a href="https://talbs.me">talbs</a>), for whatever music service you use.</p>
+      <dl class="credits">
+        <div>
+          <dt class="eyebrow">Songs + covers</dt>
+          <dd><a href="https://www.spotify.com">Spotify</a></dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Built with</dt>
+          <dd>Web Awesome</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Set in</dt>
+          <dd>Cartridge by SimpleBits <span class="credit-note">with Funnel Sans, Martian Mono and Hepta Slab</span></dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Elsewhere</dt>
+          <dd class="wa-cluster wa-gap-m">
+            <a href="https://open.spotify.com/user/talbeaux" aria-label="talbs on Spotify">Spotify</a>
+            <a href="https://www.last.fm/user/B-Tal" aria-label="talbs on Last.fm">Last.fm</a>
+          </dd>
+        </div>
+      </dl>
     </wa-dialog>
   </body>
 </html>

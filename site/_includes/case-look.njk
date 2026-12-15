@@ -1,0 +1,6 @@
+data-kind="{{ tape.kind }}"
+  data-design="{{ tape.design }}"
+  {%- if tape.isBlank %} data-blank{% else %} style="--tape-light: {{ tape.tone }}; --tape-deep: {{ tape.toneDeep }}
+  {%- if tape.stripes.length %}; --stripes: linear-gradient(to right
+    {%- for stripe in tape.stripes %}, {{ stripe }} calc(100% * {{ loop.index0 }} / {{ loop.length }}) calc(100% * {{ loop.index }} / {{ loop.length }}){% endfor %})
+  {%- endif %}"{% endif %}

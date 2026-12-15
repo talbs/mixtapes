@@ -4,13 +4,15 @@ import { join } from 'node:path';
 import { SERVICES, linkFor, listAsText } from '../../src/services.js';
 import { listPlaylistFolders, playlistsDir, slugProblem, validatePlaylist } from '../../src/playlist-file.js';
 import {
+  bandToneOf,
   cardDesignOf,
+  colorOf,
   countArtists,
   countSearches,
-  hueOf,
+  cssColor,
+  deepToneOf,
   kindOf,
-  monthHuesFor,
-  yearPatternOf,
+  stripesFor,
 } from '../../src/tape-facts.js';
 import site from './site.json' with { type: 'json' };
 
@@ -38,21 +40,14 @@ async function readPlaylist(folderPath, folderName) {
   return playlist;
 }
 
-function describeIntro(playlist) {
-  const sentences = [playlist.description || `A playlist by ${site.owner}.`];
-  sentences.push(`Saved ${savedOnFormat.format(new Date(playlist.savedOn))}.`);
-  return sentences.join(' ');
+function formatSavedOn(playlist) {
+  return savedOnFormat.format(new Date(playlist.savedOn));
 }
 
-function listOtherServicePlaylists(wholeList) {
-  const buttons = [];
-  for (const service of SERVICES) {
-    const url = wholeList[service.id];
-    if (service.id !== 'spotify' && url) {
-      buttons.push({ label: service.label, url });
-    }
-  }
-  return buttons;
+function describeIntro(playlist) {
+  const sentences = [playlist.description || `A playlist by ${site.owner}.`];
+  sentences.push(`Saved ${formatSavedOn(playlist)}.`);
+  return sentences.join(' ');
 }
 
 function prepareSong(song, folderPath) {
@@ -71,30 +66,32 @@ function prepareSong(song, folderPath) {
     spotifyUrl: serviceLinks.find(link => link.id === 'spotify').url,
     serviceLinks,
     exactIds: exactServiceIds.join(' '),
+    isSpotifySearch: !exactServiceIds.includes('spotify'),
     artFile: song.art && join(folderPath, song.art),
   };
 }
 
-function preparePlaylist(playlist, folderName, folderPath, allPlaylists) {
-  const wholeList = playlist.wholeList ?? {};
+function preparePlaylist(playlist, folderName, folderPath) {
   const kind = kindOf(playlist);
+  const color = colorOf(playlist);
   return {
     ...playlist,
     slug: folderName,
     updatedOn: playlist.updatedOn ?? playlist.savedOn,
     kind,
-    hue: hueOf(playlist),
     design: cardDesignOf(kind),
-    pattern: kind === 'mix' ? undefined : yearPatternOf(playlist.year),
-    monthHues: monthHuesFor(playlist, allPlaylists),
+    isBlank: !color,
+    tone: color && cssColor(color),
+    toneDeep: color && cssColor(deepToneOf(color)),
+    band: kind === 'monthly' ? cssColor(bandToneOf(color)) : undefined,
+    stripes: stripesFor(playlist).map(cssColor),
     artistCount: countArtists(playlist.songs),
     searchCounts: countSearches(playlist.songs),
     songCount: playlist.songs.length,
     pageTitle: `${playlist.title} · ${site.owner}`,
     introText: describeIntro(playlist),
     feedUpdated: `${playlist.savedOn}T12:00:00Z`,
-    soundiizUrl: wholeList.soundiiz,
-    otherServicePlaylists: listOtherServicePlaylists(wholeList),
+    savedOnText: formatSavedOn(playlist),
     listText: listAsText(playlist.songs),
     songs: playlist.songs.map(song => prepareSong(song, folderPath)),
   };
@@ -119,9 +116,6 @@ export default async function () {
     filesRead.push({ playlist: await readPlaylist(folderPath, folderName), folderName, folderPath });
   }
 
-  const allPlaylists = filesRead.map(file => file.playlist);
-  const playlists = filesRead.map(file =>
-    preparePlaylist(file.playlist, file.folderName, file.folderPath, allPlaylists)
-  );
+  const playlists = filesRead.map(file => preparePlaylist(file.playlist, file.folderName, file.folderPath));
   return playlists.sort(compareNewestFirst);
 }
