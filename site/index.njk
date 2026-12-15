@@ -1,17 +1,46 @@
 ---
 permalink: /index.html
+showsCases: true
 assetBase: assets/
 pageScript: index
 ---
 {% extends "layout.njk" %}
 {% set metaTitle = site.title %}
+{% block aside %}
+    <header slot="main-header" class="strip wa-stack wa-gap-l wa-color-text-quiet">
+      <h1 class="wa-color-text-normal">{% set lockupSize = 'full' %}{% include "lockup.njk" %}</h1>
+      <p class="wa-font-size-l wa-text-balance wa-color-text-normal">Playlists by <a href="https://talbs.me">talbs</a>.</p>
+      <div class="wa-stack wa-gap-xs">
+        <p class="wa-text-pretty">Open any song in the service you use:</p>
+        <ul class="wa-list-plain wa-stack wa-gap-xs">
+          {%- for service in services %}
+          <li class="wa-cluster wa-gap-s"><wa-icon family="brands" name="{{ service.id }}"></wa-icon>{{ service.label }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <wa-divider></wa-divider>
+      <nav class="strip-links site-links wa-split wa-gap-m wa-font-size-s" aria-label="Site">
+        <a href="#about" data-opens="about" hidden>About</a>
+        <a class="put-one-on wa-cluster wa-gap-xs" data-picks-a-tape hidden><wa-icon family="sharp" name="cassette-tape"></wa-icon>Put one on</a>
+      </nav>
+    </header>
+{% endblock %}
 {% block main %}
-    <main>
-      <h1>{{ site.title }}</h1>
-      <ul>
-        {%- for playlist in playlists %}
-        <li><a href="{{ playlist.slug }}/">{{ playlist.title }}</a></li>
-        {%- endfor %}
-      </ul>
+    <main id="main-content" class="rack wa-stack wa-gap-xl">
+      {%- for shelf in playlists | shelves %}
+      <wa-details class="shelf" appearance="plain" icon-placement="end"{% if shelf.isOpen %} open{% endif %}>
+        <span slot="summary" class="shelf-head wa-cluster wa-gap-m wa-flex-nowrap">
+          <h2 class="wa-font-size-xl">{{ shelf.label }}</h2>
+          <span class="shelf-count wa-font-size-xs wa-text-uppercase wa-color-text-quiet">{{ shelf.tapes.length }} {{ "tape" if shelf.tapes.length == 1 else "tapes" }}</span>
+        </span>
+        <wa-icon slot="expand-icon" name="chevron-down"></wa-icon>
+        <wa-icon slot="collapse-icon" name="chevron-up"></wa-icon>
+        <ol class="wa-list-plain wa-stack wa-gap-2xs">
+          {%- for tape in shelf.tapes %}
+          {% include "case.njk" %}
+          {%- endfor %}
+        </ol>
+      </wa-details>
+      {%- endfor %}
     </main>
 {% endblock %}

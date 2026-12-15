@@ -1,0 +1,141 @@
+.shelf {
+  --spacing: 0;
+  --wa-panel-border-width: 0px;
+  --show-duration: 0s;
+  --hide-duration: 0s;
+}
+
+.shelf::part(header) {
+  min-block-size: 44px;
+  border-radius: var(--corner-key);
+}
+
+.shelf ol {
+  container-type: inline-size;
+  margin-block: var(--wa-space-m) 0;
+}
+
+/* The heading reaches the chevron, so a press anywhere on the row lands on one of the two. */
+.shelf-head {
+  flex: 1;
+  padding-inline-end: var(--wa-space-m);
+}
+
+.shelf-head h2 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+.shelf-head::after {
+  content: '';
+  flex: 1;
+  block-size: 1px;
+  background: var(--line);
+}
+
+.shelf-count,
+.spine-count {
+  font-family: var(--font-label);
+  font-stretch: 75%;
+  line-height: 1;
+  letter-spacing: var(--track-label);
+}
+
+.shelf-count {
+  order: 1;
+  font-weight: var(--weight-label);
+}
+
+.shelf::part(icon) {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: var(--ink-quiet);
+  font-size: var(--type-fine);
+  border-radius: var(--corner-key);
+  rotate: none;
+}
+
+@media (hover: hover) {
+  .shelf::part(icon):hover,
+  .shelf:has(.shelf-head:hover)::part(icon) {
+    background: var(--key);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 2px 0 var(--recess);
+    color: var(--ink);
+  }
+}
+
+.shelf::part(icon):active,
+.shelf:has(.shelf-head:active)::part(icon) {
+  translate: 0 1px;
+  background: var(--key);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 1px 0 var(--recess);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shelf::part(icon) {
+    transition-property: translate, box-shadow, background-color, color;
+    transition-duration: var(--time-respond);
+    transition-timing-function: var(--ease-clunk), var(--ease-clunk), ease, ease;
+  }
+
+  .shelf::part(icon):active,
+  .shelf:has(.shelf-head:active)::part(icon) {
+    transition-duration: var(--time-press), var(--time-press), var(--time-respond), var(--time-respond);
+  }
+
+  /* Backwards fill only, so a case that has landed lets go and still answers hover. */
+  .shelf.is-racking .spine {
+    animation: slot-in 190ms var(--ease-clunk) backwards;
+    animation-delay: calc(min(var(--row), 14) * 45ms);
+  }
+
+  .shelf.is-unracking .spine {
+    animation: slot-out 120ms var(--ease-clunk) both;
+    animation-delay: calc(min(var(--row-from-end), 6) * 18ms);
+  }
+}
+
+/* Shoved in gaining speed, stopped dead, knocked back 2px; it only fades for the first instant. */
+@keyframes slot-in {
+  0% {
+    translate: var(--wa-space-xl) 0;
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  70% {
+    translate: 0 0;
+  }
+
+  71% {
+    translate: 2px 0;
+    animation-timing-function: linear;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes slot-out {
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    translate: var(--wa-space-xl) 0;
+    opacity: 0;
+  }
+}
