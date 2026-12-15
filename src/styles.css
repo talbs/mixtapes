@@ -10,4 +10,6 @@
 @import './styles/strip.css';
 @import './styles/shelf.css';
 @import './styles/case.css';
+@import './styles/player.css';
+@import './styles/cassette.css';
 @import './styles/list.css';

@@ -1,0 +1,52 @@
+<header class="rig">
+  <div class="speaker" aria-hidden="true"><span class="maker-mark">Phony</span></div>
+  <p class="counter" aria-hidden="true">
+    <span class="counter-wheels"><span class="wheel">0</span><span class="wheel">0</span><span class="wheel">1</span></span>
+    <span class="counter-total"><span class="slash">/</span>{% for digit in tape.songCount | string | list %}<span class="cell">{{ digit }}</span>{% endfor %}</span>
+  </p>
+  <div class="bay">
+    {% include "cassette.njk" %}
+    <div class="liner" role="group" aria-label="About this playlist">
+      {%- if tape.description %}
+      <p class="about-tape">{{ tape.description }}</p>
+      {%- endif %}
+      <p>
+        {{ tape.songCount }} {{ 'song' if tape.songCount == 1 else 'songs' }} by {{ tape.artistCount }} {{ 'artist' if tape.artistCount == 1 else 'artists' }}{% if tape.kind == 'mix' %}, updated <wa-relative-time date="{{ tape.feedUpdated }}" numeric="auto">{{ tape.savedOnText }}</wa-relative-time>{% endif %}.
+      </p>
+    </div>
+  </div>
+  <div class="keybed">
+    <div class="key-row">
+      <wa-button id="key-rewind" class="key rewind-key" data-rewind><wa-icon name="backward" label="Rewind to the top"></wa-icon></wa-button>
+      <wa-radio-group id="service" class="service-keys wa-visually-hidden-label" orientation="horizontal" value="spotify" label="Open songs in">
+        {%- for service in services %}
+        <wa-radio id="key-{{ service.id }}" appearance="button" value="{{ service.id }}"><wa-icon family="brands" name="{{ service.id }}" label="{{ service.label }}"></wa-icon></wa-radio>
+        {%- endfor %}
+      </wa-radio-group>
+    </div>
+    <wa-tooltip for="key-rewind">Rewind to the top</wa-tooltip>
+    {%- for service in services %}
+    {%- set searchCount = tape.searchCounts[service.id] %}
+    <wa-tooltip for="key-{{ service.id }}">
+      <span class="tip-name">{{ service.label }}</span>
+      {%- if searchCount > 0 %}
+      <span class="tip-note">{{ searchCount }} {{ 'song opens' if searchCount == 1 else 'songs open' }} as a search</span>
+      {%- endif %}
+    </wa-tooltip>
+    {%- endfor %}
+  </div>
+  <div class="take" role="group" aria-label="The whole playlist">
+    <p class="pinned-name eyebrow" aria-hidden="true">{{ tape.title }}</p>
+    {%- if tape.source %}
+    <wa-button class="key" href="{{ tape.source }}" title="Opens the original playlist on Spotify"><span class="label-long">View original</span><span class="label-short">Original</span><span class="wa-visually-hidden"> on Spotify</span></wa-button>
+    {%- endif %}
+    <wa-button id="copy" class="key" data-list="{{ tape.listText }}">
+      <span class="copy-labels">
+        <span data-label="ready" data-shown>Copy list</span>
+        <span data-label="copied">Copied</span>
+        <span data-label="failed">Couldn't copy</span>
+      </span>
+    </wa-button>
+    <span id="copy-status" class="wa-visually-hidden" role="status"></span>
+  </div>
+</header>

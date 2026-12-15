@@ -1,0 +1,656 @@
+.service-keys wa-radio,
+.key,
+.skip-link {
+  --key-drop: 4px;
+  --key-floor: var(--well);
+}
+
+.service-keys wa-radio,
+.key::part(base),
+.skip-link {
+  min-block-size: 44px;
+  margin: 0;
+  background: var(--key);
+  color: var(--ink-quiet);
+  border: 0;
+  border-radius: var(--corner-key);
+  box-shadow:
+    inset 0 1px 0 var(--line),
+    0 var(--key-drop) 0 var(--key-floor);
+  transition: none;
+}
+
+.key {
+  --wa-button-transform-active: none;
+
+  line-height: 1;
+}
+
+.key::part(base),
+.skip-link {
+  font-family: var(--font-label);
+  font-size: var(--type-fine);
+  font-stretch: 75%;
+  font-weight: var(--weight-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--wa-space-s);
+  inset-inline-start: var(--wa-space-s);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-inline: var(--wa-space-m);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.service-keys wa-radio {
+  justify-content: center;
+  padding: 0;
+  font-size: var(--type-body);
+}
+
+@media (hover: hover) {
+  .service-keys wa-radio:not(:state(checked)):hover,
+  .key::part(base):hover,
+  .skip-link:hover {
+    background: color-mix(in oklch, var(--key), var(--line));
+    color: var(--ink);
+  }
+}
+
+.service-keys wa-radio:is(:active, :state(checked)),
+.key::part(base):active,
+.skip-link:active {
+  translate: 0 calc(var(--key-drop) - 1px);
+  box-shadow:
+    inset 0 1px 0 var(--line),
+    0 1px 0 var(--key-floor);
+}
+
+.service-keys wa-radio:state(checked) {
+  background: var(--well);
+  color: var(--lamp);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-keys wa-radio,
+  .key::part(base),
+  .skip-link {
+    transition-property: translate, box-shadow, background-color, color;
+    transition-duration: var(--time-respond);
+    transition-timing-function: var(--ease-clunk), var(--ease-clunk), ease, ease;
+  }
+
+  .service-keys wa-radio:is(:active, :state(checked)),
+  .key::part(base):active,
+  .skip-link:active {
+    transition-duration: var(--time-press), var(--time-press), var(--time-respond), var(--time-respond);
+  }
+}
+
+.rig {
+  --key-travel: var(--wa-space-2xs);
+  --body-pad: var(--wa-space-m);
+  --outline-faint: color-mix(in oklch, var(--line) 55%, transparent);
+  --outline-dashed: color-mix(in oklch, var(--line) 70%, transparent);
+}
+
+/* Until their components load (or with no script at all) the keys keep their place in the body but don't show. */
+.service-keys:not(:defined),
+.rig wa-button:not(:defined) {
+  visibility: hidden;
+}
+
+wa-tooltip:not(:defined) {
+  display: none;
+}
+
+.site-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.site-links a[hidden] {
+  display: none;
+}
+
+.speaker {
+  background: radial-gradient(circle, var(--line) 2px, transparent 2.5px) 0 0 / 10px 10px;
+}
+
+/* PHONY is fitted to the holes: its capitals are two rows tall and its patch is nine holes wide. */
+.maker-mark {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 90px;
+  block-size: 20px;
+  overflow: hidden;
+  padding-inline-start: 2.5px;
+  background: var(--well);
+  font-family: var(--font-phony);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 21px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--line);
+}
+
+.counter {
+  display: none;
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--type-body);
+  font-weight: var(--wa-font-weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-wheels {
+  display: flex;
+  background: var(--recess);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--corner-key) 0 0 var(--corner-key);
+}
+
+.wheel {
+  padding: var(--wa-space-2xs) 0.3em;
+}
+
+.wheel + .wheel {
+  border-inline-start: 1px solid var(--line);
+}
+
+.counter-total {
+  display: flex;
+  align-items: center;
+  color: var(--ink-quiet);
+  border: 1px solid var(--line);
+  border-inline-start: 0;
+  border-radius: 0 var(--corner-key) var(--corner-key) 0;
+}
+
+.counter-total .slash {
+  padding-inline-start: 0.2em;
+  color: var(--line);
+}
+
+/* Each cell is as wide as a wheel and 1px apart, so the total's digits step like the wheels' do. */
+.counter-total .cell {
+  inline-size: calc(1ch + 0.6em);
+  text-align: center;
+}
+
+.counter-total .cell + .cell {
+  margin-inline-start: 1px;
+}
+
+.bay {
+  position: relative;
+}
+
+.key-row {
+  display: grid;
+  grid-template-columns: calc((100% - 5 * var(--wa-space-3xs)) / 6) minmax(0, 1fr);
+  gap: var(--wa-space-3xs);
+  padding: var(--wa-space-2xs) var(--wa-space-2xs) calc(var(--wa-space-2xs) + var(--key-travel));
+  background: var(--recess);
+  border-radius: var(--corner-part);
+}
+
+.service-keys {
+  display: block;
+}
+
+.rewind-key::part(base) {
+  padding: 0;
+  font-size: var(--type-body);
+}
+
+.service-keys::part(form-control-input),
+.take {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--wa-space-3xs);
+}
+
+wa-tooltip {
+  --max-width: none;
+  --wa-tooltip-background-color: var(--ink);
+  --wa-tooltip-content-color: var(--page);
+  --wa-tooltip-border-radius: var(--corner-key);
+  --wa-tooltip-font-size: var(--type-detail);
+  --wa-tooltip-line-height: var(--leading-detail);
+}
+
+wa-tooltip::part(body) {
+  padding: var(--wa-space-xs) var(--wa-space-s);
+  white-space: nowrap;
+}
+
+.tip-name,
+.tip-note {
+  display: block;
+}
+
+.tip-name {
+  font-weight: var(--wa-font-weight-semibold);
+}
+
+.tip-note {
+  margin-block-start: var(--wa-space-3xs);
+  color: var(--line);
+}
+
+.take .key {
+  --key-drop: 3px;
+}
+
+.copy-labels {
+  display: grid;
+  line-height: 1;
+}
+
+.copy-labels > span {
+  grid-area: 1 / 1;
+}
+
+.copy-labels > :not([data-shown]) {
+  visibility: hidden;
+}
+
+/* Stacked, the player is four pieces of one body (speaker, door, keys, whole-list keys), so the keys can stick on their own. */
+@media (width < 62rem) {
+  .rig > :is(.speaker, .bay, .keybed, .take) {
+    box-sizing: border-box;
+    max-inline-size: 30rem;
+    margin-inline: auto;
+    background-color: var(--well);
+    border: 0 solid var(--line);
+    border-inline-width: 1px;
+  }
+
+  .speaker {
+    block-size: calc(20px + var(--body-pad));
+    padding: var(--body-pad) var(--body-pad) 0;
+    border-block-start-width: 1px;
+    border-radius: var(--corner-body) var(--corner-body) 0 0;
+    background-repeat: round repeat;
+    background-origin: content-box;
+    background-clip: content-box;
+  }
+
+  .bay {
+    padding: calc(var(--wa-space-s) * 2) calc(var(--body-pad) + var(--wa-space-s)) var(--wa-space-s);
+  }
+
+  .bay::before {
+    content: '';
+    position: absolute;
+    inset: var(--wa-space-s) var(--body-pad) 0;
+    background: var(--recess);
+    border: 1px solid var(--line);
+    border-radius: var(--corner-part);
+  }
+
+  .keybed {
+    padding: var(--wa-space-s) var(--body-pad) var(--wa-space-xs);
+  }
+
+  .take {
+    padding: var(--wa-space-2xs) calc(var(--body-pad) + var(--wa-space-2xs)) var(--body-pad);
+    border-block-end-width: 1px;
+    border-radius: 0 0 var(--corner-body) var(--corner-body);
+  }
+
+  .take .key {
+    --key-floor: var(--recess);
+  }
+
+  .label-long {
+    display: none;
+  }
+}
+
+@media (width >= 62rem) {
+  .rig {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--wa-space-m);
+    padding: var(--wa-space-l);
+    background: var(--well);
+    border: 1px solid var(--line);
+    border-radius: var(--corner-body);
+  }
+
+  .speaker {
+    inline-size: round(down, 100%, 10px);
+    block-size: 90px;
+  }
+
+  .counter {
+    display: flex;
+    align-self: start;
+  }
+
+  .rig > :is(.bay, .keybed, .take) {
+    grid-column: 1 / -1;
+  }
+
+  /* The door: a dark window with a lip along its bottom and a notch to pull it open by. */
+  .bay {
+    padding: var(--wa-space-s) var(--wa-space-s) calc(var(--wa-space-s) * 2);
+    background: var(--recess);
+    border: 1px solid var(--line);
+    border-radius: var(--corner-part);
+  }
+
+  .bay::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 0.75rem;
+    background:
+      linear-gradient(var(--recess) 0 0) 50% 50% / 2.5rem 4px no-repeat,
+      var(--well);
+    border-block-start: 1px solid var(--line);
+    border-radius: 0 0 var(--corner-part) var(--corner-part);
+  }
+
+  .take {
+    padding: var(--wa-space-2xs) var(--wa-space-2xs) calc(var(--wa-space-2xs) + var(--key-travel));
+    background: var(--recess);
+    border-radius: var(--corner-part);
+  }
+
+  .label-short {
+    display: none;
+  }
+}
+
+.counter .slot {
+  display: block;
+  block-size: 1em;
+  overflow: hidden;
+}
+
+.counter .wheel-strip {
+  display: grid;
+  translate: 0 calc(var(--at, 0) * -1em);
+}
+
+.counter .wheel-strip > span {
+  block-size: 1em;
+}
+
+.liner {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  gap: var(--wa-space-xs);
+  margin-block-start: var(--wa-space-l);
+  color: var(--ink-quiet);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.liner p {
+  margin: 0;
+  font-size: var(--type-detail);
+  line-height: var(--leading-detail);
+}
+
+.liner .about-tape {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--type-heading);
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--ink);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.pinned-name {
+  display: none;
+}
+
+/* Reaching a key with the keyboard loads the player, so the waiting look skips a rig with focus inside. */
+@media (scripting: enabled) {
+  :root:not([data-tape='in']) .rig:not(:focus-within) {
+    & .liner {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    & :is(.maker-mark, .counter, .key-row, .take .key) {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+}
+
+@keyframes clunks {
+  0%,
+  67%,
+  73%,
+  86%,
+  91%,
+  100% {
+    translate: 0 0;
+    animation-timing-function: steps(1, end);
+  }
+
+  68% {
+    translate: 0 2px;
+    animation-timing-function: linear;
+  }
+
+  87% {
+    translate: 0 1px;
+    animation-timing-function: linear;
+  }
+}
+
+/* No 0% or 100%: the key starts and ends at its own pressed depth, and goes the last 1px of its front in between. */
+@keyframes key-latch {
+  70% {
+    translate: 0 var(--key-drop);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .counter .wheel-strip:not(.is-jumping) {
+    transition: translate var(--time-reveal) var(--ease-clunk);
+  }
+
+  .rig,
+  .rig > :is(.speaker, .bay, .keybed, .take),
+  .bay::before {
+    transition-property: background-color, border-color, opacity;
+    transition-duration: var(--time-fill), var(--time-fill), var(--time-reveal);
+    transition-timing-function: ease;
+  }
+
+  :is(.maker-mark, .counter, .key-row, .take .key),
+  .bay::after {
+    transition: opacity var(--time-reveal) ease;
+  }
+
+  [data-tape='in'] .key-row {
+    transition-delay: var(--time-respond);
+  }
+
+  [data-tape='in'] .take .key {
+    transition-delay: var(--time-reveal);
+  }
+
+  .liner {
+    transition:
+      opacity var(--time-respond) ease,
+      visibility var(--time-respond);
+  }
+
+  [data-tape='in'] .rig {
+    animation: clunks 900ms both;
+  }
+
+  .service-keys[data-picked] wa-radio:state(checked) {
+    animation: key-latch 130ms var(--ease-clunk);
+  }
+}
+
+@media (width < 62rem) {
+  .deck,
+  .rig {
+    display: contents;
+  }
+
+  /* Three lines of description and the facts fill the hidden keys' space, so the gaps stay small to keep the notes inside the body. */
+  .liner {
+    inset-inline: var(--body-pad);
+    gap: var(--wa-space-2xs);
+    margin-block-start: var(--wa-space-s);
+  }
+
+  @media (scripting: enabled) {
+    :root:not([data-tape='in']) .rig:not(:focus-within) {
+      & > :is(.speaker, .bay, .keybed, .take) {
+        background-color: transparent;
+        border-color: var(--outline-faint);
+      }
+
+      & .speaker {
+        background-image: none;
+      }
+
+      & .bay::before {
+        background-color: transparent;
+        border-style: dashed;
+        border-color: var(--outline-dashed);
+      }
+    }
+  }
+
+  /* The sliver is the strip of door left showing above the pinned keys. */
+  :root[data-tape] {
+    --sliver: 2.5rem;
+
+    & .bay {
+      position: sticky;
+      inset-block-start: calc(var(--sliver) - var(--bay-height, 100vh));
+      z-index: 1;
+    }
+
+    & .keybed {
+      position: sticky;
+      inset-block-start: var(--sliver);
+      z-index: 1;
+    }
+
+    & .take {
+      position: sticky;
+      inset-block-start: calc(var(--sliver) + var(--keybed-height, 0px));
+      z-index: 1;
+    }
+  }
+
+  [data-pinning] .rig > :is(.bay, .keybed, .take) {
+    --pinned-band: color-mix(in oklch, var(--page) calc(var(--pin) * 100%), var(--well));
+    --bleed: calc(var(--pin) * max(var(--gutter), (100vi - 30rem) / 2));
+
+    background-color: var(--pinned-band);
+    border-color: color-mix(in oklch, var(--line) calc((1 - var(--pin)) * 100%), transparent);
+    box-shadow:
+      var(--bleed) 0 0 var(--pinned-band),
+      calc(var(--bleed) * -1) 0 0 var(--pinned-band);
+  }
+
+  [data-pinning] .take {
+    border-radius: 0 0 calc((1 - var(--pin)) * var(--corner-body)) calc((1 - var(--pin)) * var(--corner-body));
+  }
+
+  .take {
+    grid-template-columns: minmax(0, 0fr);
+    align-items: center;
+  }
+
+  [data-named] .take {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pinned-name {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--ink);
+    opacity: 0;
+    translate: calc(var(--wa-space-s) * -1) 0;
+  }
+
+  [data-named] .pinned-name {
+    padding-inline-end: var(--wa-space-s);
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rig > .take {
+      transition-property: background-color, border-color, grid-template-columns;
+      transition-duration: var(--time-fill), var(--time-fill), var(--time-move);
+      transition-timing-function: ease, ease, var(--ease-spin);
+    }
+
+    .pinned-name {
+      transition:
+        opacity var(--time-reveal) ease,
+        translate var(--time-move) var(--ease-spin);
+    }
+
+    [data-named] .pinned-name {
+      transition-delay: var(--time-respond);
+    }
+  }
+}
+
+@media (width < 62rem) and (height < 30rem) {
+  :root[data-tape] {
+    --sliver: 0rem;
+
+    & :is(.bay, .take) {
+      position: relative;
+    }
+  }
+}
+
+@media (width >= 62rem) and (scripting: enabled) {
+  :root:not([data-tape='in']) .rig:not(:focus-within) {
+    background-color: transparent;
+    border-color: var(--outline-faint);
+
+    & .speaker {
+      opacity: 0;
+    }
+
+    & .bay {
+      background-color: transparent;
+      border-style: dashed;
+      border-color: var(--outline-dashed);
+    }
+
+    & .bay::after {
+      opacity: 0;
+    }
+  }
+}
