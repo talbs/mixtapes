@@ -2,13 +2,13 @@
 permalink: /404.html
 assetBase: /assets/
 isNotFoundPage: true
-pageScript: index
 ---
 {% extends "layout.njk" %}
 {% set metaTitle = "Nothing's playing here" %}
 {% block main %}
-    <main>
-      <h1>Nothing's playing here.</h1>
+    <main id="main-content" class="not-found wa-stack wa-gap-l">
+      {% set lockupSize = 'full' %}{% include "lockup.njk" %}
+      <h1 class="wa-heading-2xl">Nothing's playing here.</h1>
       <p><a href="/">See all the playlists</a></p>
     </main>
 {% endblock %}
