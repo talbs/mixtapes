@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { SERVICES } from '../src/services.js';
 
-// The Font Awesome release Web Awesome 3.14 asks for.
+// The Font Awesome release Web Awesome 3.16 asks for.
 const ICON_RELEASE = '7.3.0';
 const CACHE_FOLDER = join('.cache/icons', ICON_RELEASE);
 const API_URL = 'https://api.fontawesome.com';
@@ -11,6 +11,7 @@ const ICON_NAME_PATTERN = /^[a-z0-9-]+$/;
 const FAMILY_STYLES = {
   classic: '{ family: CLASSIC, style: SOLID }',
   brands: '{ family: CLASSIC, style: BRANDS }',
+  sharp: '{ family: SHARP, style: SOLID }',
 };
 
 // The page script swaps each song's icon to the chosen service, so no built page names these.
