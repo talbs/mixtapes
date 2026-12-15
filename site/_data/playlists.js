@@ -101,6 +101,14 @@ function preparePlaylist(playlist, folderPath, allPlaylists) {
   };
 }
 
+function compareNewestFirst(a, b) {
+  const savedGap = b.savedOn.localeCompare(a.savedOn);
+  if (savedGap !== 0) {
+    return savedGap;
+  }
+  return b.updatedOn.localeCompare(a.updatedOn);
+}
+
 export default async function () {
   const filesRead = [];
   for (const folderName of listPlaylistFolders()) {
@@ -114,5 +122,5 @@ export default async function () {
 
   const allPlaylists = filesRead.map(file => file.playlist);
   const playlists = filesRead.map(file => preparePlaylist(file.playlist, file.folderPath, allPlaylists));
-  return playlists.sort((a, b) => b.savedOn.localeCompare(a.savedOn));
+  return playlists.sort(compareNewestFirst);
 }
