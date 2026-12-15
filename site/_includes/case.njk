@@ -1,0 +1,11 @@
+<li
+  {% include "case-look.njk" %}
+>
+  <a class="spine" href="{{ tape.slug }}/" data-tape>
+    <span class="spine-card">
+      <span class="spine-tab" aria-hidden="true"></span>
+      <span class="spine-name wa-text-truncate">{{ tape.title }}</span>
+      <span class="spine-count wa-font-size-xs">{{ tape.songCount }}<span class="wa-visually-hidden"> songs</span></span>
+    </span>
+  </a>
+</li>
