@@ -1,8 +1,26 @@
 import { readdirSync } from 'node:fs';
+import { SERVICES } from './services.js';
 import { DATED_KINDS, KINDS } from './tape-facts.js';
 
 const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
+const playlistKeys = [
+  'title',
+  'description',
+  'savedOn',
+  'updatedOn',
+  'hue',
+  'kind',
+  'year',
+  'month',
+  'quarter',
+  'source',
+  'wholeList',
+  'songs',
+];
+const songKeys = ['title', 'artists', 'isrc', 'art', 'links'];
+const serviceIds = SERVICES.map(service => service.id);
+const wholeListKeys = [...serviceIds, 'soundiiz'];
 
 export function isFilledString(value) {
   return typeof value === 'string' && value.trim() !== '';
@@ -10,6 +28,14 @@ export function isFilledString(value) {
 
 function isWholeNumberBetween(value, lowest, highest) {
   return Number.isInteger(value) && value >= lowest && value <= highest;
+}
+
+function unknownKeys(object, allowedKeys) {
+  const isObject = object !== null && typeof object === 'object' && !Array.isArray(object);
+  if (!isObject) {
+    return [];
+  }
+  return Object.keys(object).filter(key => !allowedKeys.includes(key));
 }
 
 function tapeFieldProblems(data) {
@@ -20,8 +46,8 @@ function tapeFieldProblems(data) {
   if (data.kind !== undefined && !KINDS.includes(data.kind)) {
     problems.push(`"${data.kind}" is not a kind. Use annual, quarterly, monthly or mix.`);
   }
-  if (data.year !== undefined && !Number.isInteger(data.year)) {
-    problems.push('year must be a whole number, like 2026.');
+  if (data.year !== undefined && !isWholeNumberBetween(data.year, 2000, 2100)) {
+    problems.push('year must be a whole number from 2000 to 2100, like 2026.');
   }
   if (data.quarter !== undefined && !isWholeNumberBetween(data.quarter, 1, 4)) {
     problems.push('quarter must be a whole number from 1 to 4.');
@@ -30,6 +56,9 @@ function tapeFieldProblems(data) {
     problems.push('month must be a whole number from 1 to 12.');
   }
 
+  if (DATED_KINDS.includes(data.kind) && data.hue !== undefined) {
+    problems.push(`A ${data.kind} tape takes its hue from its period. Only a mix saves a hue.`);
+  }
   if (DATED_KINDS.includes(data.kind) && data.year === undefined) {
     problems.push(`A ${data.kind} tape needs a year.`);
   }
@@ -86,10 +115,11 @@ export function validatePlaylist(data) {
   if (!isFilledString(data.title)) {
     problems.push('The playlist has no title.');
   }
-
-  const slugIssue = slugProblem(data.slug, []);
-  if (slugIssue) {
-    problems.push(slugIssue);
+  for (const key of unknownKeys(data, playlistKeys)) {
+    problems.push(`"${key}" is not a playlist field. Use ${playlistKeys.join(', ')}.`);
+  }
+  for (const key of unknownKeys(data.wholeList, wholeListKeys)) {
+    problems.push(`wholeList has "${key}", which is not a service. Use ${wholeListKeys.join(', ')}.`);
   }
 
   if (!isIsoDate(data.savedOn)) {
@@ -114,6 +144,12 @@ export function validatePlaylist(data) {
     const hasArtists = Array.isArray(song.artists) && song.artists.length > 0 && song.artists.every(isFilledString);
     if (!hasArtists) {
       problems.push(`Song ${songNumber} has no artists.`);
+    }
+    for (const key of unknownKeys(song, songKeys)) {
+      problems.push(`Song ${songNumber} has "${key}", which is not a song field. Use ${songKeys.join(', ')}.`);
+    }
+    for (const key of unknownKeys(song.links, serviceIds)) {
+      problems.push(`Song ${songNumber} links to "${key}", which is not a service. Use ${serviceIds.join(', ')}.`);
     }
   }
   return problems;

@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { SERVICES, linkFor, listAsText } from '../../src/services.js';
-import { listPlaylistFolders, playlistsDir, validatePlaylist } from '../../src/playlist-file.js';
+import { listPlaylistFolders, playlistsDir, slugProblem, validatePlaylist } from '../../src/playlist-file.js';
 import {
   cardDesignOf,
   countArtists,
@@ -12,6 +12,7 @@ import {
   monthHuesFor,
   yearPatternOf,
 } from '../../src/tape-facts.js';
+import site from './site.json' with { type: 'json' };
 
 const savedOnFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -27,22 +28,18 @@ async function readPlaylist(folderPath, folderName) {
     throw new Error(`${filePath}: ${error.message}`);
   }
   const problems = validatePlaylist(playlist);
+  const folderNameProblem = slugProblem(folderName, []);
+  if (folderNameProblem) {
+    problems.push(folderNameProblem);
+  }
   if (problems.length) {
     throw new Error(`${filePath}:\n  ${problems.join('\n  ')}`);
-  }
-  if (playlist.slug !== folderName) {
-    throw new Error(`${filePath}: slug "${playlist.slug}" does not match its folder "${folderName}"`);
   }
   return playlist;
 }
 
 function describeIntro(playlist) {
-  const sentences = [];
-  if (playlist.description) {
-    sentences.push(playlist.description);
-  } else if (playlist.owner) {
-    sentences.push(`A playlist by ${playlist.owner}.`);
-  }
+  const sentences = [playlist.description || `A playlist by ${site.owner}.`];
   sentences.push(`Saved ${savedOnFormat.format(new Date(playlist.savedOn))}.`);
   return sentences.join(' ');
 }
@@ -78,11 +75,12 @@ function prepareSong(song, folderPath) {
   };
 }
 
-function preparePlaylist(playlist, folderPath, allPlaylists) {
+function preparePlaylist(playlist, folderName, folderPath, allPlaylists) {
   const wholeList = playlist.wholeList ?? {};
   const kind = kindOf(playlist);
   return {
     ...playlist,
+    slug: folderName,
     updatedOn: playlist.updatedOn ?? playlist.savedOn,
     kind,
     hue: hueOf(playlist),
@@ -92,7 +90,7 @@ function preparePlaylist(playlist, folderPath, allPlaylists) {
     artistCount: countArtists(playlist.songs),
     searchCounts: countSearches(playlist.songs),
     songCount: playlist.songs.length,
-    pageTitle: playlist.owner ? `${playlist.title} · ${playlist.owner}` : playlist.title,
+    pageTitle: `${playlist.title} · ${site.owner}`,
     introText: describeIntro(playlist),
     feedUpdated: `${playlist.savedOn}T12:00:00Z`,
     soundiizUrl: wholeList.soundiiz,
@@ -100,6 +98,14 @@ function preparePlaylist(playlist, folderPath, allPlaylists) {
     listText: listAsText(playlist.songs),
     songs: playlist.songs.map(song => prepareSong(song, folderPath)),
   };
+}
+
+function compareNewestFirst(a, b) {
+  const savedGap = b.savedOn.localeCompare(a.savedOn);
+  if (savedGap !== 0) {
+    return savedGap;
+  }
+  return b.updatedOn.localeCompare(a.updatedOn);
 }
 
 export default async function () {
@@ -110,10 +116,12 @@ export default async function () {
       console.warn(`build: skipping ${folderPath}, it has no playlist.json`);
       continue;
     }
-    filesRead.push({ playlist: await readPlaylist(folderPath, folderName), folderPath });
+    filesRead.push({ playlist: await readPlaylist(folderPath, folderName), folderName, folderPath });
   }
 
   const allPlaylists = filesRead.map(file => file.playlist);
-  const playlists = filesRead.map(file => preparePlaylist(file.playlist, file.folderPath, allPlaylists));
-  return playlists.sort((a, b) => b.savedOn.localeCompare(a.savedOn));
+  const playlists = filesRead.map(file =>
+    preparePlaylist(file.playlist, file.folderName, file.folderPath, allPlaylists)
+  );
+  return playlists.sort(compareNewestFirst);
 }

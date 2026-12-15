@@ -34,7 +34,7 @@ async function getJson(url, accessToken, fetchPage) {
 
 export async function fetchPlaylistDetails(playlistId, accessToken) {
   const playlist = await getJson(`${apiBase}/playlists/${playlistId}`, accessToken, fetch);
-  return { title: playlist.name, owner: playlist.owner.display_name, description: playlist.description };
+  return { title: playlist.name, description: playlist.description };
 }
 
 export async function fetchAllEntries(playlistId, accessToken, fetchPage = fetch) {
