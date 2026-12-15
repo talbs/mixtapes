@@ -39,12 +39,7 @@ async function readPlaylist(folderPath, folderName) {
 }
 
 function describeIntro(playlist) {
-  const sentences = [];
-  if (playlist.description) {
-    sentences.push(playlist.description);
-  } else {
-    sentences.push(`A playlist by ${site.owner}.`);
-  }
+  const sentences = [playlist.description || `A playlist by ${site.owner}.`];
   sentences.push(`Saved ${savedOnFormat.format(new Date(playlist.savedOn))}.`);
   return sentences.join(' ');
 }
