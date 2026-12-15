@@ -13,7 +13,7 @@ if (existsSync('.env')) {
   process.loadEnvFile();
 }
 
-// Twice --art-size in src/styles.css, so covers stay sharp on high-density screens.
+// Twice --art-size in src/styles/list.css, so covers stay sharp on high-density screens.
 const ART_WIDTH = 96;
 
 function addCoverArt(eleventyConfig) {
@@ -24,7 +24,7 @@ function addCoverArt(eleventyConfig) {
       outputDir: join(dirname(this.page.outputPath), 'art'),
       urlPath: 'art/',
     });
-    return Image.generateHTML(metadata, { alt: '', class: 'art wa-border-radius-s', loading: 'lazy' });
+    return Image.generateHTML(metadata, { alt: '', loading: 'lazy' });
   });
 }
 

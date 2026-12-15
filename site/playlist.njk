@@ -10,58 +10,56 @@ pageScript: tape
 {% extends "layout.njk" %}
 {% set metaTitle = playlist.pageTitle %}
 {% set metaDescription = playlist.introText %}
+{% set lockupSize = 'small' %}
+{% set siteLinks %}
+          <a class="home-link" href="../">{% include "lockup.njk" %}</a>
+          <a href="#about" data-opens="about" hidden>About</a>
+{% endset %}
 {% block main %}
-    <main>
-      <h1 class="wa-heading-3xl">{{ playlist.title }}</h1>
-      {% if playlist.introText %}<p class="meta wa-color-text-quiet">{{ playlist.introText }}</p>{% endif %}
-
-      <section class="whole-list" aria-labelledby="whole-list-heading">
-        <h2 id="whole-list-heading" class="wa-heading-m">Take the whole list</h2>
-        <div class="wa-cluster wa-gap-s">
-          {%- if playlist.source %}
-          <wa-button href="{{ playlist.source }}" variant="neutral" appearance="accent">
-            <wa-icon slot="start" family="brands" name="spotify"></wa-icon>
-            Open the playlist in Spotify
-          </wa-button>
-          {%- endif %}
-          {%- if playlist.soundiizUrl %}
-          <wa-button href="{{ playlist.soundiizUrl }}" appearance="outlined">Add it to another service</wa-button>
-          {%- endif %}
-          {%- for other in playlist.otherServicePlaylists %}
-          <wa-button href="{{ other.url }}" appearance="outlined">Open the playlist in {{ other.label }}</wa-button>
-          {%- endfor %}
-          <wa-copy-button value="{{ playlist.listText }}" tooltip="copy">
-            <wa-button appearance="outlined">Copy the list as text</wa-button>
-          </wa-copy-button>
-        </div>
-      </section>
-
-      <div class="service-bar wa-stack wa-gap-xs">
-        <wa-select id="service" label="Open songs in" value="spotify">
-          {%- for service in services %}
-          <wa-option value="{{ service.id }}">{{ service.label }}</wa-option>
-          {%- endfor %}
-        </wa-select>
-        <p id="search-note" class="wa-caption-s" hidden></p>
+    <main id="main-content" class="tape-page">
+      <div class="deck">
+        {%- set tape = playlist %}
+        {% include "player.njk" %}
+        <nav class="deck-links site-links wa-split wa-font-size-s" aria-label="Site">{{ siteLinks | safe }}</nav>
       </div>
 
-      <ol id="songs" class="songs wa-list-plain" role="list">
-        {%- for song in playlist.songs %}
-        <li>
-          <a class="song" href="{{ song.spotifyUrl }}" target="_blank" rel="noopener"{% for link in song.serviceLinks %} data-{{ link.id }}="{{ link.url }}"{% endfor %} data-exact="{{ song.exactIds }}">
-            <span class="rank wa-color-text-quiet wa-text-end" aria-hidden="true">{{ loop.index }}</span>
-            {% if song.artFile %}{% coverArt song.artFile %}{% else %}<span class="art wa-border-radius-s"></span>{% endif %}
-            <span class="wa-stack wa-gap-0"><span class="title wa-font-weight-semibold">{{ song.title }}</span> <span class="wa-caption-s">{{ song.artistsText }}</span></span>
-            <span class="opens-in wa-visually-hidden">opens in Spotify (new tab)</span>
-            <wa-icon class="wa-color-text-quiet wa-font-size-l" family="brands" name="spotify"></wa-icon>
-          </a>
-        </li>
-        {%- endfor %}
-      </ol>
+      <div class="side"{% if not tape.isBlank %} style="--tape-light: {{ tape.tone }}"{% endif %}>
+        <header
+          class="list-head"
+          {% include "case-look.njk" %}
+        >
+          <div class="spine">
+            <div class="spine-card">
+              <span class="spine-tab" aria-hidden="true"></span>
+              <h1 class="list-title spine-name" style="--title-chars: {{ playlist.title | length }}">{{ playlist.title }}</h1>
+              <p class="spine-count"><span class="eyebrow">Side A</span></p>
+            </div>
+          </div>
+        </header>
+
+        <ol id="songs" class="songs wa-list-plain" role="list">
+          {%- for song in playlist.songs %}
+          <li>
+            <a class="song" href="{{ song.spotifyUrl }}" target="_blank" rel="noopener"{% for link in song.serviceLinks %} data-{{ link.id }}="{{ link.url }}"{% endfor %} data-exact="{{ song.exactIds }}"{% if song.isSpotifySearch %} data-search{% endif %}>
+              <span class="rank eyebrow" aria-hidden="true">{{ (loop.index | string).padStart(3, '0') }}</span>
+              <span class="art">{% if song.artFile %}{% coverArt song.artFile %}{% endif %}</span>
+              <span class="words wa-stack"><span class="title wa-font-weight-semibold">{{ song.title }}</span><span class="artists wa-text-truncate wa-color-text-quiet">{{ song.artistsText }}</span></span>
+              <span class="opens-in wa-visually-hidden">{{ 'searches' if song.isSpotifySearch else 'opens in' }} Spotify (new tab)</span>
+              <span class="opens wa-cluster wa-flex-nowrap wa-gap-xs" aria-hidden="true"><wa-icon class="searches" name="magnifying-glass"></wa-icon><span class="opens-label">{{ 'Search' if song.isSpotifySearch else 'Open in' }} Spotify</span><wa-icon class="leaves" name="arrow-up-right"></wa-icon></span>
+            </a>
+          </li>
+          {%- endfor %}
+        </ol>
+
+        <div class="side-end wa-cluster wa-flex-nowrap">
+          <p class="eyebrow">End of side A</p>
+          <wa-button class="key" href="#top" data-rewind><wa-icon slot="start" name="backward"></wa-icon>Rewind</wa-button>
+        </div>
+      </div>
     </main>
 {% endblock %}
 {% block footer %}
-    <footer slot="footer">
-      <p class="wa-caption-s">Song and cover data from <a href="https://www.spotify.com">Spotify</a>.</p>
+    <footer slot="footer" class="page-footer">
+      <nav class="site-links wa-split wa-font-size-s" aria-label="Site">{{ siteLinks | safe }}</nav>
     </footer>
 {% endblock %}
